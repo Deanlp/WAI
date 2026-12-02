@@ -1,16 +1,32 @@
 import "server-only";
-import { lookup } from "node:dns/promises";
 import { PAYFAST_VALID_HOSTS } from "./config";
+import { PAYFAST_CIDRS, ipInCidr } from "./ip";
+
+/**
+ * Resolve a hostname with DNS-over-HTTPS. Works on Cloudflare Workers,
+ * Vercel and plain Node alike (node:dns is not fully available on Workers).
+ */
+async function resolveHost(host: string): Promise<string[]> {
+  const lookups = ["A", "AAAA"].map(async (type) => {
+    const res = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(host)}&type=${type}`, {
+      headers: { accept: "application/dns-json" },
+      cache: "no-store",
+    });
+    if (!res.ok) return [] as string[];
+    const json = (await res.json()) as { Answer?: { type: number; data: string }[] };
+    return (json.Answer ?? []).filter((a) => a.type === 1 || a.type === 28).map((a) => a.data.toLowerCase());
+  });
+  const settled = await Promise.allSettled(lookups);
+  return settled.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
+}
 
 /** ITN check 2: the request must come from a Payfast server. */
-export async function isValidPayfastSource(ip: string | null) {
-  if (!ip) return false;
-  const results = await Promise.allSettled(PAYFAST_VALID_HOSTS.map((host) => lookup(host, { all: true })));
-  const validIps = new Set<string>();
-  for (const r of results) {
-    if (r.status === "fulfilled") r.value.forEach((a) => validIps.add(a.address));
-  }
-  return validIps.has(ip.replace(/^::ffff:/, ""));
+export async function isValidPayfastSource(rawIp: string | null) {
+  if (!rawIp) return false;
+  const ip = rawIp.replace(/^::ffff:/, "").toLowerCase();
+  if (PAYFAST_CIDRS.some((cidr) => ipInCidr(ip, cidr))) return true;
+  const resolved = await Promise.allSettled(PAYFAST_VALID_HOSTS.map(resolveHost));
+  return resolved.some((r) => r.status === "fulfilled" && r.value.includes(ip));
 }
 
 /** ITN check 4: ask Payfast to confirm the data it sent us is genuine. */
@@ -29,8 +45,14 @@ export async function confirmWithPayfast(validateUrl: string, paramString: strin
   }
 }
 
-/** First IP in X-Forwarded-For (set by Vercel), falling back to X-Real-IP. */
+/**
+ * The caller's real IP. On Cloudflare this is CF-Connecting-IP (set by
+ * Cloudflare's edge, can't be spoofed by the client when traffic is proxied);
+ * elsewhere the first X-Forwarded-For hop.
+ */
 export function clientIp(headers: Headers) {
+  const cf = headers.get("cf-connecting-ip");
+  if (cf) return cf.trim();
   const forwarded = headers.get("x-forwarded-for");
   if (forwarded) return forwarded.split(",")[0]!.trim();
   return headers.get("x-real-ip");

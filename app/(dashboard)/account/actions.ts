@@ -11,7 +11,7 @@ export async function updateProfile(values: ProfileValues): Promise<{ ok: boolea
   const user = await getUser();
   if (!user) return { ok: false, error: "Please log in again." };
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const { error } = await supabase.from("profiles").update({ full_name: parsed.data.fullName }).eq("id", user.id);
   if (error) return { ok: false, error: "Couldn't save your details. Please try again." };
 

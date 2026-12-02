@@ -18,7 +18,7 @@ export default async function AccountPage() {
   const user = await getUser();
   if (!user) redirect("/login?redirect=/account");
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const [{ data: profile }, { data: orders }] = await Promise.all([
     supabase.from("profiles").select("full_name, email").eq("id", user.id).maybeSingle(),
     supabase.from("orders").select("order_id, amount_zar, status, created_at, courses(title)").eq("user_id", user.id).order("created_at", { ascending: false }),

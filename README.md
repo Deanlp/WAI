@@ -1,6 +1,8 @@
 # MAI Academy
 
-A mobile-first, text-first and data-friendly AI learning platform for South African small business owners. Built with Next.js 14 (App Router), Supabase (Auth, Postgres with RLS, Storage) and Payfast hosted checkout.
+A mobile-first, text-first and data-friendly AI learning platform for South African small business owners. Built with Next.js 15 (App Router), Supabase (Auth, Postgres with RLS, Storage) and Payfast hosted checkout, and deployed to **Cloudflare Workers** via [OpenNext](https://opennext.js.org/cloudflare).
+
+> **Why Next.js 15, not 14?** The Cloudflare adapter (`@opennextjs/cloudflare`) only supports Next.js ≥ 15.5. The older `next-on-pages` adapter that supported 14 is deprecated, and it forces the Edge runtime, which breaks the Payfast MD5 signature code.
 
 | Course | Slug | Price | Lessons |
 |---|---|---|---|
@@ -23,7 +25,7 @@ A mobile-first, text-first and data-friendly AI learning platform for South Afri
 4. Optional, but better on phones: under **Authentication → Email Templates**, switch the links to the token-hash flow (see `app/auth/confirm/route.ts`). With this flow, a user can sign up on one device and confirm on another.
 5. Under **Authentication → SMTP**, set up custom SMTP (for example Resend or Brevo) before launch. Supabase's built-in email is rate-limited to a handful of emails per hour.
 
-### 1.2 Environment
+### 1.2 Environment (local development)
 ```bash
 cp .env.example .env.local
 ```
@@ -46,10 +48,60 @@ Fill in the legal entity, registration number, address, Information Officer and 
 
 ---
 
-## 2. Deploy to Vercel
-1. Push the repo, then import it in Vercel.
-2. Add every variable from `.env.example`. Set `NEXT_PUBLIC_APP_URL` to your production URL and leave `PAYFAST_ITN_SKIP_REMOTE_CHECKS` unset.
-3. Switch Payfast to live: set `PAYFAST_URL=https://www.payfast.co.za/eng/process` and use your live merchant ID, key and passphrase.
+## 2. Deploy to Cloudflare Workers
+
+### 2.1 First deploy from your machine
+```bash
+npx wrangler login
+```
+Create a `.env` file with the **build-time** values. They are baked into the JavaScript bundle at build, so they must be correct *before* you build:
+```bash
+NEXT_PUBLIC_APP_URL=https://your-domain.co.za
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
+Add the **runtime secrets** (each command prompts for the value):
+```bash
+npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+```
+```bash
+npx wrangler secret put PAYFAST_MERCHANT_KEY
+```
+```bash
+npx wrangler secret put PAYFAST_PASSPHRASE
+```
+Then build and deploy:
+```bash
+npm run deploy
+```
+In the dashboard (**Workers & Pages → mai-academy → Settings → Variables and Secrets**), add the plain variables `PAYFAST_MERCHANT_ID` and `PAYFAST_URL`, plus the three `NEXT_PUBLIC_*` values again. `wrangler.jsonc` has `keep_vars: true`, so later deploys won't wipe them.
+
+### 2.2 Custom domain
+Go to **Workers & Pages → mai-academy → Settings → Domains & Routes → Add → Custom domain** and enter `your-domain.co.za`. The domain's DNS must be on Cloudflare.
+
+### 2.3 Automatic deploys from GitHub (optional)
+Go to **Workers & Pages → mai-academy → Settings → Build** and connect the repo:
+- Build command: `npx opennextjs-cloudflare build`
+- Deploy command: `npx opennextjs-cloudflare deploy`
+- **Build variables:** the three `NEXT_PUBLIC_*` values (runtime variables are *not* visible during the build).
+
+### 2.4 Cloudflare settings that break this app ⚠️
+| Setting | Where | Do this | Why |
+|---|---|---|---|
+| WAF / Bot Fight Mode / Super Bot Fight Mode | Security | Add a **WAF custom rule → Skip** for `URI Path equals /api/payfast/notify` | Otherwise Payfast's server-to-server notification gets a challenge page, and **customers pay but never get access** |
+| Rocket Loader | Speed → Optimization | **Off** | Rewrites script tags and breaks React hydration |
+| Email Address Obfuscation | Scrape Shield | Off (or accept that `mailto:` links get rewritten) | Can cause hydration mismatches |
+| Cache rules | Caching | Don't add "Cache Everything" | Pages are per-user. Caching them would show one learner's dashboard to another |
+| SSL/TLS mode | SSL/TLS | Full (strict) | |
+
+### 2.5 Preview in the Workers runtime locally
+```bash
+cp .dev.vars.example .dev.vars
+```
+```bash
+npm run preview
+```
+`npm run dev` (plain Next.js) is still the fastest way to develop day to day.
 
 ---
 
@@ -65,6 +117,7 @@ Buy now → /checkout/[slug] → server action creates a PENDING order (MAI-YYYY
 - The return URL is **never** treated as proof of payment. Only a verified ITN grants access.
 - The price is always read from the database and never comes from the browser.
 - Every ITN payload is stored in `orders.raw_payload` for audit.
+- The Payfast source-IP check uses `CF-Connecting-IP` on Cloudflare, Payfast's published IP ranges, and live DNS-over-HTTPS lookups of Payfast's hostnames (`node:dns` isn't fully available on Workers).
 - Payfast only processes ZAR, so no `currency` field is sent. Payfast doesn't support one, and an unknown field would break the signature.
 
 ### Testing payments locally

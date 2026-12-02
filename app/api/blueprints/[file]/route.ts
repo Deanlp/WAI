@@ -24,8 +24,9 @@ const BUNDLED: Record<string, unknown> = {
  * redirects to a 5-minute signed URL for course-assets/blueprints/<file> in
  * Supabase Storage (falls back to the bundled copy).
  */
-export async function GET(request: NextRequest, { params }: { params: { file: string } }) {
-  const entry = catalog.blueprints.find((b) => b.file === params.file);
+export async function GET(request: NextRequest, { params }: { params: Promise<{ file: string }> }) {
+  const { file } = await params;
+  const entry = catalog.blueprints.find((b) => b.file === file);
   if (!entry) return new NextResponse("Not found", { status: 404 });
 
   const user = await getUser();

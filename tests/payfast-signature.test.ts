@@ -78,3 +78,13 @@ test("order id format MAI-YYYYMMDD-XXXX uses SAST date", () => {
   assert.equal(id, "MAI-20261202-0427");
   assert.match(generateOrderId(), /^MAI-\d{8}-\d{4}$/);
 });
+
+test("Payfast ITN source IP ranges", async () => {
+  const { ipInCidr, PAYFAST_CIDRS } = await import("../lib/payfast/ip.ts");
+  assert.equal(ipInCidr("197.97.145.150", "197.97.145.144/28"), true);
+  assert.equal(ipInCidr("197.97.145.160", "197.97.145.144/28"), false);
+  assert.equal(ipInCidr("41.74.179.223", "41.74.179.192/27"), true);
+  assert.equal(ipInCidr("144.126.193.139", "144.126.193.139/32"), true);
+  assert.equal(PAYFAST_CIDRS.some((c) => ipInCidr("8.8.8.8", c)), false);
+  assert.equal(ipInCidr("2001:db8::1", "41.74.179.192/27"), false);
+});

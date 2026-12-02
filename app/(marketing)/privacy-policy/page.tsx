@@ -62,7 +62,7 @@ export default function PrivacyPolicyPage() {
       <p>We never sell your information. We share it only with service providers (&ldquo;operators&rdquo;) that help us run the platform, under written agreements that require them to keep it secure:</p>
       <ul>
         <li>Supabase – database and authentication</li>
-        <li>Vercel – website hosting</li>
+        <li>Cloudflare – website hosting, security and content delivery</li>
         <li>Payfast – payment processing</li>
       </ul>
       <p>

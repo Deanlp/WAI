@@ -8,7 +8,8 @@ import { getUser } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Log in" };
 
-export default async function LoginPage({ searchParams }: { searchParams: { redirect?: string; error?: string } }) {
+export default async function LoginPage(props: { searchParams: Promise<{ redirect?: string; error?: string }> }) {
+  const searchParams = await props.searchParams;
   const redirectTo = safeRedirect(searchParams.redirect);
   if (await getUser()) redirect(redirectTo);
 

@@ -21,16 +21,18 @@ import {
 import { getUser } from "@/lib/supabase/server";
 import { formatZAR, minutesLabel } from "@/lib/utils";
 
-type Props = { params: { courseSlug: string } };
+type Props = { params: Promise<{ courseSlug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const course = await getCourseBySlug(params.courseSlug);
+  const { courseSlug } = await params;
+  const course = await getCourseBySlug(courseSlug);
   if (!course) return { title: "Course not found" };
   return { title: course.title, description: course.description };
 }
 
 export default async function CourseOverviewPage({ params }: Props) {
-  const course = await getCourseBySlug(params.courseSlug);
+  const { courseSlug } = await params;
+  const course = await getCourseBySlug(courseSlug);
   if (!course) notFound();
 
   const [user, outline] = await Promise.all([getUser(), getLessonOutline(course.id)]);

@@ -6,8 +6,8 @@ import { supabaseAnonKey, supabaseUrl } from "@/lib/env";
 import type { Database } from "./types";
 
 /** Supabase client for Server Components, Server Actions and Route Handlers (acts as the logged-in user). */
-export function createClient() {
-  const cookieStore = cookies();
+export async function createClient() {
+  const cookieStore = await cookies();
   return createServerClient<Database>(supabaseUrl(), supabaseAnonKey(), {
     cookies: {
       getAll() {
@@ -29,7 +29,7 @@ export function createClient() {
  * unlike getSession()). Cached per request.
  */
 export const getUser = cache(async () => {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

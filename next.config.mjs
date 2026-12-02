@@ -9,7 +9,9 @@ const nextConfig = {
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL ?? "",
     NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? process.env.SUPABASE_ANON_KEY ?? "",
   },
-  images: { formats: ["image/avif", "image/webp"] },
+  // No Next.js image optimisation on Workers without an Images binding; the site
+  // is text-first and ships no large images anyway.
+  images: { unoptimized: true },
   async headers() {
     return [
       {
@@ -26,3 +28,7 @@ const nextConfig = {
 };
 
 export default nextConfig;
+
+// Lets `next dev` read Cloudflare bindings/vars (wrangler.jsonc + .dev.vars).
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+initOpenNextCloudflareForDev();

@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mai-academy",
+  "main": ".open-next/worker.js",
+  // nodejs_compat is required by Next.js / OpenNext (and node:crypto for Payfast MD5 signatures).
+  "compatibility_date": "2025-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "mai-academy" }],
+  "observability": { "enabled": true },
+
+  // Environment variables and secrets are managed in the Cloudflare dashboard
+  // (Workers & Pages → mai-academy → Settings → Variables and Secrets) or with
+  // `npx wrangler secret put NAME`. keep_vars stops `wrangler deploy` wiping them.
+  // NEXT_PUBLIC_* values are baked in at BUILD time, so set them as build variables
+  // too (Settings → Build → Variables) or in .env when deploying from your machine.
+  "keep_vars": true
+}

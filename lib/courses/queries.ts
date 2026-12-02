@@ -13,7 +13,7 @@ const COURSE_COLUMNS = "id, slug, title, subtitle, description, price_zar, is_fr
 
 /** All courses (public), ordered, with lesson counts. */
 export const getCourses = cache(async (): Promise<CourseSummary[]> => {
-  const supabase = createClient();
+  const supabase = await createClient();
   const [{ data: courses, error }, { data: outlines }] = await Promise.all([
     supabase.from("courses").select(COURSE_COLUMNS).order("order"),
     supabase.from("lesson_outlines").select("course_id"),
@@ -25,7 +25,7 @@ export const getCourses = cache(async (): Promise<CourseSummary[]> => {
 });
 
 export const getCourseBySlug = cache(async (slug: string) => {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data, error } = await supabase.from("courses").select("*").eq("slug", slug).maybeSingle();
   if (error) throw new Error(`Could not load course: ${error.message}`);
   return data;
@@ -33,7 +33,7 @@ export const getCourseBySlug = cache(async (slug: string) => {
 
 /** Public lesson outline (no content) for a course, ordered. */
 export const getLessonOutline = cache(async (courseId: string): Promise<LessonOutlineRow[]> => {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from("lesson_outlines")
     .select("*")
@@ -47,7 +47,7 @@ export const getLessonOutline = cache(async (courseId: string): Promise<LessonOu
 export const getCompletedLessonIds = cache(async (courseId: string) => {
   const user = await getUser();
   if (!user) return new Set<string>();
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data } = await supabase
     .from("user_progress")
     .select("lesson_id")
@@ -64,7 +64,7 @@ export const hasCourseAccess = cache(async (course: Pick<CourseRow, "id" | "is_f
   const user = await getUser();
   if (!user) return false;
   if (course.is_free) return true;
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data } = await supabase
     .from("enrollments")
     .select("id")

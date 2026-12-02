@@ -12,8 +12,9 @@ import { formatZAR } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Checkout", robots: { index: false } };
 
-export default async function CheckoutPage({ params }: { params: { courseSlug: string } }) {
-  const course = await getCourseBySlug(params.courseSlug);
+export default async function CheckoutPage({ params }: { params: Promise<{ courseSlug: string }> }) {
+  const { courseSlug } = await params;
+  const course = await getCourseBySlug(courseSlug);
   if (!course) notFound();
 
   const user = await getUser();

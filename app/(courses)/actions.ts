@@ -20,7 +20,7 @@ export async function markLessonComplete(input: { lessonId: string }): Promise<M
   const user = await getUser();
   if (!user) return { ok: false, error: "Please log in to track your progress." };
 
-  const supabase = createClient();
+  const supabase = await createClient();
 
   // Reading the lesson through RLS proves the user has access to it.
   const { data: lesson } = await supabase

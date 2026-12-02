@@ -19,12 +19,13 @@ export const dynamic = "force-dynamic";
  * at /api/payfast/notify, so this page reads the order + enrolment from the
  * database and waits for the ITN if it hasn't arrived yet.
  */
-export default async function CheckoutSuccessPage({ searchParams }: { searchParams: { order?: string } }) {
+export default async function CheckoutSuccessPage(props: { searchParams: Promise<{ order?: string }> }) {
+  const searchParams = await props.searchParams;
   const user = await getUser();
   if (!user) redirect("/login?redirect=/dashboard");
 
   const orderId = searchParams.order ?? "";
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: order } = /^MAI-\d{8}-\d{4}$/.test(orderId)
     ? await supabase
         .from("orders")

@@ -6,7 +6,8 @@ import { getUser } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Reset password" };
 
-export default async function ResetPasswordPage({ searchParams }: { searchParams: { step?: string } }) {
+export default async function ResetPasswordPage(props: { searchParams: Promise<{ step?: string }> }) {
+  const searchParams = await props.searchParams;
   const user = await getUser();
 
   // Arrived via the emailed recovery link (/auth/callback has created a session).

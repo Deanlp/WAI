@@ -1,0 +1,5 @@
+# Secrets for `npm run preview` (local Workers runtime). Copy to .dev.vars (gitignored).
+NEXTJS_ENV=development
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+PAYFAST_MERCHANT_KEY=46f0cd694581a
+PAYFAST_PASSPHRASE=

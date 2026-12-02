@@ -8,7 +8,8 @@ import { cancelPendingOrder } from "../actions";
 export const metadata: Metadata = { title: "Payment cancelled", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
-export default async function CheckoutCancelPage({ searchParams }: { searchParams: { order?: string } }) {
+export default async function CheckoutCancelPage(props: { searchParams: Promise<{ order?: string }> }) {
+  const searchParams = await props.searchParams;
   if (searchParams.order) await cancelPendingOrder(searchParams.order);
 
   return (

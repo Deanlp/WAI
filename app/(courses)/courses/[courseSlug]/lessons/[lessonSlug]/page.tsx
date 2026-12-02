@@ -23,9 +23,10 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient, getUser } from "@/lib/supabase/server";
 import { minutesLabel } from "@/lib/utils";
 
-type Props = { params: { courseSlug: string; lessonSlug: string } };
+type Props = { params: Promise<{ courseSlug: string; lessonSlug: string }> };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const course = await getCourseBySlug(params.courseSlug);
   if (!course) return { title: "Lesson not found" };
   const outline = await getLessonOutline(course.id);
@@ -50,7 +51,8 @@ async function resolveVideo(url: string | null, type: "youtube" | "mp4" | null, 
   }
 }
 
-export default async function LessonPage({ params }: Props) {
+export default async function LessonPage(props: Props) {
+  const params = await props.params;
   const course = await getCourseBySlug(params.courseSlug);
   if (!course) notFound();
 
@@ -63,7 +65,7 @@ export default async function LessonPage({ params }: Props) {
   // 2. Paid courses need an active enrolment – checked server-side before any content is fetched.
   if (!(await hasCourseAccess(course))) redirect(`/checkout/${course.slug}`);
 
-  const supabase = createClient();
+  const supabase = await createClient();
 
   // 3. Free course: record an implicit enrolment on first visit (idempotent) so it shows on the dashboard.
   if (course.is_free) {

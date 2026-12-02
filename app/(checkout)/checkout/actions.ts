@@ -31,7 +31,7 @@ export async function createPayfastOrder(input: { courseSlug: string }): Promise
   const user = await getUser();
   if (!user) return { ok: false, error: "Please log in first.", redirectTo: `/login?redirect=/checkout/${input.courseSlug}` };
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: course } = await supabase
     .from("courses")
     .select("id, slug, title, price_zar, is_free")

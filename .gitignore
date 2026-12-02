@@ -8,3 +8,8 @@ out
 .DS_Store
 supabase/.temp
 supabase/.branches
+# Cloudflare / OpenNext
+.open-next
+.wrangler
+.dev.vars
+cloudflare-env.d.ts

@@ -14,7 +14,7 @@ export default async function CoursesPage() {
 
   let enrolledIds = new Set<string>();
   if (user) {
-    const supabase = createClient();
+    const supabase = await createClient();
     const { data } = await supabase.from("enrollments").select("course_id").eq("user_id", user.id).eq("status", "active");
     enrolledIds = new Set((data ?? []).map((e) => e.course_id));
   }

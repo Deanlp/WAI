@@ -16,7 +16,7 @@ export default async function DashboardPage() {
   const user = await getUser();
   if (!user) redirect("/login?redirect=/dashboard");
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const [courses, { data: enrollments }, { data: progressRows }, { data: outlines }, { data: profile }] = await Promise.all([
     getCourses(),
     supabase.from("enrollments").select("course_id").eq("user_id", user.id).eq("status", "active"),
