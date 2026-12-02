@@ -11,9 +11,9 @@ begin;
 -- ---------------------------------------------------------------------
 insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
 values ($mai$get-1-lead-this-week$mai$, $mai$Get 1 Lead This Week$mai$, $mai$No Code, No Cost$mai$, $mai$Get your small business its first lead using AI and automation in under 60 minutes. Built for South Africa.$mai$, $mai$<div class="card">
-  <span class="badge">Free Course • Async • Mobile-friendly • Load-shedding friendly</span>
+  <span class="badge">Free Course • Async • Mobile-friendly • Data-friendly</span>
   <h2>Welcome</h2>
-  <p>This course is designed to get you a working result today. You don't need to code, you don't need to pay for software, and you can complete it at your own pace (even with limited data or during load shedding).</p>
+  <p>This course is designed to get you a working result today. You don't need to code, you don't need to pay for software, and you can complete it at your own pace (even with limited data).</p>
   <ul class="checklist">
     <li>Pick one offer you can get a lead for this week</li>
     <li>Create a free lead capture form</li>
@@ -32,7 +32,7 @@ values ($mai$get-1-lead-this-week$mai$, $mai$Get 1 Lead This Week$mai$, $mai$No 
     <li>AI Prompt Sheet (Lesson 3)</li>
     <li>Share Caption (Lesson 5)</li>
   </ul>
-  <div class="note"><strong>Load shedding &amp; data tip:</strong> This course is text-first. Videos are optional. If you're on limited data, use the text above to complete at your pace.</div>
+  <div class="note"><strong>Data tip:</strong> This course is text-first. Videos are optional. If you're on limited data, use the text above to complete at your pace.</div>
 </div>$mai$, $mai$Working lead capture form + automatic email notification$mai$, $mai$30 – 60 minutes$mai$, 0, true, 1)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,

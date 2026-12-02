@@ -18,7 +18,10 @@ export const getCourses = cache(async (): Promise<CourseSummary[]> => {
     supabase.from("courses").select(COURSE_COLUMNS).order("order"),
     supabase.from("lesson_outlines").select("course_id"),
   ]);
-  if (error) throw new Error(`Could not load courses: ${error.message}`);
+  if (error) {
+    console.error("[getCourses]", error);
+    throw new Error(`Could not load courses: ${error.message}`);
+  }
   const counts = new Map<string, number>();
   (outlines ?? []).forEach((o) => counts.set(o.course_id, (counts.get(o.course_id) ?? 0) + 1));
   return (courses ?? []).map((c) => ({ ...c, lesson_count: counts.get(c.id) ?? 0 }));
@@ -27,7 +30,10 @@ export const getCourses = cache(async (): Promise<CourseSummary[]> => {
 export const getCourseBySlug = cache(async (slug: string) => {
   const supabase = await createClient();
   const { data, error } = await supabase.from("courses").select("*").eq("slug", slug).maybeSingle();
-  if (error) throw new Error(`Could not load course: ${error.message}`);
+  if (error) {
+    console.error("[getCourseBySlug]", error);
+    throw new Error(`Could not load course: ${error.message}`);
+  }
   return data;
 });
 

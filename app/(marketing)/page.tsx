@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BatteryCharging, Bell, ClipboardList, MessageCircle, ShieldCheck, Smartphone, Sparkles, Wifi } from "lucide-react";
+import { ArrowRight, Clock, Bell, ClipboardList, MessageCircle, ShieldCheck, Smartphone, Sparkles, Wifi } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CourseCard } from "@/components/course/course-card";
@@ -16,7 +16,7 @@ const steps = [
 ];
 
 const builtForSA = [
-  { icon: BatteryCharging, title: "Load-shedding friendly", text: "Text-first lessons you can finish on your phone, by torchlight if need be. Your progress is saved." },
+  { icon: Clock, title: "Learn at your own pace", text: "Short, text-first lessons you can finish on your phone in spare moments. Your progress is saved." },
   { icon: Wifi, title: "Data-conscious", text: "Small pages, no autoplay videos, no heavy images. Videos are optional extras." },
   { icon: MessageCircle, title: "WhatsApp-first", text: "Real SA examples: WhatsApp Status, local Facebook Groups and Google Business Profile." },
   { icon: ShieldCheck, title: "POPIA-aware", text: "We show you how to collect only what you need, and we do the same with your data." },

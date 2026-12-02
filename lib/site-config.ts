@@ -11,7 +11,7 @@ export const siteConfig = {
   name: "MAI Academy",
   tagline: "Practical AI for South African small businesses",
   description:
-    "Plain-language, text-first AI and automation courses for South African small business owners. Mobile-first, data-friendly and load-shedding friendly.",
+    "Plain-language, text-first AI and automation courses for South African small business owners. Mobile-first and data-friendly.",
   legalEntity: "[Legal entity name] (Pty) Ltd",
   registrationNumber: "[Company registration number]",
   vatNumber: "" as string, // leave empty if not VAT-registered
