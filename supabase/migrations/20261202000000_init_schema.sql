@@ -324,6 +324,15 @@ grant select on public.enrollments to authenticated;
 grant select on public.orders to authenticated;
 grant select, insert, update on public.user_progress to authenticated;
 
+-- The service role (server-side only: checkout + Payfast ITN + Storage signing)
+-- bypasses RLS but still needs table privileges. Granted explicitly so the
+-- schema works even if "Grant API access to new tables automatically" was
+-- left unticked when the Supabase project was created.
+grant usage on schema public to service_role;
+grant all on all tables in schema public to service_role;
+grant execute on function public.has_course_access(uuid) to service_role;
+grant execute on function public.enrol_in_free_course(uuid) to service_role;
+
 -- =====================================================================
 -- Storage: private bucket for blueprints (blueprints/*.json), videos
 -- (videos/*.mp4) and images. Files are served through the app via
