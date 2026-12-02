@@ -9,14 +9,20 @@ function required(name: string, value: string | undefined) {
 }
 
 export function supabaseUrl() {
-  return required("NEXT_PUBLIC_SUPABASE_URL", process.env.NEXT_PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL);
+  const raw = required("NEXT_PUBLIC_SUPABASE_URL", process.env.NEXT_PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL).trim();
+  // Only the project origin is valid; a pasted ".../rest/v1/" breaks every query.
+  try {
+    return new URL(raw).origin;
+  } catch {
+    return raw.replace(/\/+$/, "");
+  }
 }
 
 export function supabaseAnonKey() {
   return required(
     "NEXT_PUBLIC_SUPABASE_ANON_KEY",
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? process.env.SUPABASE_ANON_KEY
-  );
+  ).trim();
 }
 
 export function supabaseServiceRoleKey() {

@@ -1,3 +1,18 @@
+/**
+ * Reduce whatever was pasted (e.g. ".../rest/v1/" from the Supabase API
+ * settings page, or a trailing slash) to the bare project origin. A path on
+ * this URL makes every query fail with PGRST125 "Invalid path".
+ */
+function supabaseOrigin(value) {
+  const raw = (value ?? "").trim();
+  if (!raw) return "";
+  try {
+    return new URL(raw).origin;
+  } catch {
+    return raw.replace(/\/+$/, "");
+  }
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -6,8 +21,8 @@ const nextConfig = {
   // and expose them to the browser client (the anon key is designed to be public;
   // RLS protects the data).
   env: {
-    NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL ?? "",
-    NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? process.env.SUPABASE_ANON_KEY ?? "",
+    NEXT_PUBLIC_SUPABASE_URL: supabaseOrigin(process.env.NEXT_PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL),
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? process.env.SUPABASE_ANON_KEY ?? "").trim(),
   },
   // No Next.js image optimisation on Workers without an Images binding; the site
   // is text-first and ships no large images anyway.

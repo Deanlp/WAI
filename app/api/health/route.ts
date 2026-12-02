@@ -16,6 +16,14 @@ export async function GET() {
     PAYFAST_MERCHANT_ID: Boolean(process.env.PAYFAST_MERCHANT_ID),
     PAYFAST_MERCHANT_KEY: Boolean(process.env.PAYFAST_MERCHANT_KEY),
     PAYFAST_URL_IS_SANDBOX: (process.env.PAYFAST_URL ?? "").includes("sandbox"),
+    // Path part only (no host): should be "/" – anything else breaks queries.
+    SUPABASE_URL_PATH: (() => {
+      try {
+        return new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").pathname;
+      } catch {
+        return "invalid";
+      }
+    })(),
   };
 
   let database: { ok: boolean; courses?: number; error?: string };

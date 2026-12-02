@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import type { Database } from "./types";
+import { supabaseUrl } from "@/lib/env";
 
 const PROTECTED_PREFIXES = ["/dashboard", "/account", "/checkout"];
 /** Lesson pages need a login (free and paid). Course overview pages stay public. */
@@ -10,9 +11,9 @@ const LESSON_PATH = /^\/courses\/[^/]+\/lessons\/[^/]+\/?$/;
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return response; // not configured yet – pages will show a setup error
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !key) return response; // not configured yet – pages will show a setup error
+  const url = supabaseUrl();
 
   const supabase = createServerClient<Database>(url, key, {
     cookies: {
