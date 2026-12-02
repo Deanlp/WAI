@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { CheckCircle2, ShieldCheck } from "lucide-react";
+import { CheckCircle2, FlaskConical, ShieldCheck } from "lucide-react";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { PayfastButton } from "@/components/checkout/payfast-button";
 import { getCourseBySlug, getLessonOutline, hasCourseAccess } from "@/lib/courses/queries";
 import { getUser } from "@/lib/supabase/server";
 import { siteConfig } from "@/lib/site-config";
+import { getPayfastConfig } from "@/lib/payfast/config";
 import { formatZAR } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Checkout", robots: { index: false } };
@@ -23,12 +25,30 @@ export default async function CheckoutPage({ params }: { params: Promise<{ cours
   if (await hasCourseAccess(course)) redirect(`/courses/${course.slug}`);
 
   const outline = await getLessonOutline(course.id);
+  let isSandbox = true;
+  try {
+    isSandbox = getPayfastConfig().isSandbox;
+  } catch {
+    // Payfast not configured – the button will show an error; treat as test mode.
+  }
   const price = formatZAR(course.price_zar);
 
   return (
     <div className="container max-w-2xl py-8 sm:py-12">
       <Breadcrumb items={[{ label: "Courses", href: "/courses" }, { label: course.title, href: `/courses/${course.slug}` }, { label: "Checkout" }]} />
       <h1 className="mt-4 text-3xl font-bold tracking-tight">Checkout</h1>
+
+      {isSandbox && (
+        <Alert variant="warning" className="mt-4">
+          <FlaskConical className="h-4 w-4" aria-hidden="true" />
+          <AlertTitle>Test mode – no real money is charged</AlertTitle>
+          <AlertDescription>
+            Payments are running in the Payfast sandbox while we test the site. Use the sandbox&apos;s test payment
+            options – please don&apos;t enter real card details. Completing a test payment unlocks the course so you can
+            try it out.
+          </AlertDescription>
+        </Alert>
+      )}
 
       <Card className="mt-6">
         <CardHeader>
