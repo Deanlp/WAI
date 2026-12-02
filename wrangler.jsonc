@@ -6,7 +6,10 @@
   "compatibility_date": "2025-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "mai-academy" }],
+  // No WORKER_SELF_REFERENCE service binding: it's only used by OpenNext's ISR
+  // revalidation cache, which this app doesn't use (every page is per-user and
+  // dynamic), and it breaks the very first deploy because the Worker it points
+  // to doesn't exist yet.
   "observability": { "enabled": true },
 
   // Environment variables and secrets are managed in the Cloudflare dashboard
