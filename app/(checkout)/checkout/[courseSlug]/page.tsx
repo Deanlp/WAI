@@ -1,0 +1,77 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { CheckCircle2, ShieldCheck } from "lucide-react";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { PayfastButton } from "@/components/checkout/payfast-button";
+import { getCourseBySlug, getLessonOutline, hasCourseAccess } from "@/lib/courses/queries";
+import { getUser } from "@/lib/supabase/server";
+import { siteConfig } from "@/lib/site-config";
+import { formatZAR } from "@/lib/utils";
+
+export const metadata: Metadata = { title: "Checkout", robots: { index: false } };
+
+export default async function CheckoutPage({ params }: { params: { courseSlug: string } }) {
+  const course = await getCourseBySlug(params.courseSlug);
+  if (!course) notFound();
+
+  const user = await getUser();
+  if (!user) redirect(`/login?redirect=${encodeURIComponent(`/checkout/${course.slug}`)}`);
+  if (course.is_free) redirect(`/courses/${course.slug}`);
+  if (await hasCourseAccess(course)) redirect(`/courses/${course.slug}`);
+
+  const outline = await getLessonOutline(course.id);
+  const price = formatZAR(course.price_zar);
+
+  return (
+    <div className="container max-w-2xl py-8 sm:py-12">
+      <Breadcrumb items={[{ label: "Courses", href: "/courses" }, { label: course.title, href: `/courses/${course.slug}` }, { label: "Checkout" }]} />
+      <h1 className="mt-4 text-3xl font-bold tracking-tight">Checkout</h1>
+
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle as="h2" className="text-xl">{course.title}</CardTitle>
+          <CardDescription className="text-base">{course.description}</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-5">
+          <div>
+            <h2 className="text-sm font-semibold">What you get</h2>
+            <ul className="mt-2 space-y-1.5 text-sm">
+              {outline.map((l) => (
+                <li key={l.id} className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+                  {l.title}
+                </li>
+              ))}
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+                Lifetime access · progress tracking · downloadable blueprints
+              </li>
+            </ul>
+          </div>
+          <dl className="flex items-center justify-between border-t pt-4">
+            <dt className="font-semibold">Total (once-off)</dt>
+            <dd className="text-2xl font-bold">{price}</dd>
+          </dl>
+          {siteConfig.vatNumber && <p className="text-xs text-muted-foreground">Price includes VAT. VAT no. {siteConfig.vatNumber}.</p>}
+        </CardContent>
+        <CardFooter className="flex flex-col items-stretch gap-3">
+          <PayfastButton courseSlug={course.slug} label={`Pay ${price} securely with Payfast`} />
+          <p className="flex items-start gap-2 text-xs text-muted-foreground">
+            <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+            You&apos;ll be taken to Payfast to pay by card, Instant EFT or other methods. We never see or store your card
+            details. Access is granted as soon as Payfast confirms your payment.
+          </p>
+          <p className="text-xs text-muted-foreground">
+            By paying you agree to our{" "}
+            <Link href="/terms" className="underline">
+              Terms
+            </Link>
+            , including our {siteConfig.refundWindowDays}-day refund promise.
+          </p>
+        </CardFooter>
+      </Card>
+    </div>
+  );
+}

@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Colours chosen to pass WCAG AA against white. The course HTML's #0f7ae5
+       is 4.4:1 on white (fails AA for body text), so we use #0b63bf (6.2:1). */
+    --background: 0 0% 100%;
+    --foreground: 221 39% 11%; /* #111827 */
+    --card: 0 0% 100%;
+    --card-foreground: 221 39% 11%;
+    --primary: 211 89% 40%; /* #0b63bf */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 95%;
+    --secondary-foreground: 221 39% 11%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 215 14% 34%; /* #4b5563 */
+    --accent: 211 90% 96%;
+    --accent-foreground: 211 89% 30%;
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 72% 29%; /* #15803d – white text passes AA */
+    --success-foreground: 0 0% 100%;
+    --border: 220 13% 91%;
+    --input: 220 13% 82%;
+    --ring: 211 89% 40%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif;
+    line-height: 1.6;
+  }
+
+  /* Visible keyboard focus everywhere */
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Lesson content – styles from the original course HTML, scoped so the
+   verbatim content_html renders exactly as designed (checklists,
+   templates, notes, upsells, code blocks).
+   --------------------------------------------------------------------- */
+.lesson-content {
+  --lc-primary: #0b63bf;
+  --lc-surface: #f9fafb;
+  --lc-text: #111827;
+  --lc-muted: #4b5563;
+  --lc-success: #15803d;
+  --lc-border: #e5e7eb;
+  color: var(--lc-text);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.lesson-content .card {
+  background: #fff;
+  border: 1px solid var(--lc-border);
+  border-radius: 14px;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  margin-bottom: 1.25rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+/* On a lesson page the page <h1> already shows the lesson title, so the
+   duplicated first <h2> inside the lesson card is hidden visually. */
+.lesson-content.is-lesson > .card:first-child > h2:first-child {
+  display: none;
+}
+.lesson-content h2 {
+  font-size: clamp(1.1rem, 3vw, 1.25rem);
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+  color: var(--lc-primary);
+}
+.lesson-content .card > h3:first-child {
+  margin-top: 0;
+}
+.lesson-content h3 {
+  font-size: clamp(1rem, 2.5vw, 1.05rem);
+  font-weight: 700;
+  margin: 1rem 0 0.5rem;
+}
+.lesson-content h4 {
+  font-weight: 600;
+  margin: 0.25rem 0 0.5rem;
+}
+.lesson-content p,
+.lesson-content li {
+  color: var(--lc-muted);
+  font-size: clamp(0.98rem, 2.2vw, 1rem);
+}
+.lesson-content p {
+  margin: 0 0 0.75rem;
+}
+.lesson-content strong {
+  color: var(--lc-text);
+}
+.lesson-content ul,
+.lesson-content ol {
+  padding-left: 1.25rem;
+  margin: 0 0 0.75rem;
+}
+.lesson-content ul {
+  list-style: disc;
+}
+.lesson-content ol {
+  list-style: decimal;
+}
+.lesson-content li {
+  margin: 0.25rem 0;
+}
+.lesson-content a:not(.btn) {
+  color: var(--lc-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.lesson-content .checklist {
+  padding-left: 0;
+}
+.lesson-content .checklist li {
+  list-style: none;
+  position: relative;
+  padding-left: 1.8rem;
+  margin: 0.5rem 0;
+}
+.lesson-content .checklist li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(22, 163, 74, 0.12);
+  color: var(--lc-success);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.lesson-content .badge {
+  display: inline-block;
+  background: rgba(15, 122, 229, 0.1);
+  color: var(--lc-primary);
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+.lesson-content .muted {
+  color: var(--lc-muted);
+}
+.lesson-content .note {
+  background: #fff8e1;
+  border: 1px solid #f7e7b9;
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 1rem 0;
+  color: var(--lc-muted);
+}
+.lesson-content .note strong {
+  color: #6b5200;
+}
+.lesson-content .btn {
+  display: inline-block;
+  background: var(--lc-primary);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.8rem 1.1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  margin: 0.25rem 0;
+  box-shadow: 0 1px 2px rgba(15, 122, 229, 0.25);
+}
+.lesson-content .btn.secondary {
+  background: #fff;
+  color: var(--lc-primary);
+  border: 1px solid rgba(15, 122, 229, 0.35);
+}
+.lesson-content .btn:hover {
+  filter: brightness(0.97);
+}
+.lesson-content pre,
+.lesson-content code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+.lesson-content pre {
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 1rem;
+  border-radius: 12px;
+  overflow-x: auto;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0 0 0.75rem;
+  /* pre-wrap keeps indentation but wraps long caption/prompt lines on phones */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lesson-content .template {
+  background: var(--lc-surface);
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 0 0 0.75rem;
+}
+.lesson-content .upsell {
+  background: linear-gradient(135deg, rgba(15, 122, 229, 0.06) 0%, rgba(15, 122, 229, 0.03) 100%);
+  border: 1px solid rgba(15, 122, 229, 0.25);
+}
+.lesson-content .two-col {
+  display: grid;
+  gap: 1rem;
+}
+.lesson-content .two-col > .card {
+  margin-bottom: 0;
+}
+@media (min-width: 820px) {
+  .lesson-content .two-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

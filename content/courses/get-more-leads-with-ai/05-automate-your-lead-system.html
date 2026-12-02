@@ -1,0 +1,23 @@
+<div class="card">
+  <h2>Module 5: Automate your lead system</h2>
+  <p><strong>Time:</strong> 35 – 50 minutes</p>
+  <h3>Make Blueprint – Tally → Email (+ optional Sheet)</h3>
+  <div class="template">
+    <h4>Import JSON</h4>
+    <pre>{
+  "name": "Get More Leads – Tally to Email",
+  "flow": [
+    { "id": 1, "module": "tally:watchNewSubmissions", "parameters": { "formId": "{{1.formId}}" } },
+    { "id": 2, "module": "email:sendEmail", "parameters": {
+        "to": "{{2.to}}",
+        "subject": "New lead: {{1.data.What do you need?}}",
+        "body": "New enquiry\n\nName: {{1.data.Full name}}\nWhatsApp: {{1.data.Your WhatsApp number}}\nEnquiry: {{1.data.What do you need?}}"
+      }
+    }
+  ]
+}</pre>
+    <p class="muted">Import into Make → select your form → add your email → turn ON.</p>
+    <p><a class="btn secondary" href="/api/blueprints/get-more-leads-tally-to-email.json" download="get-more-leads-tally-to-email.json">Download get-more-leads-tally-to-email.json</a></p>
+  </div>
+  <div class="note"><strong>Tip:</strong> Start with Email only. It's reliable and works for everyone.</div>
+</div>

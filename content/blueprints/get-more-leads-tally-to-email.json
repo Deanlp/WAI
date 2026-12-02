@@ -1,0 +1,12 @@
+{
+  "name": "Get More Leads – Tally to Email",
+  "flow": [
+    { "id": 1, "module": "tally:watchNewSubmissions", "parameters": { "formId": "{{1.formId}}" } },
+    { "id": 2, "module": "email:sendEmail", "parameters": {
+        "to": "{{2.to}}",
+        "subject": "New lead: {{1.data.What do you need?}}",
+        "body": "New enquiry\n\nName: {{1.data.Full name}}\nWhatsApp: {{1.data.Your WhatsApp number}}\nEnquiry: {{1.data.What do you need?}}"
+      }
+    }
+  ]
+}

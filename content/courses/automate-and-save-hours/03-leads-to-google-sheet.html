@@ -1,0 +1,12 @@
+<div class="card"><h2>Module 3: Automation 1 – Leads → Google Sheet</h2><p><strong>Time:</strong> 30 – 40 minutes</p><h3>Blueprint</h3><pre>{
+  "name": "Leads to Google Sheet",
+  "flow": [
+    { "id": 1, "module": "tally:watchNewSubmissions" },
+    { "id": 2, "module": "google-sheets:addRow", "parameters": {
+        "sheetId": "{{2.sheetId}}",
+        "tableRange": "Sheet1!A:D",
+        "values": [ "{{formatDate(now; \"YYYY-MM-DD HH:mm\")}}", "{{1.data.Full name}}", "{{1.data.Your WhatsApp number}}", "{{1.data.What do you need?}}" ]
+      }
+    }
+  ]
+}</pre><p><a class="btn secondary" href="/api/blueprints/leads-to-google-sheet.json" download="leads-to-google-sheet.json">Download leads-to-google-sheet.json</a></p><ul class="checklist"><li>Created sheet with headers: Date, Name, WhatsApp, Enquiry</li><li>Imported blueprint and mapped sheet</li><li>Tested → works → scenario ON</li></ul></div>

@@ -1,0 +1,50 @@
+<div class="card" id="lesson-4">
+  <h2>Lesson 4: Automate your lead notification with Make.com</h2>
+  <p><strong>Time:</strong> 10 – 15 minutes | <strong>Outcome:</strong> Automatic email when someone submits your form</p>
+  <h3>Step-by-step</h3>
+  <ol>
+    <li>Go to <a href="https://www.make.com/" target="_blank" rel="noopener">make.com</a> and create a free account.</li>
+    <li>Click <strong>Create a scenario</strong> (top right).</li>
+    <li>Add first module: <strong>Tally.so → Watch New Submissions</strong>. Connect your account and select your form.</li>
+    <li>Click <strong>Run once</strong>, then submit a test entry on your form to pull through data.</li>
+    <li>Add second module: <strong>Email → Send an Email</strong>.</li>
+    <li>Fill in: <strong>To</strong> = your email, <strong>Subject</strong> = "New lead: [Enquiry]", <strong>Content</strong> = include Name, WhatsApp number and Enquiry (map from Tally).</li>
+    <li><strong>Run once</strong> and check your inbox for the test email.</li>
+    <li>Toggle the scenario <strong>ON</strong> (bottom left) to run automatically.</li>
+  </ol>
+  <h3>Make.com Blueprint (import in 1 click)</h3>
+  <div class="template">
+    <h4>Download/import blueprint</h4>
+    <p>Download this JSON file and import into Make: <strong>Scenarios → Import</strong>.</p>
+    <a class="btn secondary" href="/api/blueprints/get-1-lead-tally-to-email.json" download="get-1-lead-tally-to-email.json">Download get-1-lead-tally-to-email.json</a>
+    <h4>Blueprint JSON (copy &amp; paste)</h4>
+    <pre>{
+  "name": "Get 1 Lead – Tally to Email",
+  "flow": [
+    {
+      "id": 1,
+      "module": "tally:watchNewSubmissions",
+      "version": 1,
+      "parameters": {
+        "formId": "{{1.formId}}"
+      }
+    },
+    {
+      "id": 2,
+      "module": "email:sendEmail",
+      "version": 1,
+      "parameters": {
+        "to": "{{2.to}}",
+        "subject": "New lead: {{1.data.Enquiry}}",
+        "body": "Hi there,\n\nYou have a new enquiry!\n\nName: {{1.data.Full name}}\nWhatsApp: {{1.data.Your WhatsApp number}}\nEnquiry: {{1.data.What do you need?}}\n\nSubmitted via your lead form."
+      }
+    }
+  ],
+  "metadata": {
+    "description": "Tally form submission → Email notification"
+  }
+}</pre>
+    <p class="muted">After importing: select your form in module 1 and add your email in module 2, then turn ON.</p>
+  </div>
+  <ul class="checklist"><li>I've imported the blueprint (or built it), tested it, and turned the scenario ON.</li></ul>
+</div>

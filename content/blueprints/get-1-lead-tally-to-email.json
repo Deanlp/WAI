@@ -1,0 +1,26 @@
+{
+  "name": "Get 1 Lead – Tally to Email",
+  "flow": [
+    {
+      "id": 1,
+      "module": "tally:watchNewSubmissions",
+      "version": 1,
+      "parameters": {
+        "formId": "{{1.formId}}"
+      }
+    },
+    {
+      "id": 2,
+      "module": "email:sendEmail",
+      "version": 1,
+      "parameters": {
+        "to": "{{2.to}}",
+        "subject": "New lead: {{1.data.Enquiry}}",
+        "body": "Hi there,\n\nYou have a new enquiry!\n\nName: {{1.data.Full name}}\nWhatsApp: {{1.data.Your WhatsApp number}}\nEnquiry: {{1.data.What do you need?}}\n\nSubmitted via your lead form."
+      }
+    }
+  ],
+  "metadata": {
+    "description": "Tally form submission → Email notification"
+  }
+}

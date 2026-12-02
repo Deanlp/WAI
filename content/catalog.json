@@ -1,0 +1,83 @@
+{
+  "courses": [
+    {
+      "slug": "get-1-lead-this-week",
+      "title": "Get 1 Lead This Week",
+      "subtitle": "No Code, No Cost",
+      "description": "Get your small business its first lead using AI and automation in under 60 minutes. Built for South Africa.",
+      "price_zar": 0,
+      "is_free": true,
+      "order": 1,
+      "duration_label": "30 – 60 minutes",
+      "outcome": "Working lead capture form + automatic email notification",
+      "lessons": [
+        { "slug": "pick-the-lead-you-can-actually-get", "title": "Lesson 1: Pick the lead you can actually get", "file": "01-pick-the-lead-you-can-actually-get.html", "duration_minutes": 4, "video_filename": "L1_pick_your_lead.mp4",
+          "summary": "Why leads slip away in busy WhatsApp inboxes, and the One Offer Rule: pick one specific offer (like a R250 basic car wash or a free geyser check quote), decide who needs it and where you'll share it this week." },
+        { "slug": "build-your-free-lead-capture-form", "title": "Lesson 2: Build your free lead capture form", "file": "02-build-your-free-lead-capture-form.html", "duration_minutes": 7, "video_filename": "L2_build_your_form.mp4",
+          "summary": "Build a free, mobile-friendly Tally.so form that asks only for what you need: name, WhatsApp number and enquiry. Includes the Tally blueprint." },
+        { "slug": "write-your-confirmation-message-with-ai", "title": "Lesson 3: Write your confirmation message with AI", "file": "03-write-your-confirmation-message-with-ai.html", "duration_minutes": 3, "video_filename": "L3_confirmation_with_ai.mp4",
+          "summary": "Use a free AI tool and a copy-and-paste prompt to write a short, friendly confirmation message." },
+        { "slug": "automate-your-lead-notification-with-make", "title": "Lesson 4: Automate your lead notification with Make.com", "file": "04-automate-your-lead-notification-with-make.html", "duration_minutes": 15, "video_filename": "L4_automate_with_make.mp4",
+          "summary": "Connect your form to Make.com so you get an email the moment someone enquires. Includes the ready-to-import Make blueprint." },
+        { "slug": "test-share-and-your-next-step", "title": "Lesson 5: Test, share & your next step", "file": "05-test-share-and-your-next-step.html", "duration_minutes": 4, "video_filename": "L5_test_share_next.mp4",
+          "summary": "Do a final live test, share your form with a ready-to-paste caption, and choose your next step." }
+      ]
+    },
+    {
+      "slug": "get-more-leads-with-ai",
+      "title": "Get More Leads with AI",
+      "subtitle": "Complete lead system, ready to share",
+      "description": "Build a complete lead system with AI and automation. No code. A working lead system with follow-ups (Tally + Make) you can share today.",
+      "price_zar": 699,
+      "is_free": false,
+      "order": 2,
+      "duration_label": "2 – 3 hours",
+      "outcome": "A complete, working lead system with follow-ups (Tally + Make) you can share today",
+      "lessons": [
+        { "slug": "fix-your-leaky-funnel", "title": "Module 1: Fix your leaky funnel", "file": "01-fix-your-leaky-funnel.html", "duration_minutes": 12, "video_filename": "GML_M1_leaky_funnel.mp4",
+          "summary": "Find where your leads come from and how each one gets lost. The fix: one offer → one form → automatic notification." },
+        { "slug": "craft-your-one-offer", "title": "Module 2: Craft your One Offer", "file": "02-craft-your-one-offer.html", "duration_minutes": 15, "video_filename": "GML_M2_one_offer.mp4",
+          "summary": "Craft one specific offer that solves a small, urgent problem and is easy to share." },
+        { "slug": "build-your-lead-form-with-ai", "title": "Module 3: Build your lead form with AI", "file": "03-build-your-lead-form-with-ai.html", "duration_minutes": 20, "video_filename": "GML_M3_form_with_ai.mp4",
+          "summary": "Use AI to write your form title, description and field labels, then build it in Tally." },
+        { "slug": "write-follow-ups-with-ai", "title": "Module 4: Write follow-ups with AI", "file": "04-write-follow-ups-with-ai.html", "duration_minutes": 14, "video_filename": "GML_M4_followups.mp4",
+          "summary": "Prompts for a confirmation message and a polite 24-hour follow-up." },
+        { "slug": "automate-your-lead-system", "title": "Module 5: Automate your lead system", "file": "05-automate-your-lead-system.html", "duration_minutes": 50, "video_filename": "GML_M5_automate.mp4",
+          "summary": "Import the Make blueprint (Tally → Email), test end-to-end and switch it on." },
+        { "slug": "share-and-get-your-first-lead", "title": "Module 6: Share & get your first lead", "file": "06-share-and-get-your-first-lead.html", "duration_minutes": 12, "video_filename": "GML_M6_share.mp4",
+          "summary": "Three ready-to-use captions for WhatsApp Status, Facebook Groups and past customers." }
+      ]
+    },
+    {
+      "slug": "automate-and-save-hours",
+      "title": "Automate & Save Hours",
+      "subtitle": "Build 3 working automations in Make.com",
+      "description": "Build 3 working automations in Make.com: Leads → Google Sheet, Quote request → Instant confirmation, and Follow-up after 24 hours.",
+      "price_zar": 999,
+      "is_free": false,
+      "order": 3,
+      "duration_label": "3 – 4 hours",
+      "outcome": "Build 3 working automations in Make.com (Leads → Sheet, Quote confirmation, Follow-up after 24 hours)",
+      "lessons": [
+        { "slug": "automation-mindset", "title": "Module 1: Automation mindset", "file": "01-automation-mindset.html", "duration_minutes": 12, "video_filename": "ASH_M1_mindset.mp4",
+          "summary": "What to automate (repetitive, frequent, rule-based) and what not to. List three weekly tasks to automate." },
+        { "slug": "make-com-essentials", "title": "Module 2: Make.com essentials", "file": "02-make-com-essentials.html", "duration_minutes": 25, "video_filename": "ASH_M2_make_essentials.mp4",
+          "summary": "Scenarios, triggers, actions and filters – and how to test safely with Run once." },
+        { "slug": "leads-to-google-sheet", "title": "Module 3: Automation 1 – Leads → Google Sheet", "file": "03-leads-to-google-sheet.html", "duration_minutes": 40, "video_filename": "ASH_M3_leads_to_sheet.mp4",
+          "summary": "Save every lead to a Google Sheet automatically. Includes the importable blueprint." },
+        { "slug": "quote-request-instant-confirmation", "title": "Module 4: Automation 2 – Quote request → Instant confirmation", "file": "04-quote-request-instant-confirmation.html", "duration_minutes": 45, "video_filename": "ASH_M4_quote_confirmation.mp4",
+          "summary": "Send an instant confirmation the moment someone requests a quote." },
+        { "slug": "follow-up-after-24-hours", "title": "Module 5: Automation 3 – Follow-up after 24 hours", "file": "05-follow-up-after-24-hours.html", "duration_minutes": 50, "video_filename": "ASH_M5_followup_24h.mp4",
+          "summary": "Recover warm leads with a polite follow-up after 24 hours – tested safely with a short delay first." },
+        { "slug": "troubleshooting-and-next-steps", "title": "Module 6: Troubleshooting & next steps", "file": "06-troubleshooting-and-next-steps.html", "duration_minutes": 15, "video_filename": "ASH_M6_troubleshoot_upsell.mp4",
+          "summary": "Fix common issues with a step-by-step testing checklist, and plan what to build next." }
+      ]
+    }
+  ],
+  "blueprints": [
+    { "file": "get-1-lead-tally-form.json", "course": "get-1-lead-this-week" },
+    { "file": "get-1-lead-tally-to-email.json", "course": "get-1-lead-this-week" },
+    { "file": "get-more-leads-tally-to-email.json", "course": "get-more-leads-with-ai" },
+    { "file": "leads-to-google-sheet.json", "course": "automate-and-save-hours" }
+  ]
+}

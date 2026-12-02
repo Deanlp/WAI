@@ -1,0 +1,12 @@
+{
+  "name": "Get 1 Lead – Tally Blueprint",
+  "duplicatableLink": "https://tally.so/r/wzyJ9M",
+  "title": "Get your [Your Offer] – Quick enquiry",
+  "description": "We only use your details to respond to your enquiry.",
+  "fields": [
+    { "order": 1, "label": "Full name", "type": "Short text", "required": true },
+    { "order": 2, "label": "Your WhatsApp number", "type": "Phone number", "required": true },
+    { "order": 3, "label": "What do you need?", "type": "Short text", "required": true }
+  ],
+  "note": "Tally has no JSON import. Use the duplicatable link above, or build the form by hand using these fields."
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Leads to Google Sheet",
+  "flow": [
+    { "id": 1, "module": "tally:watchNewSubmissions" },
+    { "id": 2, "module": "google-sheets:addRow", "parameters": {
+        "sheetId": "{{2.sheetId}}",
+        "tableRange": "Sheet1!A:D",
+        "values": [ "{{formatDate(now; \"YYYY-MM-DD HH:mm\")}}", "{{1.data.Full name}}", "{{1.data.Your WhatsApp number}}", "{{1.data.What do you need?}}" ]
+      }
+    }
+  ]
+}

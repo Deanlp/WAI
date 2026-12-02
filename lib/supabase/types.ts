@@ -1,0 +1,174 @@
+/**
+ * Database types for supabase-js. Hand-written to match
+ * supabase/migrations/20261202000000_init_schema.sql.
+ * Regenerate with: npx supabase gen types typescript --project-id <id> > lib/supabase/types.ts
+ */
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+
+type Timestamps = { created_at: string; updated_at: string };
+
+export type ProfileRow = { id: string; full_name: string | null; email: string | null } & Timestamps;
+export type CourseRow = {
+  id: string;
+  slug: string;
+  title: string;
+  subtitle: string | null;
+  description: string;
+  overview_html: string | null;
+  outcome: string | null;
+  duration_label: string | null;
+  price_zar: number;
+  is_free: boolean;
+  order: number;
+  cover_image_url: string | null;
+} & Timestamps;
+export type LessonRow = {
+  id: string;
+  course_id: string;
+  slug: string;
+  title: string;
+  summary: string | null;
+  content_html: string;
+  video_url: string | null;
+  video_type: "youtube" | "mp4" | null;
+  order: number;
+  duration_minutes: number | null;
+} & Timestamps;
+export type LessonOutlineRow = {
+  id: string;
+  course_id: string;
+  slug: string;
+  title: string;
+  summary: string | null;
+  order: number;
+  duration_minutes: number | null;
+  has_video: boolean;
+};
+export type EnrollmentRow = {
+  id: string;
+  user_id: string;
+  course_id: string;
+  status: "active" | "cancelled";
+  source: "free" | "payfast";
+  payment_reference: string | null;
+  paid_at: string | null;
+  amount_zar: number;
+} & Timestamps;
+export type OrderStatus = "pending" | "paid" | "failed" | "cancelled";
+export type OrderRow = {
+  id: string;
+  order_id: string;
+  user_id: string | null;
+  course_id: string;
+  amount_zar: number;
+  status: OrderStatus;
+  payfast_payment_id: string | null;
+  payfast_signature: string | null;
+  raw_payload: Json | null;
+} & Timestamps;
+export type UserProgressRow = {
+  id: string;
+  user_id: string;
+  course_id: string;
+  lesson_id: string;
+  completed_at: string;
+  created_at: string;
+};
+
+type Optional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;
+type Table<Row, Insert, Rels extends unknown[] = []> = {
+  Row: Row;
+  Insert: Insert;
+  Update: Partial<Insert>;
+  Relationships: Rels;
+};
+
+export type Database = {
+  public: {
+    Tables: {
+      profiles: Table<ProfileRow, Optional<ProfileRow, "full_name" | "email" | "created_at" | "updated_at">>;
+      courses: Table<
+        CourseRow,
+        Optional<
+          CourseRow,
+          | "id"
+          | "subtitle"
+          | "description"
+          | "overview_html"
+          | "outcome"
+          | "duration_label"
+          | "price_zar"
+          | "is_free"
+          | "order"
+          | "cover_image_url"
+          | "created_at"
+          | "updated_at"
+        >
+      >;
+      lessons: Table<
+        LessonRow,
+        Optional<LessonRow, "id" | "summary" | "video_url" | "video_type" | "duration_minutes" | "created_at" | "updated_at">,
+        [
+          {
+            foreignKeyName: "lessons_course_id_fkey";
+            columns: ["course_id"];
+            isOneToOne: false;
+            referencedRelation: "courses";
+            referencedColumns: ["id"];
+          },
+        ]
+      >;
+      enrollments: Table<
+        EnrollmentRow,
+        Optional<EnrollmentRow, "id" | "status" | "payment_reference" | "paid_at" | "amount_zar" | "created_at" | "updated_at">,
+        [
+          {
+            foreignKeyName: "enrollments_course_id_fkey";
+            columns: ["course_id"];
+            isOneToOne: false;
+            referencedRelation: "courses";
+            referencedColumns: ["id"];
+          },
+        ]
+      >;
+      orders: Table<
+        OrderRow,
+        Optional<
+          OrderRow,
+          "id" | "user_id" | "status" | "payfast_payment_id" | "payfast_signature" | "raw_payload" | "created_at" | "updated_at"
+        >,
+        [
+          {
+            foreignKeyName: "orders_course_id_fkey";
+            columns: ["course_id"];
+            isOneToOne: false;
+            referencedRelation: "courses";
+            referencedColumns: ["id"];
+          },
+        ]
+      >;
+      user_progress: Table<
+        UserProgressRow,
+        Optional<UserProgressRow, "id" | "completed_at" | "created_at">,
+        [
+          {
+            foreignKeyName: "user_progress_lesson_id_fkey";
+            columns: ["lesson_id"];
+            isOneToOne: false;
+            referencedRelation: "lessons";
+            referencedColumns: ["id"];
+          },
+        ]
+      >;
+    };
+    Views: {
+      lesson_outlines: { Row: LessonOutlineRow; Relationships: [] };
+    };
+    Functions: {
+      has_course_access: { Args: { p_course_id: string }; Returns: boolean };
+      enrol_in_free_course: { Args: { p_course_id: string }; Returns: undefined };
+    };
+    Enums: { [_ in never]: never };
+    CompositeTypes: { [_ in never]: never };
+  };
+};
