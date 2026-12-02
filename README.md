@@ -81,7 +81,7 @@ Go to **Workers & Pages → mai-academy → Settings → Domains & Routes → Ad
 
 ### 2.3 Automatic deploys from GitHub (optional)
 Go to **Workers & Pages → mai-academy → Settings → Build** and connect the repo:
-- Build command: `npx opennextjs-cloudflare build`
+- Build command: `npm run build` (runs the OpenNext Cloudflare build; `npx opennextjs-cloudflare build` is equivalent)
 - Deploy command: `npx opennextjs-cloudflare deploy`
 - **Build variables:** the three `NEXT_PUBLIC_*` values (runtime variables are *not* visible during the build).
 
