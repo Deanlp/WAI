@@ -1,0 +1,46 @@
+{
+  "name": "Follow-up sequence – 24h / 3 days / 7 days",
+  "scheduling": { "type": "daily", "time": "08:00" },
+  "flow": [
+    { "id": 1, "module": "google-sheets:searchRows", "parameters": {
+        "sheetId": "{{1.sheetId}}", "sheetName": "Follow-ups", "tableContainsHeaders": true,
+        "filter": [ [ { "a": "Status", "o": "text:equal", "b": "Open" } ] ]
+      }
+    },
+    { "id": 2, "module": "builtin:BasicRouter", "routes": [
+      {
+        "filter": { "name": "Message 1 – 24 hours", "conditions": [ [
+          { "a": "{{dateDifference(now; 1.`Quote sent`; \"days\")}}", "o": "number:greaterorequal", "b": "1" },
+          { "a": "{{1.`FU1 sent`}}", "o": "notexist" }
+        ] ] },
+        "flow": [
+          { "id": 3, "module": "email:sendEmail", "parameters": { "to": "{{1.Email}}", "subject": "Your quote for {{1.Job}}", "body": "[Paste message 1 here – use {{1.Name}} and {{1.Job}}]" } },
+          { "id": 4, "module": "email:sendEmail", "parameters": { "to": "{{4.to}}", "subject": "FU1 sent to {{1.Name}} – WhatsApp too?", "body": "Tap to send: https://wa.me/{{1.WhatsApp}}" } },
+          { "id": 5, "module": "google-sheets:updateRow", "parameters": { "rowNumber": "{{1.__ROW_NUMBER__}}", "values": { "FU1 sent": "{{formatDate(now; \"YYYY-MM-DD\")}}" } } }
+        ]
+      },
+      {
+        "filter": { "name": "Message 2 – 3 days", "conditions": [ [
+          { "a": "{{dateDifference(now; 1.`Quote sent`; \"days\")}}", "o": "number:greaterorequal", "b": "3" },
+          { "a": "{{1.`FU1 sent`}}", "o": "exist" },
+          { "a": "{{1.`FU2 sent`}}", "o": "notexist" }
+        ] ] },
+        "flow": [
+          { "id": 6, "module": "email:sendEmail", "parameters": { "to": "{{1.Email}}", "subject": "Quick follow-up: {{1.Job}}", "body": "[Paste message 2 here]" } },
+          { "id": 7, "module": "google-sheets:updateRow", "parameters": { "rowNumber": "{{1.__ROW_NUMBER__}}", "values": { "FU2 sent": "{{formatDate(now; \"YYYY-MM-DD\")}}" } } }
+        ]
+      },
+      {
+        "filter": { "name": "Message 3 – 7 days", "conditions": [ [
+          { "a": "{{dateDifference(now; 1.`Quote sent`; \"days\")}}", "o": "number:greaterorequal", "b": "7" },
+          { "a": "{{1.`FU2 sent`}}", "o": "exist" },
+          { "a": "{{1.`FU3 sent`}}", "o": "notexist" }
+        ] ] },
+        "flow": [
+          { "id": 8, "module": "email:sendEmail", "parameters": { "to": "{{1.Email}}", "subject": "Closing off your quote for {{1.Job}}", "body": "[Paste message 3 here]" } },
+          { "id": 9, "module": "google-sheets:updateRow", "parameters": { "rowNumber": "{{1.__ROW_NUMBER__}}", "values": { "FU3 sent": "{{formatDate(now; \"YYYY-MM-DD\")}}" } } }
+        ]
+      }
+    ] }
+  ]
+}

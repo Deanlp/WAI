@@ -20,8 +20,8 @@ select 'MAI-20261202-1234', '22222222-2222-2222-2222-222222222222', id, 699, 'pa
 set local role anon;
 select set_config('request.jwt.claim.sub', '', true);
 do $$ begin
-  if (select count(*) from public.courses) <> 3 then raise exception 'anon cannot list courses'; end if;
-  if (select count(*) from public.lesson_outlines) <> 17 then raise exception 'anon cannot read outlines'; end if;
+  if (select count(*) from public.courses) <> 16 then raise exception 'anon cannot list courses'; end if;
+  if (select count(*) from public.lesson_outlines) <> 83 then raise exception 'anon cannot read outlines'; end if;
 end $$;
 do $$ begin
   perform 1 from public.lessons;
@@ -34,7 +34,7 @@ reset role;
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
 do $$ begin
-  if (select count(*) from public.lessons) <> 5 then raise exception 'Alice should see only the 5 free lessons, saw %', (select count(*) from public.lessons); end if;
+  if (select count(*) from public.lessons) <> 14 then raise exception 'Alice should see only the 14 free lessons (3 free courses), saw %', (select count(*) from public.lessons); end if;
   if (select count(*) from public.profiles) <> 1 then raise exception 'Alice sees other profiles'; end if;
   if (select count(*) from public.enrollments) <> 0 then raise exception 'Alice sees Bob''s enrollments'; end if;
   if (select count(*) from public.orders) <> 0 then raise exception 'Alice sees Bob''s orders'; end if;
@@ -89,7 +89,7 @@ end $$;
 -- ---- Bob (paid for course 2) ----
 select set_config('request.jwt.claim.sub', '22222222-2222-2222-2222-222222222222', true);
 do $$ begin
-  if (select count(*) from public.lessons) <> 11 then raise exception 'Bob should see 11 lessons (5 free + 6 paid), saw %', (select count(*) from public.lessons); end if;
+  if (select count(*) from public.lessons) <> 20 then raise exception 'Bob should see 20 lessons (14 free + 6 paid), saw %', (select count(*) from public.lessons); end if;
   if (select count(*) from public.orders) <> 1 then raise exception 'Bob cannot see own order'; end if;
   if (select count(*) from public.user_progress) <> 0 then raise exception 'Bob sees Alice''s progress'; end if;
   if (select full_name from public.profiles) <> 'Bob' then raise exception 'Alice modified Bob''s profile'; end if;

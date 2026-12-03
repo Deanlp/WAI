@@ -251,6 +251,47 @@
   border: 1px solid var(--lc-border);
   border-left: 3px solid var(--lc-primary);
 }
+/* Worksheets and comparison tables: scroll sideways inside their own box on
+   phones so the page itself never scrolls horizontally. */
+.lesson-content .table-wrap {
+  overflow-x: auto;
+  margin: 0 0 0.75rem;
+  border: 1px solid var(--lc-border);
+  border-radius: 12px;
+}
+.lesson-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.lesson-content th,
+.lesson-content td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--lc-border);
+  color: var(--lc-muted);
+  min-width: 8rem;
+}
+.lesson-content th {
+  background: var(--lc-surface);
+  color: var(--lc-text);
+  font-weight: 600;
+}
+.lesson-content tr:last-child td {
+  border-bottom: 0;
+}
+.lesson-content .warn {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 1rem 0;
+  color: var(--lc-muted);
+}
+.lesson-content .warn strong {
+  color: #991b1b;
+}
 .lesson-content .two-col {
   display: grid;
   gap: 1rem;

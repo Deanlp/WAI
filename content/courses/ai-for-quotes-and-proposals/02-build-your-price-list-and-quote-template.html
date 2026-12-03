@@ -1,0 +1,49 @@
+<div class="card">
+  <h2>Module 2: Build your price list &amp; quote template</h2>
+  <p><strong>Time:</strong> 25 – 35 minutes | <strong>Outcome:</strong> A price list sheet and a reusable Google Docs quote template</p>
+  <h3>Step 1 – Price list (Google Sheet)</h3>
+  <p>AI can only quote well if it has your real prices. Create a sheet called <strong>Price List</strong>:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Code</th><th>Item</th><th>Unit</th><th>Price (R)</th><th>Notes</th></tr>
+    <tr><td>CALL</td><td>Call-out fee (within 15 km)</td><td>each</td><td>450</td><td>Waived if job goes ahead</td></tr>
+    <tr><td>LAB</td><td>Labour</td><td>per hour</td><td>550</td><td>Min 1 hour</td></tr>
+    <tr><td>GEY150</td><td>150L geyser supply + install</td><td>each</td><td>9 500</td><td>Incl. CoC</td></tr>
+    <tr><td>TRAV</td><td>Travel beyond 15 km</td><td>per km</td><td>8</td><td></td></tr>
+  </table></div>
+  <div class="note"><strong>Not sure of your prices?</strong> Ask AI to help you check your margins: "My materials cost R…, I take … hours, my hourly rate is R…. What should I charge to make a 30% margin?" Then sanity-check against local competitors.</div>
+  <h3>Step 2 – Quote template (Google Docs)</h3>
+  <p>Create a Google Doc called <strong>Quote Template</strong>. Use <code>{{placeholders}}</code> – the Make automation in Module 5 fills them in.</p>
+  <div class="template">
+    <pre>[YOUR LOGO]   [Business name] | [Phone] | [Email] | [Reg / VAT no.]
+
+QUOTE {{quote_number}}             Date: {{date}}
+For: {{customer_name}} – {{suburb}}
+Valid for 14 days
+
+YOUR REQUEST
+{{summary}}
+
+WHAT WE'LL DO
+{{line_items}}
+
+TOTAL: R {{total}} {{vat_note}}
+
+INCLUDED: {{included}}
+NOT INCLUDED: {{not_included}}
+
+DEPOSIT: {{deposit}} to book. Balance on completion.
+GUARANTEE: 6 months on workmanship.
+
+TO ACCEPT: Reply "YES" on WhatsApp or pay the deposit here: {{payment_link}}
+Thank you – [Your name]</pre>
+  </div>
+  <h3>Step 3 – Ask AI to polish your template</h3>
+  <div class="template">
+    <pre>Here is my quote template for my [trade] business in South Africa: [paste].
+Suggest improvements to make it clearer and more trustworthy for a homeowner. Keep it to 1 page. Don't add legal terms I haven't asked for – list any you think I'm missing separately so I can check them.</pre>
+  </div>
+  <ul class="checklist">
+    <li>Price list sheet has my 10 most common items</li>
+    <li>Quote template has all the placeholders</li>
+  </ul>
+</div>

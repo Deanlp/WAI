@@ -1,0 +1,55 @@
+<div class="card">
+  <h2>Module 4: Automate WhatsApp enquiries → Sheet + email</h2>
+  <p><strong>Time:</strong> 40 – 60 minutes | <strong>Outcome:</strong> Every form enquiry lands in a Google Sheet and your inbox automatically</p>
+  <h3>Step 1 – Create the Google Sheet</h3>
+  <p>New Google Sheet called <strong>WhatsApp Leads</strong>. Row 1 headings:</p>
+  <pre>Date | Name | WhatsApp | Suburb | Need | How soon | Budget | Status | Notes</pre>
+  <h3>Step 2 – Import the Make blueprint</h3>
+  <ol>
+    <li>In <a href="https://www.make.com/" target="_blank" rel="noopener">Make.com</a> → <strong>Scenarios → Create a new scenario</strong> → ⋯ menu → <strong>Import blueprint</strong>.</li>
+    <li>Upload the file below.</li>
+    <li>Module 1 (Tally): connect your Tally account and pick your enquiry form.</li>
+    <li>Module 2 (Google Sheets): connect Google, choose the <strong>WhatsApp Leads</strong> sheet.</li>
+    <li>Module 3 (Email): enter your email address.</li>
+  </ol>
+  <div class="template">
+    <h4>Blueprint – Tally → Google Sheet + Email</h4>
+    <pre>{
+  "name": "WhatsApp Leads – Tally to Sheet + Email",
+  "flow": [
+    { "id": 1, "module": "tally:watchNewSubmissions" },
+    { "id": 2, "module": "google-sheets:addRow", "parameters": {
+        "tableRange": "Sheet1!A:I",
+        "values": ["{{formatDate(now; \"YYYY-MM-DD HH:mm\")}}", "{{1.data.Full name}}", "{{1.data.Your WhatsApp number}}", "{{1.data.Suburb}}", "{{1.data.What do you need?}}", "{{1.data.How soon?}}", "{{1.data.Budget}}", "New", ""]
+    } },
+    { "id": 3, "module": "email:sendEmail", "parameters": {
+        "subject": "New WhatsApp lead: {{1.data.Full name}} ({{1.data.How soon?}})",
+        "body": "Name: {{1.data.Full name}}\nWhatsApp: https://wa.me/{{1.data.Your WhatsApp number}}\nSuburb: {{1.data.Suburb}}\nNeed: {{1.data.What do you need?}}\nHow soon: {{1.data.How soon?}}\nBudget: {{1.data.Budget}}"
+    } }
+  ]
+}</pre>
+    <p><a class="btn secondary" href="/api/blueprints/whatsapp-leads-to-sheet-and-email.json" download="whatsapp-leads-to-sheet-and-email.json">Download whatsapp-leads-to-sheet-and-email.json</a></p>
+  </div>
+  <div class="note"><strong>Tap-to-chat from your email:</strong> The email includes a <code>wa.me</code> link. Tally usually stores numbers as +27…; if the link doesn't open, add a Make <em>replace</em> function to remove the "+" and spaces.</div>
+  <h3>Step 3 – Test safely</h3>
+  <ol>
+    <li>Click <strong>Run once</strong> in Make.</li>
+    <li>Submit a test enquiry on your phone.</li>
+    <li>Check: new row in the sheet, email in your inbox (check spam the first time).</li>
+    <li>Switch the scenario <strong>ON</strong> and set scheduling to every 15 minutes (free plan) or instant.</li>
+  </ol>
+  <h3>Optional upgrade – WhatsApp Cloud API</h3>
+  <p>Meta's WhatsApp Cloud API lets an automation send WhatsApp messages directly (e.g. an instant confirmation from your business number). Know before you go:</p>
+  <ul>
+    <li>You need a Meta Business account and a number <em>not</em> already on the WhatsApp app (or you migrate it).</li>
+    <li>Messages you start (outside a 24-hour customer-initiated window) must use pre-approved templates, and Meta charges per message – check current rates.</li>
+    <li>Customers must have opted in to receive WhatsApp messages from you (POPIA s69 for marketing).</li>
+  </ul>
+  <p>For most small businesses, the email + Sheet setup plus your quick replies is enough. If you want the Cloud API built for you, see our Custom Automation service in Module 6.</p>
+  <ul class="checklist">
+    <li>Sheet created with the 9 headings</li>
+    <li>Blueprint imported and connected</li>
+    <li>Test enquiry appears in the sheet and inbox</li>
+    <li>Scenario switched ON</li>
+  </ul>
+</div>

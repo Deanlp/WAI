@@ -4,6 +4,11 @@ import get1LeadForm from "@/content/blueprints/get-1-lead-tally-form.json";
 import get1LeadMake from "@/content/blueprints/get-1-lead-tally-to-email.json";
 import getMoreLeadsMake from "@/content/blueprints/get-more-leads-tally-to-email.json";
 import leadsToSheet from "@/content/blueprints/leads-to-google-sheet.json";
+import whatsappLeadsToSheet from "@/content/blueprints/whatsapp-leads-to-sheet-and-email.json";
+import whatsappLeadQualifier from "@/content/blueprints/whatsapp-lead-qualifier.json";
+import quoteRequestToAiDraft from "@/content/blueprints/quote-request-to-ai-draft.json";
+import reviewRequestAfterJob from "@/content/blueprints/review-request-after-job.json";
+import followUpSequence from "@/content/blueprints/follow-up-sequence-24h-3d-7d.json";
 import { getCourseBySlug, hasCourseAccess } from "@/lib/courses/queries";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getUser } from "@/lib/supabase/server";
@@ -16,6 +21,11 @@ const BUNDLED: Record<string, unknown> = {
   "get-1-lead-tally-to-email.json": get1LeadMake,
   "get-more-leads-tally-to-email.json": getMoreLeadsMake,
   "leads-to-google-sheet.json": leadsToSheet,
+  "whatsapp-leads-to-sheet-and-email.json": whatsappLeadsToSheet,
+  "whatsapp-lead-qualifier.json": whatsappLeadQualifier,
+  "quote-request-to-ai-draft.json": quoteRequestToAiDraft,
+  "review-request-after-job.json": reviewRequestAfterJob,
+  "follow-up-sequence-24h-3d-7d.json": followUpSequence,
 };
 
 /**

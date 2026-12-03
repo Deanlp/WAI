@@ -3,7 +3,10 @@
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient, getUser } from "@/lib/supabase/server";
+import { redirect } from "next/navigation";
 import { getPayfastConfig } from "@/lib/payfast/config";
+import { fulfilPaidOrder } from "@/lib/payments/fulfil";
+import { isDemoPayments } from "@/lib/payments/mode";
 import {
   formatPayfastAmount,
   generateCheckoutSignature,
@@ -13,7 +16,7 @@ import {
 } from "@/lib/payfast/signature";
 
 export type CreateOrderResult =
-  | { ok: true; processUrl: string; fields: [string, string][]; orderId: string }
+  | { ok: true; processUrl: string; method: "post" | "get"; fields: [string, string][]; orderId: string }
   | { ok: false; error: string; redirectTo?: string };
 
 const inputSchema = z.object({ courseSlug: z.string().min(1).max(100) });
@@ -49,19 +52,28 @@ export async function createPayfastOrder(input: { courseSlug: string }): Promise
     .maybeSingle();
   if (existing) return { ok: false, error: "You already have this course.", redirectTo: `/courses/${course.slug}` };
 
-  let config: ReturnType<typeof getPayfastConfig>;
-  try {
-    config = getPayfastConfig();
-  } catch (e) {
-    console.error(e);
-    return { ok: false, error: "Payments aren't set up yet. Please try again later." };
+  const demo = isDemoPayments();
+  let config: ReturnType<typeof getPayfastConfig> | null = null;
+  if (!demo) {
+    try {
+      config = getPayfastConfig();
+    } catch (e) {
+      console.error(e);
+      return { ok: false, error: "Payments aren't set up yet. Please try again later." };
+    }
   }
 
   const { data: profile } = await supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle();
 
   // Insert the pending order (service role – orders are not user-writable).
   // Retry on the rare MAI-YYYYMMDD-XXXX collision.
-  const admin = createAdminClient();
+  let admin: ReturnType<typeof createAdminClient>;
+  try {
+    admin = createAdminClient();
+  } catch (e) {
+    console.error(e);
+    return { ok: false, error: "Payments aren't set up yet. Please try again later." };
+  }
   let orderId = "";
   for (let attempt = 0; attempt < 5; attempt++) {
     orderId = generateOrderId();
@@ -78,6 +90,9 @@ export async function createPayfastOrder(input: { courseSlug: string }): Promise
       return { ok: false, error: "Couldn't start checkout. Please try again." };
     }
   }
+
+  // Demo mode: same pending order, but "pay" on our own demo page instead of Payfast.
+  if (!config) return { ok: true, processUrl: "/checkout/demo-pay", method: "get", fields: [["order", orderId]], orderId };
 
   // NOTE: Payfast processes ZAR only, so there is no "currency" form field –
   // adding unknown fields would break the signature. All amounts are rand.
@@ -104,7 +119,7 @@ export async function createPayfastOrder(input: { courseSlug: string }): Promise
   ]);
   fields.push(["signature", signature]);
 
-  return { ok: true, processUrl: config.processUrl, fields, orderId };
+  return { ok: true, processUrl: config.processUrl, method: "post", fields, orderId };
 }
 
 /** Called from /checkout/cancel – marks the user's own pending order as cancelled. */
@@ -118,4 +133,39 @@ export async function cancelPendingOrder(orderId: string) {
     .eq("order_id", orderId)
     .eq("user_id", user.id)
     .eq("status", "pending");
+}
+
+/**
+ * DEMO PAYMENTS ONLY (PAYMENT_MODE=demo): the "Complete payment" button on
+ * /checkout/demo-pay. Marks the buyer's own pending order paid and unlocks the
+ * course through the same fulfilment code as a verified Payfast ITN.
+ */
+export async function completeDemoPayment(formData: FormData) {
+  const orderId = String(formData.get("order") ?? "");
+  if (!isDemoPayments() || !/^MAI-\d{8}-\d{4}$/.test(orderId)) redirect("/courses");
+
+  const user = await getUser();
+  if (!user) redirect(`/login?redirect=${encodeURIComponent(`/checkout/demo-pay?order=${orderId}`)}`);
+
+  const admin = createAdminClient();
+  const { data: order } = await admin
+    .from("orders")
+    .select("id, order_id, user_id, course_id, amount_zar, status")
+    .eq("order_id", orderId)
+    .eq("user_id", user.id)
+    .maybeSingle();
+  if (!order) redirect("/courses");
+
+  if (order.status === "pending") {
+    await fulfilPaidOrder(admin, order, {
+      paymentReference: `DEMO-${order.order_id}`,
+      audit: {
+        raw_payload: { demo: true, payment_status: "COMPLETE", confirmed_at: new Date().toISOString() },
+        payfast_payment_id: null,
+        payfast_signature: null,
+      },
+      logPrefix: "[demo-payment]",
+    });
+  }
+  redirect(`/checkout/success?order=${order.order_id}`);
 }

@@ -8,6 +8,7 @@ import { OrderStatusPoller } from "@/components/checkout/order-status-poller";
 import { lessonHref } from "@/lib/courses/queries";
 import { createClient, getUser } from "@/lib/supabase/server";
 import { siteConfig } from "@/lib/site-config";
+import { isDemoPayments } from "@/lib/payments/mode";
 import { formatZAR } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Payment received", robots: { index: false } };
@@ -67,10 +68,10 @@ export default async function CheckoutSuccessPage(props: { searchParams: Promise
     return (
       <Shell>
         <CheckCircle2 className="h-12 w-12 text-success" aria-hidden="true" />
-        <CardTitle as="h1" className="text-2xl">Payment successful – you&apos;re in!</CardTitle>
+        <CardTitle as="h1" className="text-2xl">{isDemoPayments() ? "You\u2019re in!" : "Payment successful – you\u2019re in!"}</CardTitle>
         <p className="text-muted-foreground">
           Thank you. <strong className="text-foreground">{course.title}</strong> is unlocked. Order {order.order_id} ·{" "}
-          {formatZAR(order.amount_zar)}. Payfast will email you a receipt.
+          {isDemoPayments() ? "No payment was taken." : `${formatZAR(order.amount_zar)}. Payfast will email you a receipt.`}
         </p>
         <div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-center">
           <Button asChild size="lg">
