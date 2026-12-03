@@ -15,6 +15,7 @@ export async function GET() {
     SUPABASE_SERVICE_ROLE_KEY: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY),
     PAYFAST_MERCHANT_ID: Boolean(process.env.PAYFAST_MERCHANT_ID),
     PAYFAST_MERCHANT_KEY: Boolean(process.env.PAYFAST_MERCHANT_KEY),
+    PAYMENT_MODE: process.env.PAYMENT_MODE === "demo" ? "demo" : "payfast",
     PAYFAST_URL_IS_SANDBOX: (process.env.PAYFAST_URL ?? "").includes("sandbox"),
     // Path part only (no host): should be "/" – anything else breaks queries.
     SUPABASE_URL_PATH: (() => {

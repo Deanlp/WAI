@@ -10,6 +10,7 @@ import { getCourseBySlug, getLessonOutline, hasCourseAccess } from "@/lib/course
 import { getUser } from "@/lib/supabase/server";
 import { siteConfig } from "@/lib/site-config";
 import { getPayfastConfig } from "@/lib/payfast/config";
+import { isDemoPayments } from "@/lib/payments/mode";
 import { formatZAR } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Checkout", robots: { index: false } };
@@ -25,6 +26,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ cours
   if (await hasCourseAccess(course)) redirect(`/courses/${course.slug}`);
 
   const outline = await getLessonOutline(course.id);
+  const demo = isDemoPayments();
   let isSandbox = true;
   try {
     isSandbox = getPayfastConfig().isSandbox;
@@ -38,7 +40,16 @@ export default async function CheckoutPage({ params }: { params: Promise<{ cours
       <Breadcrumb items={[{ label: "Courses", href: "/courses" }, { label: course.title, href: `/courses/${course.slug}` }, { label: "Checkout" }]} />
       <h1 className="mt-4 text-3xl font-bold tracking-tight">Checkout</h1>
 
-      {isSandbox && (
+      {demo ? (
+        <Alert variant="warning" className="mt-4">
+          <FlaskConical className="h-4 w-4" aria-hidden="true" />
+          <AlertTitle>Early access – no payment is taken</AlertTitle>
+          <AlertDescription>
+            We&apos;re testing the site. Go through checkout as normal: you won&apos;t be asked for card details and
+            nothing is charged, and the course unlocks straight away.
+          </AlertDescription>
+        </Alert>
+      ) : isSandbox && (
         <Alert variant="warning" className="mt-4">
           <FlaskConical className="h-4 w-4" aria-hidden="true" />
           <AlertTitle>Test mode – no real money is charged</AlertTitle>
@@ -78,12 +89,18 @@ export default async function CheckoutPage({ params }: { params: Promise<{ cours
           {siteConfig.vatNumber && <p className="text-xs text-muted-foreground">Price includes VAT. VAT no. {siteConfig.vatNumber}.</p>}
         </CardContent>
         <CardFooter className="flex flex-col items-stretch gap-3">
-          <PayfastButton courseSlug={course.slug} label={`Pay ${price} securely with Payfast`} />
-          <p className="flex items-start gap-2 text-xs text-muted-foreground">
-            <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-            You&apos;ll be taken to Payfast to pay by card, Instant EFT or other methods. We never see or store your card
-            details. Access is granted as soon as Payfast confirms your payment.
-          </p>
+          {demo ? (
+            <PayfastButton courseSlug={course.slug} label={`Buy now – ${price}`} busyLabel="Starting checkout…" />
+          ) : (
+            <>
+              <PayfastButton courseSlug={course.slug} label={`Pay ${price} securely with Payfast`} />
+              <p className="flex items-start gap-2 text-xs text-muted-foreground">
+                <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+                You&apos;ll be taken to Payfast to pay by card, Instant EFT or other methods. We never see or store your
+                card details. Access is granted as soon as Payfast confirms your payment.
+              </p>
+            </>
+          )}
           <p className="text-xs text-muted-foreground">
             By paying you agree to our{" "}
             <Link href="/terms" className="underline">

@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getPayfastConfig, skipRemoteItnChecks } from "@/lib/payfast/config";
 import { clientIp, confirmWithPayfast, isValidPayfastSource } from "@/lib/payfast/itn";
+import { fulfilPaidOrder } from "@/lib/payments/fulfil";
 import { amountsMatch, itnParamString, verifyItnSignature } from "@/lib/payfast/signature";
 import type { Json } from "@/lib/supabase/types";
 
@@ -100,40 +101,12 @@ export async function POST(request: NextRequest) {
 
   if (paymentStatus === "COMPLETE") {
     // Real money was received – honour it even if the user hit "cancel" earlier.
-    const { error: orderError } = await admin
-      .from("orders")
-      .update({ ...audit, status: "paid" })
-      .eq("id", order.id)
-      .neq("status", "paid");
-    if (orderError) {
-      console.error("[payfast-itn] order update failed", orderError);
-      return new NextResponse("Error", { status: 500 }); // Payfast will retry
-    }
-
-    if (order.user_id) {
-      const { error: enrolError } = await admin.from("enrollments").upsert(
-        {
-          user_id: order.user_id,
-          course_id: order.course_id,
-          status: "active",
-          source: "payfast",
-          payment_reference: data.pf_payment_id ?? order.order_id,
-          paid_at: new Date().toISOString(),
-          amount_zar: order.amount_zar,
-        },
-        { onConflict: "user_id,course_id" }
-      );
-      if (enrolError) {
-        console.error("[payfast-itn] enrolment failed", enrolError);
-        // Roll the order back to pending so the retry processes it again.
-        await admin.from("orders").update({ status: "pending" }).eq("id", order.id);
-        return new NextResponse("Error", { status: 500 });
-      }
-    } else {
-      console.warn("[payfast-itn] paid order has no user (account deleted?)", { order: order.order_id });
-    }
-
-    return new NextResponse("OK", { status: 200 });
+    const result = await fulfilPaidOrder(admin, order, {
+      paymentReference: data.pf_payment_id ?? order.order_id,
+      audit,
+      logPrefix: "[payfast-itn]",
+    });
+    return result.ok ? new NextResponse("OK", { status: 200 }) : new NextResponse("Error", { status: 500 }); // Payfast retries on 500
   }
 
   // CANCELLED / FAILED / anything else: record it, never grant access.

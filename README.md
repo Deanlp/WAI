@@ -120,6 +120,19 @@ Buy now → /checkout/[slug] → server action creates a PENDING order (MAI-YYYY
 - The Payfast source-IP check uses `CF-Connecting-IP` on Cloudflare, Payfast's published IP ranges, and live DNS-over-HTTPS lookups of Payfast's hostnames (`node:dns` isn't fully available on Workers).
 - Payfast only processes ZAR, so no `currency` field is sent. Payfast doesn't support one, and an unknown field would break the signature.
 
+### Demo payments (no money, for testing interest and the flow)
+Set the runtime variable `PAYMENT_MODE=demo` (Cloudflare: **Settings → Variables and Secrets**, type *Text*). `SUPABASE_SERVICE_ROLE_KEY` is still required, because orders are written server-side. Payfast settings are not needed.
+
+```
+Buy now → /checkout/[slug] → pending order (MAI-YYYYMMDD-XXXX), exactly as live
+       → /checkout/demo-pay?order=…  "Confirm your order" (no card details)
+       → Complete order → same fulfilment code as a verified ITN → order = paid, enrolment = active
+       → /checkout/success?order=…
+```
+- Orders and enrolments look like real ones, so you can count interest per course from `orders`. Demo rows have `orders.raw_payload->>'demo' = 'true'` and `enrollments.payment_reference` starting with `DEMO-`.
+- ⚠️ While demo mode is on, anyone can unlock the paid courses for free. Delete `PAYMENT_MODE` (or set it to `payfast`) before going live, and decide whether to keep or cancel the demo enrolments.
+- `/checkout/demo-pay` returns 404 when demo mode is off.
+
 ### Testing payments locally
 Payfast cannot reach `localhost`, so there are two options:
 
