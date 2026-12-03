@@ -64,7 +64,7 @@ export default async function DemoPayPage(props: { searchParams: Promise<{ order
             </div>
             <div className="flex items-center justify-between gap-4 border-t pt-3">
               <dt className="font-semibold">Price</dt>
-              <dd className="text-2xl font-bold">{formatZAR(order.amount_zar)}</dd>
+              <dd className="text-2xl font-medium tabular">{formatZAR(order.amount_zar)}</dd>
             </div>
           </dl>
         </CardContent>

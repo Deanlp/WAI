@@ -90,7 +90,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ cours
         </CardContent>
         <CardFooter className="flex flex-col items-stretch gap-3">
           {demo ? (
-            <PayfastButton courseSlug={course.slug} label={`Buy now – ${price}`} busyLabel="Starting checkout…" />
+            <PayfastButton courseSlug={course.slug} label={`Buy for ${price}`} busyLabel="Starting checkout…" />
           ) : (
             <>
               <PayfastButton courseSlug={course.slug} label={`Pay ${price} securely with Payfast`} />
