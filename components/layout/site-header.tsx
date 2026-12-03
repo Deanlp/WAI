@@ -10,6 +10,8 @@ export const NAV_LINKS = [
   { href: "/courses/get-1-lead-this-week", label: "Free course" },
 ];
 
+const navLink = "rounded-sm text-muted-foreground transition-colors hover:text-foreground";
+
 export async function SiteHeader() {
   let user = null;
   try {
@@ -19,7 +21,7 @@ export async function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
+    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
@@ -29,32 +31,32 @@ export async function SiteHeader() {
       <div className="container flex h-16 items-center justify-between gap-4">
         <Logo />
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-6 text-sm md:flex">
           {NAV_LINKS.map((l) => (
-            <Button key={l.href} asChild variant="ghost">
-              <Link href={l.href}>{l.label}</Link>
-            </Button>
+            <Link key={l.href} href={l.href} className={navLink}>
+              {l.label}
+            </Link>
           ))}
           {user ? (
             <>
-              <Button asChild variant="ghost">
-                <Link href="/dashboard">Dashboard</Link>
-              </Button>
-              <Button asChild variant="ghost">
-                <Link href="/account">Account</Link>
-              </Button>
+              <Link href="/dashboard" className={navLink}>
+                Dashboard
+              </Link>
+              <Link href="/account" className={navLink}>
+                Account
+              </Link>
               <form action={signOut}>
-                <Button type="submit" variant="outline">
+                <Button type="submit" variant="outline" size="sm">
                   Log out
                 </Button>
               </form>
             </>
           ) : (
             <>
-              <Button asChild variant="ghost">
-                <Link href="/login">Log in</Link>
-              </Button>
-              <Button asChild>
+              <Link href="/login" className={navLink}>
+                Log in
+              </Link>
+              <Button asChild size="sm">
                 <Link href="/signup">Sign up free</Link>
               </Button>
             </>

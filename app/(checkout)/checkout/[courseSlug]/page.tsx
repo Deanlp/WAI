@@ -36,7 +36,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ cours
   return (
     <div className="container max-w-2xl py-8 sm:py-12">
       <Breadcrumb items={[{ label: "Courses", href: "/courses" }, { label: course.title, href: `/courses/${course.slug}` }, { label: "Checkout" }]} />
-      <h1 className="mt-4 text-3xl font-bold tracking-tight">Checkout</h1>
+      <h1 className="mt-4 text-3xl font-medium tracking-[-0.01em]">Checkout</h1>
 
       {isSandbox && (
         <Alert variant="warning" className="mt-4">
@@ -73,7 +73,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ cours
           </div>
           <dl className="flex items-center justify-between border-t pt-4">
             <dt className="font-semibold">Total (once-off)</dt>
-            <dd className="text-2xl font-bold">{price}</dd>
+            <dd className="text-2xl font-medium tabular">{price}</dd>
           </dl>
           {siteConfig.vatNumber && <p className="text-xs text-muted-foreground">Price includes VAT. VAT no. {siteConfig.vatNumber}.</p>}
         </CardContent>

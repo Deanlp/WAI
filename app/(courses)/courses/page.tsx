@@ -22,7 +22,7 @@ export default async function CoursesPage() {
   return (
     <div className="container py-10 sm:py-14">
       <header className="max-w-2xl">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Courses</h1>
+        <h1 className="text-3xl font-medium tracking-[-0.01em] sm:text-4xl">Courses</h1>
         <p className="mt-3 text-lg text-muted-foreground">
           Start with the free course and get your first lead this week. When you&apos;re ready, build a full lead system or
           automate the busywork. Once-off prices in rand – no subscriptions.
