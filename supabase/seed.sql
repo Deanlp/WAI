@@ -475,4 +475,3311 @@ on conflict (course_id, slug) do update set
   title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
   "order" = excluded."order", duration_minutes = excluded.duration_minutes;
 
+-- ---------------------------------------------------------------------
+-- Course: Sell Websites & Hosting (R799)
+-- ---------------------------------------------------------------------
+insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
+values ($mai$sell-websites-and-hosting$mai$, $mai$Sell Websites & Hosting$mai$, $mai$Build free, earn R500 p/m per client$mai$, $mai$Build a 1-page website for a local business for free with AI + Carrd, then pitch R500 p/m hosting. Scripts, agreement and pipeline included.$mai$, $mai$<div class="card">
+  <span class="badge">Course overview</span>
+  <h2>What you'll achieve</h2>
+  <p>By the end of this course you will have built a real 1-page website for a real local business, shown it to the owner, and know exactly how to turn that into R500 per month in hosting income – without being pushy and without writing a line of code.</p>
+  <ul class="checklist">
+    <li>Understand the "free website, paid hosting" model and the numbers behind it</li>
+    <li>Find and qualify one business that is losing enquiries</li>
+    <li>Build a 1-page website in about 60 minutes with AI + Carrd</li>
+    <li>Pitch it with a proven, no-pressure script and handle objections</li>
+    <li>Onboard the client with a simple hosting agreement and monthly billing</li>
+    <li>Build a template pack and pipeline so the next site takes 30 minutes</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>Who it's for</h3>
+  <p>Course graduates, side-hustlers and freelancers who are comfortable on a phone or laptop and want a repeatable way to earn monthly income from local businesses.</p>
+  <h3>What you need</h3>
+  <ul>
+    <li>A laptop is easiest for building (a phone works, it's just slower)</li>
+    <li>Free accounts: Carrd.co, Tally.so, and a free AI tool (ChatGPT, Copilot, Gemini or Meta AI)</li>
+    <li>One local business in mind – a car wash, salon, plumber, tutor, caterer</li>
+  </ul>
+  <div class="note"><strong>Two ways to earn:</strong> host the sites yourself and keep the full R500 p/m, or use the MAI partner path – refer the client to our Website + Hosting service and earn R100 p/m for as long as they stay. Module 5 covers both.</div>
+</div>$mai$, $mai$Build and sell a 1-page website to a local business for free, then turn it into R500 p/m hosting income$mai$, $mai$2.5 – 3.5 hours$mai$, 799, false, 4)
+on conflict (slug) do update set
+  title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
+  overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
+  price_zar = excluded.price_zar, is_free = excluded.is_free, "order" = excluded."order";
+
+-- Module 1: The model – free website, paid hosting  (optional video to record: SWH_M1_model.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$the-model-free-website-paid-hosting$mai$, $mai$Module 1: The model – free website, paid hosting$mai$, $mai$Why free-build + R500 p/m hosting works, the numbers per client, and the tax, CPA and POPIA rules you play by.$mai$, $mai$<div class="card">
+  <h2>Module 1: The model – free website, paid hosting</h2>
+  <p><strong>Time:</strong> 10 – 15 minutes | <strong>Outcome:</strong> You understand the offer, the numbers and the rules before you approach anyone</p>
+  <h3>Why this works</h3>
+  <p>Most small businesses in South Africa run on WhatsApp and word of mouth. They know they "should have a website", but they've been quoted R5 000 – R15 000 by an agency and put it off. You remove the biggest objection – the upfront cost – by building a simple 1-page site <strong>for free</strong>, showing it to them already finished, and offering to keep it online, secure and updated for <strong>R500 per month</strong>.</p>
+  <p>You are not selling "a website". You're selling: <em>"Customers who Google you will find you, see your offer, and send you an enquiry straight to WhatsApp or email."</em></p>
+  <h3>The numbers (per client, per month)</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Item</th><th>Typical cost</th><th>Notes</th></tr>
+    <tr><td>Carrd Pro (custom domain)</td><td>±R30 – R75</td><td>Billed yearly in US dollars; one Pro plan can host several sites – check current plan limits</td></tr>
+    <tr><td>.co.za domain</td><td>±R10 – R15</td><td>About R100 – R180 per year from a local registrar</td></tr>
+    <tr><td>Tally form</td><td>R0</td><td>Free plan is enough</td></tr>
+    <tr><td>Your time</td><td>15 min</td><td>Small updates + a monthly check</td></tr>
+    <tr><td><strong>You charge</strong></td><td><strong>R500</strong></td><td>Roughly R400+ gross margin per client</td></tr>
+  </table></div>
+  <p>Ten clients ≈ R5 000 per month of recurring income for a few hours of work. That's the goal of this course.</p>
+  <div class="note"><strong>Check the tool prices yourself before you quote.</strong> Carrd and domain prices change and the rand/dollar rate moves. Build in a buffer – if your costs rise, your R500 still has to cover them.</div>
+  <h3>The rules you play by</h3>
+  <ul>
+    <li><strong>Tax:</strong> This is income. Declare it to SARS (as a sole proprietor it goes on your personal return; if it grows, ask an accountant about provisional tax). Only charge VAT if you are VAT-registered.</li>
+    <li><strong>Consumer Protection Act:</strong> Month-to-month with 30 days' notice is fair and simple. Never lock a small business into a long contract with penalties.</li>
+    <li><strong>POPIA:</strong> The site's form collects the client's customers' details. You are the client's <em>operator</em> – you only process that info for them and keep it secure. Your agreement (Module 5) says so.</li>
+    <li><strong>Honesty:</strong> Only use real photos, real reviews and real prices from the business. No fake testimonials – that breaches the CPA.</li>
+  </ul>
+  <h3>Activity</h3>
+  <p>Write down three businesses you walk or drive past every week that you can't find properly on Google. You'll pick one in the next module.</p>
+  <ul class="checklist">
+    <li>I understand the free build + R500 p/m hosting offer</li>
+    <li>I know my rough costs per client</li>
+    <li>I've listed three possible businesses</li>
+  </ul>
+</div>$mai$, null, null, 1, 12
+from public.courses c where c.slug = $mai$sell-websites-and-hosting$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 2: Find the right business & pick their offer  (optional video to record: SWH_M2_find_qualify.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$find-the-right-business-and-pick-their-offer$mai$, $mai$Module 2: Find the right business & pick their offer$mai$, $mai$Spot businesses that lose enquiries, qualify them with 5 questions, and pick one offer for their page. Includes the Business Qualification Worksheet.$mai$, $mai$<div class="card">
+  <h2>Module 2: Find the right business &amp; pick their offer</h2>
+  <p><strong>Time:</strong> 20 – 30 minutes | <strong>Outcome:</strong> One qualified business with one clear offer for their page</p>
+  <h3>What a good prospect looks like</h3>
+  <p>Look for businesses that rely on WhatsApp or word of mouth but don't show up online properly. The best ones:</p>
+  <ul>
+    <li>Already get enquiries (they're busy, but disorganised)</li>
+    <li>Have a phone number on a sign, a bakkie or a Facebook page – but no website</li>
+    <li>Have a Google Business Profile with no website link, or none at all</li>
+    <li>Sell a clear service: car wash, plumber, electrician, salon, tutor, caterer, garden service, appliance repair</li>
+  </ul>
+  <div class="note"><strong>Quick search:</strong> Google "[service] near [your suburb]". Open the map results. Any business without a "Website" button is a prospect.</div>
+  <h3>Qualification questions</h3>
+  <p>Ask (or work out) these before you build anything:</p>
+  <ol>
+    <li>Do they take enquiries by WhatsApp, phone or DM?</li>
+    <li>Do they lose leads – slow replies, missed calls, messages buried in chats?</li>
+    <li>Would a simple page that captures <strong>name + WhatsApp number + what they need</strong> help them?</li>
+    <li>Can they afford R500 p/m? (One extra job a month usually pays for it.)</li>
+    <li>Is the owner reachable – can you speak to the decision-maker?</li>
+  </ol>
+  <h3>Pick ONE offer</h3>
+  <p>A page that tries to say everything converts nobody. Pick the one thing the business most wants more of:</p>
+  <ul>
+    <li>"Book a R250 full wash – we come to you"</li>
+    <li>"Get a free quote for geyser replacement in 24 hours"</li>
+    <li>"Grade 10 – 12 maths tutoring, first lesson half price"</li>
+  </ul>
+  <h3>Use AI to find the offer</h3>
+  <div class="template">
+    <h4>Prompt – find the offer</h4>
+    <pre>I'm building a simple 1-page website for a [type of business] in [suburb, city], South Africa. From their Facebook page / signage, they offer: [list services and any prices you've seen].
+Suggest 3 possible "one offer" headlines for the page. Each must be specific, include a price or a free quote, and be something a local customer would act on today. Keep each under 12 words.</pre>
+  </div>
+  <h3>Business Qualification Worksheet</h3>
+  <div class="template">
+    <div class="table-wrap"><table>
+      <tr><th>Question</th><th>Answer</th></tr>
+      <tr><td>Business name</td><td></td></tr>
+      <tr><td>Owner / decision-maker</td><td></td></tr>
+      <tr><td>WhatsApp / phone</td><td></td></tr>
+      <tr><td>Where they get customers now</td><td></td></tr>
+      <tr><td>Has a website? Google profile?</td><td></td></tr>
+      <tr><td>Signs they lose leads</td><td></td></tr>
+      <tr><td>The ONE offer for the page</td><td></td></tr>
+      <tr><td>Photos/logo I can use (with permission)</td><td></td></tr>
+      <tr><td>Score: Good fit / Maybe / No</td><td></td></tr>
+    </table></div>
+    <p class="muted">Copy this into a note or Google Doc for every business you assess.</p>
+  </div>
+  <div class="warn"><strong>Don't copy their photos without asking.</strong> For the demo use free stock photos (Unsplash, Pexels) or none. Swap in their real photos once they say yes.</div>
+  <h3>Activity</h3>
+  <ul class="checklist">
+    <li>I've completed the worksheet for one business</li>
+    <li>I've chosen one specific offer for their page</li>
+  </ul>
+</div>$mai$, null, null, 2, 25
+from public.courses c where c.slug = $mai$sell-websites-and-hosting$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 3: Build a 1-page website in 60 minutes  (optional video to record: SWH_M3_build.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$build-a-1-page-website-in-60-minutes$mai$, $mai$Module 3: Build a 1-page website in 60 minutes$mai$, $mai$Write the copy with AI, build a Tally enquiry form and a Carrd page, check it on mobile and publish a demo.$mai$, $mai$<div class="card">
+  <h2>Module 3: Build a 1-page website in 60 minutes</h2>
+  <p><strong>Time:</strong> 50 – 70 minutes | <strong>Outcome:</strong> A live demo site on a free Carrd link, with a working enquiry form</p>
+  <h3>Tool: Carrd.co</h3>
+  <p>Carrd builds simple, fast, mobile-friendly one-page sites. The free plan is enough to build and show a demo on a <code>yourname.carrd.co</code> link. You'll move it to their own domain later, once they agree to hosting.</p>
+  <h3>Step 1 – Write the copy with AI (10 min)</h3>
+  <div class="template">
+    <h4>Prompt – 1-page website copy</h4>
+    <pre>Write the copy for a 1-page website for [Business name], a [type of business] in [suburb, city], South Africa.
+Main offer: [your ONE offer].
+Sections:
+1. Hero: headline (max 10 words), one-line subheading, button text
+2. About: 2–3 short sentences, friendly and local
+3. How it works: 3 simple steps
+4. Services: up to 5 bullet points with prices if known: [list]
+5. FAQ: 4 common questions customers ask, with short answers
+6. Contact: one line inviting them to fill in the form
+Use simple South African English. No hype, no made-up awards or reviews. Keep every section short enough to read on a phone.</pre>
+  </div>
+  <div class="note"><strong>Check everything AI writes.</strong> Remove anything that isn't true for this business – prices, years in business, guarantees, areas served.</div>
+  <h3>Step 2 – Build the enquiry form in Tally (10 min)</h3>
+  <ol>
+    <li>At <a href="https://tally.so/" target="_blank" rel="noopener">tally.so</a>, create a form titled with the offer (e.g. "Book your R250 wash").</li>
+    <li>Fields: <strong>Full name</strong>, <strong>WhatsApp number</strong>, <strong>Suburb</strong>, <strong>What do you need?</strong></li>
+    <li>Add a line: "We only use your details to reply to your enquiry."</li>
+    <li>Settings → Notifications → send to <em>your</em> email for now (you'll switch it to theirs when they go live).</li>
+    <li>Publish and copy the link.</li>
+  </ol>
+  <h3>Step 3 – Build it in Carrd (30 min)</h3>
+  <ol>
+    <li>Sign up at <a href="https://carrd.co/" target="_blank" rel="noopener">carrd.co</a> → <strong>Choose a template</strong> → pick a simple "Landing" template.</li>
+    <li><strong>Hero:</strong> headline (the offer), subheading, a button "Get a quote" / "Book now" linking to your Tally form.</li>
+    <li><strong>About:</strong> 2–3 sentences from your AI copy.</li>
+    <li><strong>How it works:</strong> 3 steps.</li>
+    <li><strong>Services &amp; prices:</strong> short list.</li>
+    <li><strong>FAQ:</strong> 3–4 questions.</li>
+    <li><strong>Contact:</strong> button to the Tally form + a WhatsApp click-to-chat button: <code>https://wa.me/27XXXXXXXXX?text=Hi%2C%20I%27d%20like%20a%20quote</code> (drop the 0 from the cellphone number).</li>
+    <li><strong>Footer:</strong> business name, area served, "Privacy: we only use your details to respond to your enquiry."</li>
+  </ol>
+  <h3>Step 4 – Mobile check and go live (10 min)</h3>
+  <ul class="checklist">
+    <li>Preview on mobile: headline readable, button visible without scrolling</li>
+    <li>Photos small (under 300 KB each) so the page loads fast on data</li>
+    <li>Publish to a free Carrd subdomain, e.g. <code>sipho-carwash.carrd.co</code></li>
+    <li>Submit the form on your phone – the email arrives</li>
+    <li>Tap the WhatsApp button – it opens a chat to the right number</li>
+  </ul>
+  <h3>1-page website blueprint (keep this – reuse it every time)</h3>
+  <div class="template">
+    <pre>HERO      – Offer headline | 1-line subheading | [Book now / Get a quote] button
+ABOUT     – Who, where, why trust us (2–3 lines)
+HOW IT WORKS – 1. Fill in the form  2. We confirm on WhatsApp  3. We do the job
+SERVICES  – 3–5 items with prices or "from R…"
+FAQ       – 3–4 real questions
+CONTACT   – Tally form button + WhatsApp button + area served
+FOOTER    – Name | Privacy line | © year</pre>
+  </div>
+  <h3>Activity</h3>
+  <ul class="checklist">
+    <li>My demo site is published and works on mobile</li>
+    <li>The form and WhatsApp button both work</li>
+  </ul>
+</div>$mai$, null, null, 3, 60
+from public.courses c where c.slug = $mai$sell-websites-and-hosting$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 4: Sell it (without being pushy)  (optional video to record: SWH_M4_sell.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$sell-it-without-being-pushy$mai$, $mai$Module 4: Sell it (without being pushy)$mai$, $mai$The exact pitch script, a follow-up message, answers to 5 common objections, and an AI role-play to practise.$mai$, $mai$<div class="card">
+  <h2>Module 4: Sell it (without being pushy)</h2>
+  <p><strong>Time:</strong> 25 – 35 minutes | <strong>Outcome:</strong> You can confidently pitch and handle the 5 common objections</p>
+  <h3>The mindset</h3>
+  <p>You're not selling a website. You're solving a problem: <em>"I'll help you capture more enquiries. It's free to build, then R500 p/m to host and keep it running."</em> You've already done the work, so the owner isn't taking a risk – they're looking at a finished thing with their name on it.</p>
+  <h3>The exact script (WhatsApp or in person)</h3>
+  <div class="template">
+    <h4>First message</h4>
+    <pre>Hi [Name], I noticed your business [Business name] and saw you take enquiries via WhatsApp. I built this quick 1-page website for you to show how you could capture those enquiries automatically: [Demo link]
+
+I'd be happy to give this to you for free as-is. If you'd like me to host it for you (so it's secure with SSL, backed up, and I handle any small updates), it's R500 p/m and you can cancel with 30 days' notice. No pressure at all – would you like to take a quick look?</pre>
+    <h4>Follow-up (2–3 days later, once only)</h4>
+    <pre>Hi [Name], just checking you saw the page I made for [Business name]: [Demo link]. Happy to tweak anything – prices, photos, wording. If it's not for you, no stress at all.</pre>
+  </div>
+  <div class="note"><strong>POPIA and cold messages:</strong> A once-off, personal message to a business number about their business is reasonable. Don't add them to broadcast lists, and if they say no or "stop", don't message again.</div>
+  <h3>Handling objections</h3>
+  <div class="table-wrap"><table>
+    <tr><th>They say</th><th>You say</th></tr>
+    <tr><td>"R500 is too much."</td><td>"Fair. It's month-to-month and you can cancel with 30 days' notice. If it brings in one extra job a month, it's paid for itself."</td></tr>
+    <tr><td>"I don't need a website."</td><td>"Totally get it. How many WhatsApps did you miss or reply to late last week? This page catches those while you're on a job."</td></tr>
+    <tr><td>"Can I do it myself?"</td><td>"Yes, and you can have this one free. The hosting just saves you the time – domain, security, backups and changes are handled."</td></tr>
+    <tr><td>"My nephew does websites."</td><td>"Great – then you're sorted. Feel free to keep this design if it helps him."</td></tr>
+    <tr><td>"Let me think about it."</td><td>"Of course. Can I check in on Friday? If you want changes in the meantime, just send them."</td></tr>
+  </table></div>
+  <h3>Use AI to rehearse</h3>
+  <div class="template">
+    <h4>Prompt – role-play</h4>
+    <pre>Role-play as the owner of a [type of business] in [city], South Africa. You're busy, a bit sceptical, and cost-conscious. I'm going to pitch a free 1-page website with R500 p/m hosting. Push back with realistic objections, one at a time. After 5 exchanges, give me feedback on what I did well and what to improve.</pre>
+  </div>
+  <h3>Activity</h3>
+  <ul class="checklist">
+    <li>I've practised the script out loud (or with the AI role-play)</li>
+    <li>I've sent my first message to the business I built for</li>
+  </ul>
+</div>$mai$, null, null, 4, 30
+from public.courses c where c.slug = $mai$sell-websites-and-hosting$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 5: Host it & get paid monthly  (optional video to record: SWH_M5_host.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$host-it-and-get-paid-monthly$mai$, $mai$Module 5: Host it & get paid monthly$mai$, $mai$Host it yourself or use the R100 p/m partner path. Hosting agreement template, domain options and onboarding checklist.$mai$, $mai$<div class="card">
+  <h2>Module 5: Host it &amp; get paid monthly</h2>
+  <p><strong>Time:</strong> 20 – 30 minutes | <strong>Outcome:</strong> A signed agreement, a live domain and the first payment in</p>
+  <h3>Choose your path</h3>
+  <div class="two-col">
+    <div class="card"><h3>Path A – Host it yourself</h3><p>You keep the R500 p/m. You pay for Carrd Pro and the domain, handle updates and support, and bill the client monthly.</p></div>
+    <div class="card"><h3>Path B – MAI partner path</h3><p>Refer the client to MAI Academy's Website + Hosting (R500 p/m). We host and support it; you earn <strong>R100 p/m</strong> for as long as their hosting stays active. Contact us via the details in the site footer to register as a partner.</p></div>
+  </div>
+  <h3>Hosting agreement (Path A template)</h3>
+  <div class="template">
+    <h4>Website Hosting Agreement</h4>
+    <pre>Between: [Your name / business] ("Provider") and [Client business name] ("Client")
+Date: [date]
+
+1. Service: Hosting of the website at [domain] – R500 per month.
+2. Included: SSL certificate, backups of the site, uptime monitoring, small content updates (max 15 minutes per month), email/WhatsApp support (reply within 2 business days).
+3. Not included: New pages, redesigns, copywriting or photography – quoted separately.
+4. Payment: Monthly in advance by [Payfast / Yoco payment link / EFT], due on the [1st]. Service may be paused if payment is 14 days late, after a written reminder.
+5. Cancellation: Either party may cancel with 30 days' written notice. No cancellation fees.
+6. Domain: The domain [domain] is registered in the name of [Client]. On cancellation, the Provider will help transfer it and supply a copy of the site content.
+7. Content: The Client owns their content, logo and photos and confirms they have the right to use them.
+8. Personal information (POPIA): The Provider processes enquiry details submitted through the website only on the Client's behalf, keeps them secure, does not use them for any other purpose, and notifies the Client promptly of any data breach.
+9. Liability: The Provider will take reasonable care but is not liable for losses caused by third-party platform outages.
+
+Signed: ____________ (Provider)   ____________ (Client)</pre>
+    <p class="muted">Plain-language starter template, not legal advice. Have it checked if you're signing larger clients.</p>
+  </div>
+  <h3>Domain options</h3>
+  <ul>
+    <li><strong>Option 1 (simplest):</strong> You register the domain on the client's behalf, in the client's name, and include it in the R500.</li>
+    <li><strong>Option 2:</strong> They already own a domain or buy one; they give you access to point it to Carrd.</li>
+  </ul>
+  <div class="note"><strong>Always register the domain in the client's name.</strong> Holding a client's domain hostage is the fastest way to a bad reputation – and a dispute.</div>
+  <h3>Onboarding checklist</h3>
+  <ul class="checklist">
+    <li>Send the agreement and get it signed (a WhatsApp "I agree" + signed PDF is fine)</li>
+    <li>Collect: logo, 3–5 real photos, final prices, owner's WhatsApp and email</li>
+    <li>Register or connect the domain; upgrade the site to Carrd Pro and add the custom domain</li>
+    <li>Switch the Tally notification email to the client's address</li>
+    <li>Swap demo photos for their real ones; final check on mobile</li>
+    <li>Send the first-month payment link (Payfast or Yoco) and confirm receipt</li>
+    <li>Set up free uptime monitoring (e.g. UptimeRobot) on the domain</li>
+    <li>Send "You're live!" message with the link and how to request changes</li>
+  </ul>
+  <div class="template">
+    <h4>"You're live" message</h4>
+    <pre>Hi [Name], your website is live: [domain] 🎉
+Enquiries from the form go straight to [email]. To request a small change, just WhatsApp me. Your monthly invoice comes on the [1st]. Thanks for trusting me with this!</pre>
+  </div>
+  <h3>Activity</h3>
+  <ul class="checklist">
+    <li>I've chosen Path A or Path B</li>
+    <li>I've filled in the agreement template for my first client</li>
+  </ul>
+</div>$mai$, null, null, 5, 25
+from public.courses c where c.slug = $mai$sell-websites-and-hosting$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 6: Scale your website sales  (optional video to record: SWH_M6_scale.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$scale-your-website-sales$mai$, $mai$Module 6: Scale your website sales$mai$, $mai$Build a template pack, ask for referrals, track your pipeline and run a 30-minute monthly client routine.$mai$, $mai$<div class="card">
+  <h2>Module 6: Scale your website sales</h2>
+  <p><strong>Time:</strong> 15 – 20 minutes | <strong>Outcome:</strong> A reusable template pack, a pipeline sheet and 5 prospects listed</p>
+  <h3>Build a template pack</h3>
+  <p>Don't rebuild from scratch each time. Keep:</p>
+  <ul>
+    <li>Your Carrd template (duplicate it in Carrd for each new client)</li>
+    <li>Your Tally form (duplicate and rename)</li>
+    <li>Your AI copy prompt from Module 3</li>
+    <li>Your pitch script, follow-up and "You're live" messages</li>
+    <li>Your hosting agreement</li>
+  </ul>
+  <p>With the pack, site number five takes 30 minutes, not 60.</p>
+  <h3>Get referrals</h3>
+  <div class="template">
+    <pre>Hi [Name], glad the site's working for you! Do you know another business owner who could use one? If they sign up for hosting, I'll give you R100 off your next invoice as a thank-you.</pre>
+  </div>
+  <h3>Track your pipeline</h3>
+  <p>Create a Google Sheet with these columns:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Business</th><th>Contact</th><th>Offer</th><th>Status</th><th>Demo link</th><th>Hosting start</th><th>Next action</th></tr>
+    <tr><td>Sipho's Car Wash</td><td>082…</td><td>R250 wash</td><td>Sent demo</td><td>sipho.carrd.co</td><td></td><td>Follow up Fri</td></tr>
+  </table></div>
+  <p class="muted">Status options: Contacted → Sent demo → Agreed → Live → Cancelled.</p>
+  <h3>Your monthly routine (30 min per 10 clients)</h3>
+  <ul class="checklist">
+    <li>Check every site loads and every form submits</li>
+    <li>Do requested updates</li>
+    <li>Send invoices on the 1st; chase anything 7 days late politely</li>
+    <li>Add 5 new prospects to the pipeline</li>
+  </ul>
+  <h3>Activity</h3>
+  <ul class="checklist">
+    <li>I've created my pipeline sheet</li>
+    <li>I've listed 5 businesses to approach this month</li>
+  </ul>
+  <h3>Next steps</h3>
+  <div class="two-col">
+    <div class="card upsell"><h3>AI for Google Business Profile – R499</h3><p>Add a GBP setup as an extra service: weekly posts and review replies with AI.</p></div>
+    <div class="card upsell"><h3>AI for WhatsApp Business – R699</h3><p>Connect your clients' website enquiries to a Google Sheet and auto-replies.</p></div>
+  </div>
+</div>$mai$, null, null, 6, 18
+from public.courses c where c.slug = $mai$sell-websites-and-hosting$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- ---------------------------------------------------------------------
+-- Course: AI for WhatsApp Business (R699)
+-- ---------------------------------------------------------------------
+insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
+values ($mai$ai-for-whatsapp-business$mai$, $mai$AI for WhatsApp Business$mai$, $mai$Capture, auto-reply and track every WhatsApp lead$mai$, $mai$Set up WhatsApp Business properly, write auto-replies with AI, and automate every enquiry into a Google Sheet and your inbox.$mai$, $mai$<div class="card">
+  <span class="badge">Course overview</span>
+  <h2>What you'll achieve</h2>
+  <p>WhatsApp is where your customers already are – and where leads quietly disappear under family groups and voice notes. In this course you'll set up WhatsApp Business properly, write auto-replies with AI, and build an automation that saves every enquiry to a Google Sheet and emails you, so nothing slips through.</p>
+  <ul class="checklist">
+    <li>Find exactly where your WhatsApp leads are lost</li>
+    <li>Set up WhatsApp Business: profile, catalogue, labels, quick replies</li>
+    <li>Write greeting, away and quick-reply messages with AI</li>
+    <li>Automate enquiries → Google Sheet + email (Tally → Make)</li>
+    <li>Qualify leads automatically so hot leads get answered first</li>
+    <li>Share your lead link everywhere and plan your next upgrade</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>Who it's for</h3>
+  <p>Service businesses that get enquiries on WhatsApp: trades, salons, car washes, caterers, tutors, repairers.</p>
+  <h3>What you need</h3>
+  <ul>
+    <li>The free WhatsApp Business app (on a number you can keep for the business)</li>
+    <li>Free accounts: Tally.so, Make.com, Google (Sheets + Gmail), and a free AI tool</li>
+  </ul>
+  <div class="note"><strong>Safe starting path:</strong> We build with email first – it's free, reliable and works for everyone. The optional WhatsApp Cloud API upgrade is explained in Module 4 so you can decide later.</div>
+</div>$mai$, $mai$Capture leads from WhatsApp, auto-reply with AI, and save every enquiry to a Google Sheet automatically$mai$, $mai$2 – 2.5 hours$mai$, 699, false, 5)
+on conflict (slug) do update set
+  title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
+  overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
+  price_zar = excluded.price_zar, is_free = excluded.is_free, "order" = excluded."order";
+
+-- Module 1: WhatsApp-first – where leads are lost  (optional video to record: AWB_M1_leaks.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$whatsapp-first-where-leads-are-lost$mai$, $mai$Module 1: WhatsApp-first – where leads are lost$mai$, $mai$The 5 ways WhatsApp leads slip away, a 7-day audit, and your leak in rands.$mai$, $mai$<div class="card">
+  <h2>Module 1: WhatsApp-first – where leads are lost</h2>
+  <p><strong>Time:</strong> 15 – 20 minutes | <strong>Outcome:</strong> A clear picture of your 3 biggest leaks</p>
+  <h3>The 5 common leaks</h3>
+  <ol>
+    <li><strong>Slow first reply.</strong> If you reply after 2 hours, the customer has already WhatsApped two competitors.</li>
+    <li><strong>Buried chats.</strong> Enquiries mixed with family groups and suppliers – easy to forget.</li>
+    <li><strong>No details captured.</strong> "How much?" with no area, no date, no name – then they go quiet.</li>
+    <li><strong>No follow-up.</strong> You sent a price; they didn't reply; nobody checked back.</li>
+    <li><strong>No record.</strong> You can't see how many enquiries you got last month, or where they came from.</li>
+  </ol>
+  <h3>Audit your last 7 days</h3>
+  <p>Scroll through your WhatsApp chats from the past week and fill this in:</p>
+  <div class="template">
+    <div class="table-wrap"><table>
+      <tr><th>Question</th><th>Your number</th></tr>
+      <tr><td>How many new enquiries?</td><td></td></tr>
+      <tr><td>How many got a reply within 30 minutes?</td><td></td></tr>
+      <tr><td>How many never got a price or answer?</td><td></td></tr>
+      <tr><td>How many got a price but no follow-up?</td><td></td></tr>
+      <tr><td>How many became paying jobs?</td><td></td></tr>
+      <tr><td>Average job value (R)</td><td></td></tr>
+    </table></div>
+  </div>
+  <p><strong>Your leak in rands:</strong> (enquiries that went cold) × (your conversion rate) × (average job value). Even 3 lost jobs × R800 = R2 400 a week.</p>
+  <h3>The fix we'll build</h3>
+  <pre>Customer → WhatsApp (instant greeting + your form link)
+        → Tally form (name, number, area, need, urgency)
+        → Make.com → Google Sheet + email to you
+        → You reply to HOT leads first, follow up the rest</pre>
+  <ul class="checklist">
+    <li>I've done my 7-day audit</li>
+    <li>I know my top 3 leaks</li>
+  </ul>
+</div>$mai$, null, null, 1, 18
+from public.courses c where c.slug = $mai$ai-for-whatsapp-business$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 2: Create your WhatsApp lead capture  (optional video to record: AWB_M2_capture.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$create-your-whatsapp-lead-capture$mai$, $mai$Module 2: Create your WhatsApp lead capture$mai$, $mai$Set up WhatsApp Business (profile, catalogue, labels), a Tally enquiry form, a click-to-chat link and a QR code.$mai$, $mai$<div class="card">
+  <h2>Module 2: Create your WhatsApp lead capture</h2>
+  <p><strong>Time:</strong> 25 – 35 minutes | <strong>Outcome:</strong> WhatsApp Business set up + a Tally enquiry form + a click-to-chat link</p>
+  <h3>Step 1 – Set up WhatsApp Business properly</h3>
+  <ol>
+    <li>Install <strong>WhatsApp Business</strong> (free). Use a number you'll keep – ideally not your personal one.</li>
+    <li><strong>Business profile:</strong> name, category, description (1–2 lines with your offer), hours, area, email, website or form link.</li>
+    <li><strong>Catalogue:</strong> add your top 3–5 services with a price or "from R…" and one photo each.</li>
+    <li><strong>Labels:</strong> create <em>New lead</em>, <em>Quoted</em>, <em>Booked</em>, <em>Paid</em>, <em>Follow up</em>.</li>
+  </ol>
+  <h3>Step 2 – Build the enquiry form (Tally)</h3>
+  <p>Create a Tally form with exactly these field names (the Make blueprint in Module 4 uses them):</p>
+  <div class="table-wrap"><table>
+    <tr><th>Field label</th><th>Type</th><th>Required</th></tr>
+    <tr><td>Full name</td><td>Short text</td><td>Yes</td></tr>
+    <tr><td>Your WhatsApp number</td><td>Phone number</td><td>Yes</td></tr>
+    <tr><td>Suburb</td><td>Short text</td><td>Yes</td></tr>
+    <tr><td>What do you need?</td><td>Long text</td><td>Yes</td></tr>
+    <tr><td>How soon?</td><td>Multiple choice: Today / This week / This month / Just checking prices</td><td>Yes</td></tr>
+    <tr><td>Budget</td><td>Multiple choice: Under R500 / R500–R2 000 / Over R2 000 / Not sure</td><td>No</td></tr>
+  </table></div>
+  <div class="note"><strong>POPIA:</strong> Ask only what you need to reply and quote. Add under the form: "We only use your details to respond to your enquiry. We don't share them." Don't ask for ID numbers or home addresses at the enquiry stage.</div>
+  <h3>Step 3 – Your click-to-chat link</h3>
+  <p>Make a link that opens a WhatsApp chat with a pre-filled message:</p>
+  <pre>https://wa.me/27821234567?text=Hi%2C%20I%27d%20like%20a%20quote</pre>
+  <p class="muted">Replace 27821234567 with your number in international format (27 + number without the first 0). Put this link on your Facebook page, Google profile, flyers and email signature.</p>
+  <h3>Step 4 – QR code for your bakkie, shop or flyers</h3>
+  <p>In WhatsApp Business: <strong>Settings → Business tools → Short link</strong> (or <strong>QR code</strong>) – print it. Customers scan, the chat opens.</p>
+  <ul class="checklist">
+    <li>Business profile complete with hours and area</li>
+    <li>Catalogue has at least 3 items</li>
+    <li>Labels created</li>
+    <li>Tally form published with the exact field names</li>
+    <li>Click-to-chat link tested from another phone</li>
+  </ul>
+</div>$mai$, null, null, 2, 30
+from public.courses c where c.slug = $mai$ai-for-whatsapp-business$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 3: Write auto-replies with AI  (optional video to record: AWB_M3_auto_replies.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$write-auto-replies-with-ai$mai$, $mai$Module 3: Write auto-replies with AI$mai$, $mai$One prompt that writes your greeting, away message and 5 quick replies.$mai$, $mai$<div class="card">
+  <h2>Module 3: Write auto-replies with AI</h2>
+  <p><strong>Time:</strong> 15 – 20 minutes | <strong>Outcome:</strong> Greeting, away and 5 quick replies, written and switched on</p>
+  <h3>The three built-in tools</h3>
+  <ul>
+    <li><strong>Greeting message:</strong> sent automatically to new customers or anyone who hasn't messaged in 14 days.</li>
+    <li><strong>Away message:</strong> sent outside business hours or when you're on a job.</li>
+    <li><strong>Quick replies:</strong> type <code>/price</code> and your saved answer appears.</li>
+  </ul>
+  <p>Find them in WhatsApp Business → <strong>Settings → Business tools</strong>.</p>
+  <h3>Prompt – write all your messages at once</h3>
+  <div class="template">
+    <pre>I run [business type] in [area], South Africa. My main offer: [offer + price]. Hours: [hours]. My enquiry form: [Tally link].
+Write, in friendly South African English (short, WhatsApp style, max 1 emoji each):
+1. A greeting message for new customers that thanks them, says I'll reply within [X minutes/hours], and asks them to fill in the form so I can quote faster.
+2. An away message for after hours that says when I'll be back and includes the form link.
+3. Quick replies for: /price (starting prices), /area (areas I serve), /book (how to book and pay a deposit), /thanks (after a job, with a request to recommend me), /followup (polite check-in after a quote).
+Keep each under 60 words.</pre>
+  </div>
+  <h3>Example output (car wash)</h3>
+  <div class="template">
+    <h4>Greeting</h4>
+    <pre>Hi! 👋 Thanks for contacting Sipho's Mobile Wash. I'll reply within 30 minutes. To get your quote faster, pop your details here: [link]</pre>
+    <h4>Away</h4>
+    <pre>Thanks for your message! We're closed right now – back at 7am. Leave your details here and you'll be first in line: [link]</pre>
+    <h4>/followup</h4>
+    <pre>Hi [Name], just checking if you're still keen on the wash we discussed? I have gaps on Thursday and Saturday. No pressure 🙂</pre>
+  </div>
+  <div class="note"><strong>Tip:</strong> Read every AI message out loud. If it doesn't sound like you, ask the AI: "Make it sound more casual and local" or "Shorter".</div>
+  <ul class="checklist">
+    <li>Greeting message switched on</li>
+    <li>Away message switched on with my hours</li>
+    <li>At least 5 quick replies saved</li>
+  </ul>
+</div>$mai$, null, null, 3, 18
+from public.courses c where c.slug = $mai$ai-for-whatsapp-business$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 4: Automate WhatsApp enquiries → Sheet + email  (optional video to record: AWB_M4_automate.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$automate-whatsapp-enquiries-to-sheet-and-email$mai$, $mai$Module 4: Automate WhatsApp enquiries → Sheet + email$mai$, $mai$Import the Make blueprint (Tally → Google Sheet + email), test it and switch it on. Plus the optional WhatsApp Cloud API upgrade.$mai$, $mai$<div class="card">
+  <h2>Module 4: Automate WhatsApp enquiries → Sheet + email</h2>
+  <p><strong>Time:</strong> 40 – 60 minutes | <strong>Outcome:</strong> Every form enquiry lands in a Google Sheet and your inbox automatically</p>
+  <h3>Step 1 – Create the Google Sheet</h3>
+  <p>New Google Sheet called <strong>WhatsApp Leads</strong>. Row 1 headings:</p>
+  <pre>Date | Name | WhatsApp | Suburb | Need | How soon | Budget | Status | Notes</pre>
+  <h3>Step 2 – Import the Make blueprint</h3>
+  <ol>
+    <li>In <a href="https://www.make.com/" target="_blank" rel="noopener">Make.com</a> → <strong>Scenarios → Create a new scenario</strong> → ⋯ menu → <strong>Import blueprint</strong>.</li>
+    <li>Upload the file below.</li>
+    <li>Module 1 (Tally): connect your Tally account and pick your enquiry form.</li>
+    <li>Module 2 (Google Sheets): connect Google, choose the <strong>WhatsApp Leads</strong> sheet.</li>
+    <li>Module 3 (Email): enter your email address.</li>
+  </ol>
+  <div class="template">
+    <h4>Blueprint – Tally → Google Sheet + Email</h4>
+    <pre>{
+  "name": "WhatsApp Leads – Tally to Sheet + Email",
+  "flow": [
+    { "id": 1, "module": "tally:watchNewSubmissions" },
+    { "id": 2, "module": "google-sheets:addRow", "parameters": {
+        "tableRange": "Sheet1!A:I",
+        "values": ["{{formatDate(now; \"YYYY-MM-DD HH:mm\")}}", "{{1.data.Full name}}", "{{1.data.Your WhatsApp number}}", "{{1.data.Suburb}}", "{{1.data.What do you need?}}", "{{1.data.How soon?}}", "{{1.data.Budget}}", "New", ""]
+    } },
+    { "id": 3, "module": "email:sendEmail", "parameters": {
+        "subject": "New WhatsApp lead: {{1.data.Full name}} ({{1.data.How soon?}})",
+        "body": "Name: {{1.data.Full name}}\nWhatsApp: https://wa.me/{{1.data.Your WhatsApp number}}\nSuburb: {{1.data.Suburb}}\nNeed: {{1.data.What do you need?}}\nHow soon: {{1.data.How soon?}}\nBudget: {{1.data.Budget}}"
+    } }
+  ]
+}</pre>
+    <p><a class="btn secondary" href="/api/blueprints/whatsapp-leads-to-sheet-and-email.json" download="whatsapp-leads-to-sheet-and-email.json">Download whatsapp-leads-to-sheet-and-email.json</a></p>
+  </div>
+  <div class="note"><strong>Tap-to-chat from your email:</strong> The email includes a <code>wa.me</code> link. Tally usually stores numbers as +27…; if the link doesn't open, add a Make <em>replace</em> function to remove the "+" and spaces.</div>
+  <h3>Step 3 – Test safely</h3>
+  <ol>
+    <li>Click <strong>Run once</strong> in Make.</li>
+    <li>Submit a test enquiry on your phone.</li>
+    <li>Check: new row in the sheet, email in your inbox (check spam the first time).</li>
+    <li>Switch the scenario <strong>ON</strong> and set scheduling to every 15 minutes (free plan) or instant.</li>
+  </ol>
+  <h3>Optional upgrade – WhatsApp Cloud API</h3>
+  <p>Meta's WhatsApp Cloud API lets an automation send WhatsApp messages directly (e.g. an instant confirmation from your business number). Know before you go:</p>
+  <ul>
+    <li>You need a Meta Business account and a number <em>not</em> already on the WhatsApp app (or you migrate it).</li>
+    <li>Messages you start (outside a 24-hour customer-initiated window) must use pre-approved templates, and Meta charges per message – check current rates.</li>
+    <li>Customers must have opted in to receive WhatsApp messages from you (POPIA s69 for marketing).</li>
+  </ul>
+  <p>For most small businesses, the email + Sheet setup plus your quick replies is enough. If you want the Cloud API built for you, see our Custom Automation service in Module 6.</p>
+  <ul class="checklist">
+    <li>Sheet created with the 9 headings</li>
+    <li>Blueprint imported and connected</li>
+    <li>Test enquiry appears in the sheet and inbox</li>
+    <li>Scenario switched ON</li>
+  </ul>
+</div>$mai$, null, null, 4, 50
+from public.courses c where c.slug = $mai$ai-for-whatsapp-business$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 5: Qualify leads automatically  (optional video to record: AWB_M5_qualify.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$qualify-leads-automatically$mai$, $mai$Module 5: Qualify leads automatically$mai$, $mai$Score leads HOT, WARM or COLD and route hot leads to the top of your inbox. Includes the qualifier blueprint.$mai$, $mai$<div class="card">
+  <h2>Module 5: Qualify leads automatically</h2>
+  <p><strong>Time:</strong> 20 – 25 minutes | <strong>Outcome:</strong> HOT leads flagged instantly so you call them first</p>
+  <h3>What makes a lead HOT?</h3>
+  <p>Decide your own rules. A good starting point:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Score</th><th>Rule</th><th>Action</th></tr>
+    <tr><td>🔥 HOT</td><td>How soon = Today or This week</td><td>Reply within 15 minutes</td></tr>
+    <tr><td>🙂 WARM</td><td>How soon = This month</td><td>Reply same day, follow up in 3 days</td></tr>
+    <tr><td>🧊 COLD</td><td>Just checking prices</td><td>Send price list, follow up in 7 days</td></tr>
+  </table></div>
+  <h3>Add a Router in Make</h3>
+  <ol>
+    <li>Open your scenario. Between Tally and Email, add <strong>Flow control → Router</strong>.</li>
+    <li>Route 1 filter: <em>How soon</em> <strong>equals</strong> "Today" <strong>OR</strong> "This week" → Email with subject <code>🔥 HOT lead: {{1.data.Full name}}</code>.</li>
+    <li>Route 2 (fallback): the normal email.</li>
+    <li>In Google Sheets, set column H (Status) to <code>HOT</code>, <code>WARM</code> or <code>COLD</code> using an <code>if()</code> formula in Make.</li>
+  </ol>
+  <div class="template">
+    <h4>Blueprint – Lead qualifier</h4>
+    <pre>{
+  "name": "WhatsApp Leads – Qualify and route",
+  "flow": [
+    { "id": 1, "module": "tally:watchNewSubmissions" },
+    { "id": 2, "module": "builtin:BasicRouter", "routes": [
+      { "filter": { "name": "HOT", "conditions": [[{ "a": "{{1.data.How soon?}}", "o": "text:equal", "b": "Today" }], [{ "a": "{{1.data.How soon?}}", "o": "text:equal", "b": "This week" }]] },
+        "flow": [{ "id": 3, "module": "email:sendEmail", "parameters": { "subject": "🔥 HOT lead: {{1.data.Full name}} – reply now", "body": "WhatsApp: https://wa.me/{{1.data.Your WhatsApp number}}\nNeed: {{1.data.What do you need?}}\nSuburb: {{1.data.Suburb}}" } }] },
+      { "flow": [{ "id": 4, "module": "email:sendEmail", "parameters": { "subject": "New lead: {{1.data.Full name}} ({{1.data.How soon?}})", "body": "WhatsApp: https://wa.me/{{1.data.Your WhatsApp number}}\nNeed: {{1.data.What do you need?}}" } }] }
+    ] }
+  ]
+}</pre>
+    <p><a class="btn secondary" href="/api/blueprints/whatsapp-lead-qualifier.json" download="whatsapp-lead-qualifier.json">Download whatsapp-lead-qualifier.json</a></p>
+  </div>
+  <h3>Use AI to draft your first reply</h3>
+  <div class="template">
+    <pre>A customer enquired: Name [name], Suburb [suburb], Need "[need]", How soon [how soon], Budget [budget].
+I'm a [business] and my prices are: [list]. Write a short, friendly WhatsApp reply that confirms what they need, gives a price or range, asks one question to confirm, and suggests 2 time slots. Max 60 words.</pre>
+  </div>
+  <div class="note"><strong>Human in the loop:</strong> Let AI draft – you send. Never let an automation promise prices or times you haven't checked.</div>
+  <ul class="checklist">
+    <li>I've written my HOT / WARM / COLD rules</li>
+    <li>Router added and tested with a "Today" submission</li>
+  </ul>
+</div>$mai$, null, null, 5, 22
+from public.courses c where c.slug = $mai$ai-for-whatsapp-business$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 6: Share & next steps  (optional video to record: AWB_M6_share.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$share-and-next-steps$mai$, $mai$Module 6: Share & next steps$mai$, $mai$Put your lead link in 6 places, captions to share, and a 15-minute weekly routine.$mai$, $mai$<div class="card">
+  <h2>Module 6: Share &amp; next steps</h2>
+  <p><strong>Time:</strong> 10 – 15 minutes | <strong>Outcome:</strong> Your lead link is everywhere your customers look</p>
+  <h3>Put your link in 6 places today</h3>
+  <ul class="checklist">
+    <li>WhatsApp Business profile (website field)</li>
+    <li>WhatsApp Status (caption below)</li>
+    <li>Facebook page "Contact" button</li>
+    <li>Google Business Profile (website or booking link)</li>
+    <li>Email signature</li>
+    <li>QR code on your vehicle, shop counter or invoices</li>
+  </ul>
+  <div class="template">
+    <h4>WhatsApp Status caption</h4>
+    <pre>Need [service] in [area]? 📲 Get a quote in 1 minute: [form link]
+Spots open this week!</pre>
+    <h4>Facebook community group post</h4>
+    <pre>Hi neighbours 👋 I'm [name] from [business], based in [area]. If you need [service], I've made a quick form so I can quote you fast: [link]. Happy to answer questions here too.</pre>
+  </div>
+  <div class="note"><strong>Group rules:</strong> Many community groups only allow business posts on certain days. Check before posting – getting removed from a busy group costs more than waiting a day.</div>
+  <h3>Your weekly WhatsApp routine (15 min)</h3>
+  <ul>
+    <li>Monday: open the Sheet, follow up every WARM lead older than 3 days</li>
+    <li>Wednesday: post your offer on Status</li>
+    <li>Friday: update labels; mark Paid jobs; count enquiries for the week</li>
+  </ul>
+  <h3>Next steps</h3>
+  <div class="two-col">
+    <div class="card upsell"><h3>AI for Follow-ups that Get Paid – R549</h3><p>Automatic 24-hour, 3-day and 7-day follow-ups so warm leads don't go cold.</p></div>
+    <div class="card upsell"><h3>Custom Automation – R2 500 – R7 500</h3><p>WhatsApp Cloud API confirmations, CRM or invoicing connections, built for you.</p></div>
+  </div>
+</div>$mai$, null, null, 6, 12
+from public.courses c where c.slug = $mai$ai-for-whatsapp-business$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- ---------------------------------------------------------------------
+-- Course: AI for Quotes & Proposals (R799)
+-- ---------------------------------------------------------------------
+insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
+values ($mai$ai-for-quotes-and-proposals$mai$, $mai$AI for Quotes & Proposals$mai$, $mai$Faster, clearer quotes that win the job$mai$, $mai$Build a price list and quote template, turn enquiries into quotes with AI, and automate quote requests into drafted quotes in your inbox.$mai$, $mai$<div class="card">
+  <span class="badge">Course overview</span>
+  <h2>What you'll achieve</h2>
+  <p>The business that quotes first, clearly and professionally usually gets the job. This course turns quoting from a late-night chore into a 5-minute task: a clean template, a price list AI can work from, and an automation that drafts a quote the moment someone fills in your form.</p>
+  <ul class="checklist">
+    <li>Know what makes a quote win – and what the law requires</li>
+    <li>Build your price list and a professional quote template</li>
+    <li>Turn messy WhatsApp enquiries into accurate quotes with AI</li>
+    <li>Write 1-page proposals for bigger jobs</li>
+    <li>Automate: quote request form → drafted quote in your inbox</li>
+    <li>Follow up and convert more quotes into paid jobs</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>Who it's for</h3>
+  <p>Trades and service businesses that quote regularly: plumbers, electricians, builders, painters, caterers, cleaners, repairers, event suppliers.</p>
+  <h3>What you need</h3>
+  <ul>
+    <li>Your current prices (even rough ones)</li>
+    <li>Free accounts: Google (Docs, Sheets, Gmail), Tally.so, Make.com and a free AI tool</li>
+    <li>Optional: an OpenAI API key (pay-as-you-go, usually cents per quote) for the AI-drafting automation</li>
+  </ul>
+</div>$mai$, $mai$Generate accurate quotes with AI from your own price list, and receive a drafted quote automatically when someone fills in your form$mai$, $mai$2.5 – 3 hours$mai$, 799, false, 6)
+on conflict (slug) do update set
+  title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
+  overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
+  price_zar = excluded.price_zar, is_free = excluded.is_free, "order" = excluded."order";
+
+-- Module 1: What makes a quote win  (optional video to record: AQP_M1_winning_quote.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$what-makes-a-quote-win$mai$, $mai$Module 1: What makes a quote win$mai$, $mai$Speed, clarity, trust and ease – plus the CPA, VAT and certificate basics. A checklist for every quote.$mai$, $mai$<div class="card">
+  <h2>Module 1: What makes a quote win</h2>
+  <p><strong>Time:</strong> 15 – 20 minutes | <strong>Outcome:</strong> A checklist every quote you send will pass</p>
+  <h3>Customers choose on 4 things</h3>
+  <ol>
+    <li><strong>Speed</strong> – the first clear quote often wins, even if it's not the cheapest.</li>
+    <li><strong>Clarity</strong> – what's included, what isn't, and what happens next.</li>
+    <li><strong>Trust</strong> – your details, registration, guarantees, photos of past work.</li>
+    <li><strong>Ease</strong> – one simple way to say yes and pay a deposit.</li>
+  </ol>
+  <h3>The legal basics (South Africa)</h3>
+  <ul>
+    <li><strong>Consumer Protection Act s15 – estimates:</strong> If you give a consumer an estimate, you may not charge more than it without their approval. If you charge for preparing an estimate (e.g. a call-out fee), say so up front.</li>
+    <li><strong>VAT:</strong> Only add VAT if you're VAT-registered with SARS – then show your VAT number and whether prices include VAT.</li>
+    <li><strong>Validity:</strong> State how long the quote is valid (e.g. 14 days) – material prices move.</li>
+    <li><strong>Deposits:</strong> State the deposit, what it covers and when it's refundable.</li>
+    <li><strong>Certificates:</strong> Where the job needs one (electrical CoC, plumbing CoC for geysers, gas CoC), say it's included or quoted separately.</li>
+  </ul>
+  <h3>The winning quote checklist</h3>
+  <ul class="checklist">
+    <li>Your business name, contact, registration/VAT number (if any)</li>
+    <li>Customer name, address/suburb, date and quote number</li>
+    <li>Short summary of the problem in the customer's words</li>
+    <li>Line items: labour, materials, call-out, travel – each with a price</li>
+    <li>What's included and what's NOT included</li>
+    <li>Total (with VAT shown separately if registered)</li>
+    <li>Validity period, deposit and payment terms</li>
+    <li>Guarantee/warranty on workmanship</li>
+    <li>One clear next step: "Reply YES to book" or a payment link</li>
+  </ul>
+  <h3>Activity</h3>
+  <p>Find the last quote you sent. Score it against the checklist. Most people miss "not included", validity and a clear next step.</p>
+</div>$mai$, null, null, 1, 15
+from public.courses c where c.slug = $mai$ai-for-quotes-and-proposals$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 2: Build your price list & quote template  (optional video to record: AQP_M2_template.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$build-your-price-list-and-quote-template$mai$, $mai$Module 2: Build your price list & quote template$mai$, $mai$A price list AI can work from and a Google Docs quote template with placeholders.$mai$, $mai$<div class="card">
+  <h2>Module 2: Build your price list &amp; quote template</h2>
+  <p><strong>Time:</strong> 25 – 35 minutes | <strong>Outcome:</strong> A price list sheet and a reusable Google Docs quote template</p>
+  <h3>Step 1 – Price list (Google Sheet)</h3>
+  <p>AI can only quote well if it has your real prices. Create a sheet called <strong>Price List</strong>:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Code</th><th>Item</th><th>Unit</th><th>Price (R)</th><th>Notes</th></tr>
+    <tr><td>CALL</td><td>Call-out fee (within 15 km)</td><td>each</td><td>450</td><td>Waived if job goes ahead</td></tr>
+    <tr><td>LAB</td><td>Labour</td><td>per hour</td><td>550</td><td>Min 1 hour</td></tr>
+    <tr><td>GEY150</td><td>150L geyser supply + install</td><td>each</td><td>9 500</td><td>Incl. CoC</td></tr>
+    <tr><td>TRAV</td><td>Travel beyond 15 km</td><td>per km</td><td>8</td><td></td></tr>
+  </table></div>
+  <div class="note"><strong>Not sure of your prices?</strong> Ask AI to help you check your margins: "My materials cost R…, I take … hours, my hourly rate is R…. What should I charge to make a 30% margin?" Then sanity-check against local competitors.</div>
+  <h3>Step 2 – Quote template (Google Docs)</h3>
+  <p>Create a Google Doc called <strong>Quote Template</strong>. Use <code>{{placeholders}}</code> – the Make automation in Module 5 fills them in.</p>
+  <div class="template">
+    <pre>[YOUR LOGO]   [Business name] | [Phone] | [Email] | [Reg / VAT no.]
+
+QUOTE {{quote_number}}             Date: {{date}}
+For: {{customer_name}} – {{suburb}}
+Valid for 14 days
+
+YOUR REQUEST
+{{summary}}
+
+WHAT WE'LL DO
+{{line_items}}
+
+TOTAL: R {{total}} {{vat_note}}
+
+INCLUDED: {{included}}
+NOT INCLUDED: {{not_included}}
+
+DEPOSIT: {{deposit}} to book. Balance on completion.
+GUARANTEE: 6 months on workmanship.
+
+TO ACCEPT: Reply "YES" on WhatsApp or pay the deposit here: {{payment_link}}
+Thank you – [Your name]</pre>
+  </div>
+  <h3>Step 3 – Ask AI to polish your template</h3>
+  <div class="template">
+    <pre>Here is my quote template for my [trade] business in South Africa: [paste].
+Suggest improvements to make it clearer and more trustworthy for a homeowner. Keep it to 1 page. Don't add legal terms I haven't asked for – list any you think I'm missing separately so I can check them.</pre>
+  </div>
+  <ul class="checklist">
+    <li>Price list sheet has my 10 most common items</li>
+    <li>Quote template has all the placeholders</li>
+  </ul>
+</div>$mai$, null, null, 2, 30
+from public.courses c where c.slug = $mai$ai-for-quotes-and-proposals$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 3: Generate quotes from enquiries with AI  (optional video to record: AQP_M3_ai_quotes.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$generate-quotes-from-enquiries-with-ai$mai$, $mai$Module 3: Generate quotes from enquiries with AI$mai$, $mai$The master quote prompt that turns messy WhatsApp enquiries into draft quotes – using only your prices.$mai$, $mai$<div class="card">
+  <h2>Module 3: Generate quotes from enquiries with AI</h2>
+  <p><strong>Time:</strong> 20 – 30 minutes | <strong>Outcome:</strong> A prompt that turns any enquiry into a draft quote in 2 minutes</p>
+  <h3>The master quote prompt</h3>
+  <div class="template">
+    <pre>You are a quoting assistant for [Business name], a [trade] in [area], South Africa.
+Use ONLY this price list (do not invent prices or items):
+[paste your price list]
+
+Customer enquiry:
+"[paste the WhatsApp message or form answers]"
+
+Customer: [name], [suburb, distance if known]
+
+Write a draft quote with:
+1. A 1–2 line summary of what they need
+2. Line items from the price list with quantities and totals
+3. Total (prices [include / exclude] VAT; [I am / am not] VAT-registered)
+4. Included / Not included
+5. Any assumptions you made, clearly listed
+6. Up to 3 questions I should ask before finalising
+Format for WhatsApp: short lines, no tables.</pre>
+  </div>
+  <h3>Example</h3>
+  <p><strong>Enquiry:</strong> "Hi my geyser is leaking from the bottom and there's water in the ceiling, it's a 150L, I'm in Bellville. How much?"</p>
+  <div class="template">
+    <pre>Hi Thandi, thanks for the message. Sounds like the geyser tank has failed – this usually means replacement.
+
+Quote Q-0412 (draft)
+• 150L geyser supply + install, incl. CoC – R9 500
+• Call-out (Bellville, within 15 km) – waived if we go ahead
+Total: R9 500 (we're not VAT-registered)
+
+Included: new geyser, valves, drip tray, CoC, removal of old unit
+Not included: ceiling repairs
+
+Assumptions: standard horizontal install, existing access is OK
+Questions: Is it insured? (We can quote for your insurer.) Is the water switched off?</pre>
+  </div>
+  <div class="warn"><strong>Always check before sending.</strong> AI can add wrong quantities or miss site conditions. You're responsible for the price you send – and under the CPA you can't charge more than an estimate without the customer's approval.</div>
+  <h3>Photos make better quotes</h3>
+  <p>Ask for 2–3 photos before quoting. Many free AI tools can look at a photo and describe what they see – useful for spotting the brand, size or damage. Treat it as a hint, not a diagnosis.</p>
+  <div class="template"><h4>Quick reply – /photos</h4><pre>To give you an accurate price, please send 2–3 clear photos: the whole [item], the label/sticker, and the problem area. Thanks!</pre></div>
+  <ul class="checklist">
+    <li>I've saved the master prompt with my price list in it</li>
+    <li>I've turned 3 real past enquiries into draft quotes</li>
+  </ul>
+</div>$mai$, null, null, 3, 25
+from public.courses c where c.slug = $mai$ai-for-quotes-and-proposals$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 4: Proposals for bigger jobs  (optional video to record: AQP_M4_proposals.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$proposals-for-bigger-jobs$mai$, $mai$Module 4: Proposals for bigger jobs$mai$, $mai$A 1-page proposal structure with Good / Better / Best options, written with AI.$mai$, $mai$<div class="card">
+  <h2>Module 4: Proposals for bigger jobs</h2>
+  <p><strong>Time:</strong> 20 – 25 minutes | <strong>Outcome:</strong> A 1-page proposal format for jobs over ±R10 000 or business clients</p>
+  <h3>Quote vs proposal</h3>
+  <p>A <strong>quote</strong> says what it costs. A <strong>proposal</strong> also explains why you, how it'll work, and gives options. Use one for renovations, maintenance contracts, events, or any business client comparing suppliers.</p>
+  <h3>The 1-page proposal structure</h3>
+  <div class="template">
+    <pre>1. The situation – their problem in 2–3 lines (their words)
+2. What we recommend – the solution in plain language
+3. Options – Good / Better / Best with prices
+4. Timeline – start date, duration, what they need to do
+5. Why us – 3 proof points (years, certifications, similar jobs, guarantee)
+6. Next step – sign/accept, deposit, booking date</pre>
+  </div>
+  <h3>Good / Better / Best</h3>
+  <p>Three options let the customer choose <em>how</em> to work with you instead of <em>whether</em> to. Most pick the middle one.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Option</th><th>Example – office aircon service</th><th>Price</th></tr>
+    <tr><td>Good</td><td>Once-off service of 4 units</td><td>R2 800</td></tr>
+    <tr><td>Better</td><td>Quarterly service contract + priority call-outs</td><td>R2 400 per quarter</td></tr>
+    <tr><td>Best</td><td>Quarterly service + parts discount + 4-hour response</td><td>R3 200 per quarter</td></tr>
+  </table></div>
+  <h3>Prompt – write the proposal</h3>
+  <div class="template">
+    <pre>Write a 1-page proposal for [client name], a [type of client] in [area]. Their problem: [problem]. My recommended solution: [solution].
+Options: Good – [x, price]; Better – [y, price]; Best – [z, price].
+Timeline: [timeline]. Proof points: [years in business, certifications, similar jobs].
+Tone: professional but plain South African English. Use the structure: Situation, Recommendation, Options, Timeline, Why us, Next step. No exaggerated claims.</pre>
+  </div>
+  <div class="note"><strong>Business clients and contracts:</strong> For recurring contracts, add payment terms (e.g. 30 days from invoice), a notice period, and who supplies materials. If it's a large or long contract, have the terms checked.</div>
+  <ul class="checklist">
+    <li>I've written Good / Better / Best options for one of my services</li>
+    <li>I've generated one proposal and edited it in my own voice</li>
+  </ul>
+</div>$mai$, null, null, 4, 22
+from public.courses c where c.slug = $mai$ai-for-quotes-and-proposals$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 5: Automate – quote request → drafted quote  (optional video to record: AQP_M5_automate.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$automate-quote-requests$mai$, $mai$Module 5: Automate – quote request → drafted quote$mai$, $mai$Tally → Make → (optional OpenAI) → drafted quote in your inbox, plus an instant customer confirmation. Includes the blueprint.$mai$, $mai$<div class="card">
+  <h2>Module 5: Automate – quote request → drafted quote</h2>
+  <p><strong>Time:</strong> 40 – 50 minutes | <strong>Outcome:</strong> A form that produces a draft quote in your inbox within minutes</p>
+  <h3>Two ways to build it</h3>
+  <div class="two-col">
+    <div class="card"><h3>Path A – Template only (free)</h3><p>Customer picks from fixed services on the form. Make copies your Google Docs template, fills in the price from your list and emails you a PDF draft. No AI costs.</p></div>
+    <div class="card"><h3>Path B – AI draft</h3><p>Customer describes the job in their own words. Make sends it with your price list to OpenAI, which drafts line items, assumptions and questions. Needs an OpenAI API key (usually a few cents per quote).</p></div>
+  </div>
+  <h3>Step 1 – Quote request form (Tally)</h3>
+  <p>Fields: <strong>Full name</strong>, <strong>Your WhatsApp number</strong>, <strong>Email</strong>, <strong>Suburb</strong>, <strong>Service</strong> (dropdown of your services), <strong>Describe the job</strong>, <strong>Photos</strong> (file upload, optional), <strong>How soon?</strong></p>
+  <h3>Step 2 – Import the blueprint</h3>
+  <div class="template">
+    <h4>Blueprint – Quote request → AI draft → email to you</h4>
+    <pre>{
+  "name": "Quote request – AI draft to owner",
+  "flow": [
+    { "id": 1, "module": "tally:watchNewSubmissions" },
+    { "id": 2, "module": "google-sheets:getRange", "parameters": { "range": "Price List!A:E" } },
+    { "id": 3, "module": "openai-gpt-3:CreateCompletion", "parameters": {
+        "messages": [
+          { "role": "system", "content": "You are a quoting assistant for a South African small business. Use ONLY the price list provided. Never invent prices. List assumptions and questions." },
+          { "role": "user", "content": "Price list: {{2.values}}\nService: {{1.data.Service}}\nJob: {{1.data.Describe the job}}\nSuburb: {{1.data.Suburb}}\nCustomer: {{1.data.Full name}}" }
+        ] } },
+    { "id": 4, "module": "email:sendEmail", "parameters": {
+        "subject": "Draft quote for {{1.data.Full name}} – CHECK BEFORE SENDING",
+        "body": "{{3.choices[].message.content}}\n\nCustomer WhatsApp: https://wa.me/{{1.data.Your WhatsApp number}}\nEmail: {{1.data.Email}}" } }
+  ]
+}</pre>
+    <p><a class="btn secondary" href="/api/blueprints/quote-request-to-ai-draft.json" download="quote-request-to-ai-draft.json">Download quote-request-to-ai-draft.json</a></p>
+  </div>
+  <ol>
+    <li>Import into Make (Scenarios → ⋯ → Import blueprint).</li>
+    <li>Connect Tally (your quote form), Google Sheets (your Price List), OpenAI (paste your API key), and Email.</li>
+    <li><strong>Path A:</strong> delete the OpenAI module and add <strong>Google Docs → Create a document from a template</strong>, mapping the placeholders from Module 2.</li>
+    <li>Run once → submit a test → check your inbox.</li>
+  </ol>
+  <h3>Step 3 – Instant confirmation to the customer</h3>
+  <p>Add an email to the customer (or use Tally's built-in respondent email):</p>
+  <div class="template"><pre>Hi {{Full name}}, thanks for your quote request for {{Service}}. We'll send your quote within [2 business hours]. If it's urgent, WhatsApp us on [number].</pre></div>
+  <div class="warn"><strong>Don't auto-send AI quotes to customers.</strong> Send the draft to yourself, check it, then send. Auto-send only works for fixed-price items where Path A pulls the exact price from your list.</div>
+  <div class="note"><strong>POPIA:</strong> Sending customer descriptions to OpenAI moves personal info outside SA. Leave out ID numbers and full addresses, and mention in your privacy notice that you use a third-party AI tool to prepare quotes.</div>
+  <ul class="checklist">
+    <li>Quote form published</li>
+    <li>Blueprint imported and connected</li>
+    <li>Test request produced a draft in my inbox</li>
+    <li>Customer gets an instant "we've received it" message</li>
+  </ul>
+</div>$mai$, null, null, 5, 45
+from public.courses c where c.slug = $mai$ai-for-quotes-and-proposals$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 6: Follow up & win the job  (optional video to record: AQP_M6_follow_up.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$follow-up-and-win-the-job$mai$, $mai$Module 6: Follow up & win the job$mai$, $mai$Day 1, 3 and 7 follow-ups, a quote tracker and learning from lost quotes.$mai$, $mai$<div class="card">
+  <h2>Module 6: Follow up &amp; win the job</h2>
+  <p><strong>Time:</strong> 15 – 20 minutes | <strong>Outcome:</strong> A follow-up rhythm and a quote tracker</p>
+  <h3>Most quotes are won on the follow-up</h3>
+  <p>People get busy. A polite check-in isn't pushy – it's service.</p>
+  <div class="template">
+    <h4>Day 1 – check it arrived</h4>
+    <pre>Hi [Name], just checking you got the quote for [job]? Happy to explain anything or adjust options.</pre>
+    <h4>Day 3 – add value</h4>
+    <pre>Hi [Name], quick note on [job]: [useful tip, e.g. "booking before month-end avoids the price increase on geysers"]. I have a slot on [day] if that suits.</pre>
+    <h4>Day 7 – close the loop</h4>
+    <pre>Hi [Name], I'll close off this quote for now so I don't keep bugging you. If you'd like to go ahead later, just reply and I'll check prices are still the same.</pre>
+  </div>
+  <h3>Quote tracker (Google Sheet)</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Quote #</th><th>Customer</th><th>Job</th><th>Amount</th><th>Sent</th><th>Status</th><th>Next follow-up</th></tr>
+    <tr><td>Q-0412</td><td>Thandi M</td><td>Geyser</td><td>R9 500</td><td>3 Dec</td><td>Sent</td><td>4 Dec</td></tr>
+  </table></div>
+  <p class="muted">Status: Sent → Followed up → Won / Lost (+ reason). Review your "lost" reasons monthly – they tell you what to fix.</p>
+  <h3>Prompt – learn from lost quotes</h3>
+  <div class="template"><pre>Here are my last 10 lost quotes with reasons: [paste]. What patterns do you see, and what 3 changes to my pricing, speed or quote format would most likely win more of these?</pre></div>
+  <h3>Next steps</h3>
+  <div class="two-col">
+    <div class="card upsell"><h3>Automate &amp; Save Hours – R999</h3><p>Build 3 more automations, including automatic follow-ups after 24 hours.</p></div>
+    <div class="card upsell"><h3>Custom Automation – R2 500 – R7 500</h3><p>Quotes into your invoicing system, WhatsApp delivery or a full CRM – built for you.</p></div>
+  </div>
+</div>$mai$, null, null, 6, 15
+from public.courses c where c.slug = $mai$ai-for-quotes-and-proposals$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- ---------------------------------------------------------------------
+-- Course: AI for Google Business Profile (R499)
+-- ---------------------------------------------------------------------
+insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
+values ($mai$ai-for-google-business-profile$mai$, $mai$AI for Google Business Profile$mai$, $mai$Show up on Google Maps in 15 minutes a week$mai$, $mai$Claim and complete your Google Business Profile, post weekly and reply to every review with AI – to win more local customers.$mai$, $mai$<div class="card">
+  <span class="badge">Course overview</span>
+  <h2>What you'll achieve</h2>
+  <p>When someone searches "plumber near me" or "nail salon Bellville", Google shows three businesses on a map. Your Google Business Profile (GBP) decides whether you're one of them. This course shows you how to set it up properly and keep it active in 15 minutes a week using AI.</p>
+  <ul class="checklist">
+    <li>Claim, verify and complete your profile the right way</li>
+    <li>Write a description, services and categories that match what people search</li>
+    <li>Create a month of weekly posts in one sitting with AI</li>
+    <li>Reply to every review – good and bad – in minutes</li>
+    <li>Track calls, direction requests and website clicks</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>Who it's for</h3>
+  <p>Any business that serves customers in a local area – whether you have a shop or go to the customer.</p>
+  <h3>What you need</h3>
+  <ul><li>A Google account</li><li>Your business phone, hours and service area</li><li>5–10 real photos of your work, team or premises</li><li>A free AI tool</li></ul>
+</div>$mai$, $mai$A complete, active Google Business Profile with a month of posts, review replies and a weekly 15-minute routine$mai$, $mai$1.5 – 2 hours$mai$, 499, false, 7)
+on conflict (slug) do update set
+  title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
+  overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
+  price_zar = excluded.price_zar, is_free = excluded.is_free, "order" = excluded."order";
+
+-- Module 1: Claim & verify your profile  (optional video to record: GBP_M1_claim.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$claim-and-verify-your-profile$mai$, $mai$Module 1: Claim & verify your profile$mai$, $mai$Claim or create your profile, choose the right name, category and service area, and pass video verification.$mai$, $mai$<div class="card">
+  <h2>Module 1: Claim &amp; verify your profile</h2>
+  <p><strong>Time:</strong> 15 – 20 minutes | <strong>Outcome:</strong> A claimed profile with verification started</p>
+  <h3>Check if you already have one</h3>
+  <p>Search your business name + suburb on Google Maps. If a profile appears, tap <strong>"Own this business?"</strong> to claim it. If not, go to <a href="https://www.google.com/business/" target="_blank" rel="noopener">google.com/business</a> → <strong>Manage now</strong>.</p>
+  <h3>Set-up choices that matter</h3>
+  <ul>
+    <li><strong>Business name:</strong> your real-world name exactly as on your signage. Adding keywords ("Joe's Plumbing – Best Plumber Cape Town") breaks Google's rules and can get you suspended.</li>
+    <li><strong>Primary category:</strong> the most specific one (e.g. "Plumber", not "Contractor"). You can add secondary categories.</li>
+    <li><strong>Location:</strong> if customers visit you, add your address. If you go to them (mobile car wash, plumber), choose <strong>"I deliver goods and services to my customers"</strong>, hide your address and add service areas (suburbs or towns).</li>
+    <li><strong>Phone and website:</strong> use your business WhatsApp number and your website or enquiry-form link.</li>
+  </ul>
+  <h3>Verification</h3>
+  <p>Google will ask you to verify – usually with a short video showing your signage, tools or vehicle, and proof you manage the business. Sometimes by phone, email or postcard.</p>
+  <div class="note"><strong>Video tips:</strong> One continuous clip. Show the street or area, your branded vehicle or signage, your equipment, and something only the owner has (keys, card machine, business documents). Good light, no cuts.</div>
+  <div class="warn"><strong>Don't create a profile at your home address and show it publicly</strong> if customers don't visit you. It's against the guidelines and it exposes your home address.</div>
+  <ul class="checklist">
+    <li>I've claimed or created my profile</li>
+    <li>Name matches my real signage – no extra keywords</li>
+    <li>Category and service area set</li>
+    <li>Verification started</li>
+  </ul>
+</div>$mai$, null, null, 1, 18
+from public.courses c where c.slug = $mai$ai-for-google-business-profile$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 2: Complete your profile with AI  (optional video to record: GBP_M2_complete.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$complete-your-profile-with-ai$mai$, $mai$Module 2: Complete your profile with AI$mai$, $mai$AI-written description and services, holiday hours, photos and quick wins for a 100% complete profile.$mai$, $mai$<div class="card">
+  <h2>Module 2: Complete your profile with AI</h2>
+  <p><strong>Time:</strong> 20 – 25 minutes | <strong>Outcome:</strong> A 100% complete profile with description, services and photos</p>
+  <h3>Description (max 750 characters)</h3>
+  <div class="template">
+    <pre>Write a Google Business Profile description (max 700 characters) for [Business name], a [type of business] serving [suburbs/areas] in [city], South Africa.
+What we do: [services]. What makes us different: [e.g. same-day call-outs, female-owned, 15 years' experience, PIRB registered].
+Write naturally for customers – mention the area and main services once, no keyword stuffing, no phone numbers or links, no ALL CAPS, no claims I can't prove.</pre>
+  </div>
+  <h3>Services</h3>
+  <p>Add each service separately with a short description and a price or "from" price where you can. Customers searching for that exact service are more likely to see you.</p>
+  <div class="template"><pre>List 10 services a [type of business] in South Africa typically offers. For each, write a 1-sentence description under 200 characters that a homeowner would understand. My actual services are: [list] – only use those.</pre></div>
+  <h3>Hours</h3>
+  <ul>
+    <li>Set normal hours accurately – "Open" when you'll actually answer.</li>
+    <li>Set <strong>special hours</strong> for public holidays (Freedom Day, Workers' Day, Youth Day, Women's Day, Heritage Day, Day of Reconciliation, Christmas, Day of Goodwill). Google shows a warning when hours might be wrong.</li>
+  </ul>
+  <h3>Photos (aim for 10+)</h3>
+  <ul>
+    <li>Logo and cover photo</li>
+    <li>Before-and-after shots of real jobs</li>
+    <li>You and your team (people trust faces)</li>
+    <li>Your vehicle, shop front or workspace</li>
+  </ul>
+  <div class="note"><strong>Customers' homes:</strong> Ask before photographing inside someone's home, and avoid house numbers, faces and number plates.</div>
+  <h3>Other quick wins</h3>
+  <ul class="checklist">
+    <li>Attributes ticked (e.g. women-owned, wheelchair accessible, card payments)</li>
+    <li>Booking or enquiry link added</li>
+    <li>Opening date added</li>
+    <li>WhatsApp/messaging enabled if available for your profile</li>
+  </ul>
+</div>$mai$, null, null, 2, 22
+from public.courses c where c.slug = $mai$ai-for-google-business-profile$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 3: Weekly posts in 15 minutes  (optional video to record: GBP_M3_posts.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$weekly-posts-in-15-minutes$mai$, $mai$Module 3: Weekly posts in 15 minutes$mai$, $mai$A 4-week post rotation and one prompt that writes a month of posts.$mai$, $mai$<div class="card">
+  <h2>Module 3: Weekly posts in 15 minutes</h2>
+  <p><strong>Time:</strong> 25 – 30 minutes | <strong>Outcome:</strong> 4 weeks of posts written and the first one published</p>
+  <h3>Why post?</h3>
+  <p>Posts show Google and customers that you're active. They appear on your profile and can include a button ("Call now", "Book", "Learn more"). One post a week is plenty.</p>
+  <h3>The 4-week rotation</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Week</th><th>Post type</th><th>Example</th></tr>
+    <tr><td>1</td><td>Offer</td><td>"R250 full wash – this week in Durbanville"</td></tr>
+    <tr><td>2</td><td>Recent job</td><td>Before/after photo + 2 lines on what you did</td></tr>
+    <tr><td>3</td><td>Tip</td><td>"3 signs your geyser is about to burst"</td></tr>
+    <tr><td>4</td><td>Behind the scenes / team</td><td>"Meet Lindiwe, our senior stylist"</td></tr>
+  </table></div>
+  <h3>Prompt – a month of posts</h3>
+  <div class="template">
+    <pre>Write 4 Google Business Profile posts for [Business name], a [type of business] in [area], South Africa – one per week for [month].
+Week 1: an offer: [offer + dates]. Week 2: a recent job: [describe]. Week 3: a helpful tip for customers. Week 4: introduce [team member / our process].
+Each post: 80–150 words, friendly and local, mention the area once, end with a clear call to action (Call now / Book / Get a quote). No hashtags, no phone numbers in the text. Suggest a photo idea for each.</pre>
+  </div>
+  <h3>Publishing</h3>
+  <ol>
+    <li>Search your business name on Google while logged in, or open the Google Maps app → your profile.</li>
+    <li>Tap <strong>Add update</strong> (or <strong>Add offer</strong> for offers with dates).</li>
+    <li>Add a photo, paste the text, choose a button, publish.</li>
+  </ol>
+  <div class="note"><strong>Seasonal ideas:</strong> back-to-school (Jan), winter geysers and heaters (May–Jul), spring cleaning and gardens (Sep), festive bookings (Nov–Dec), and month-end payday specials.</div>
+  <ul class="checklist">
+    <li>4 posts written and saved in a note</li>
+    <li>First post published with a photo</li>
+    <li>Reminder set for the same day every week</li>
+  </ul>
+</div>$mai$, null, null, 3, 28
+from public.courses c where c.slug = $mai$ai-for-google-business-profile$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 4: Reply to every review  (optional video to record: GBP_M4_reviews.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$reply-to-every-review$mai$, $mai$Module 4: Reply to every review$mai$, $mai$AI prompts for positive and negative review replies – and what never to say.$mai$, $mai$<div class="card">
+  <h2>Module 4: Reply to every review</h2>
+  <p><strong>Time:</strong> 15 – 20 minutes | <strong>Outcome:</strong> Reply prompts for positive, neutral and negative reviews</p>
+  <h3>Why reply?</h3>
+  <p>Future customers read your replies more closely than the reviews. A calm, helpful reply to a 1-star review can win more trust than ten 5-star ones.</p>
+  <h3>Prompt – review reply</h3>
+  <div class="template">
+    <pre>Write a reply from [owner name] at [Business name] to this Google review: "[paste review]" ([X] stars).
+Rules: thank them by first name, mention the specific service once, under 60 words, warm and professional South African English. If negative: don't argue, don't share private details, acknowledge, explain briefly what we'll do, and invite them to contact [WhatsApp/email] to sort it out.</pre>
+  </div>
+  <h3>Examples</h3>
+  <div class="template">
+    <h4>5 stars</h4>
+    <pre>Thanks so much, Nomsa! Glad the new geyser's keeping you warm. We appreciate you trusting us with your home – see you at the next service.</pre>
+    <h4>2 stars – "Came late and was expensive"</h4>
+    <pre>Hi Pieter, thank you for the honest feedback. You're right that we arrived later than promised – that's not our standard, and we're changing how we schedule. I'd like to talk through the invoice with you: please WhatsApp me on 082 xxx xxxx. – Johan</pre>
+  </div>
+  <div class="warn"><strong>Never:</strong> reveal job details, addresses or amounts the customer didn't mention (POPIA); accuse them of lying; or post a copy-paste reply to every review.</div>
+  <h3>Fake or abusive reviews</h3>
+  <p>If a review breaks Google's policies (spam, hate speech, a competitor, someone who was never a customer), use <strong>Report review</strong> on your profile. Reply calmly in the meantime.</p>
+  <ul class="checklist">
+    <li>I've replied to all existing reviews</li>
+    <li>Review-reply prompt saved</li>
+    <li>Notifications on for new reviews</li>
+  </ul>
+</div>$mai$, null, null, 4, 18
+from public.courses c where c.slug = $mai$ai-for-google-business-profile$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 5: Track results & next steps  (optional video to record: GBP_M5_track.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$track-results-and-next-steps$mai$, $mai$Module 5: Track results & next steps$mai$, $mai$Read your Performance numbers, use search terms for ideas, and a weekly routine.$mai$, $mai$<div class="card">
+  <h2>Module 5: Track results &amp; next steps</h2>
+  <p><strong>Time:</strong> 10 – 15 minutes | <strong>Outcome:</strong> A monthly 10-minute check-in on what GBP brings you</p>
+  <h3>Where to find your numbers</h3>
+  <p>On your profile, tap <strong>Performance</strong>. Note these each month:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Metric</th><th>What it tells you</th><th>This month</th></tr>
+    <tr><td>Profile views</td><td>How often you're seen</td><td></td></tr>
+    <tr><td>Searches (and search terms)</td><td>What people typed to find you</td><td></td></tr>
+    <tr><td>Calls</td><td>Direct enquiries</td><td></td></tr>
+    <tr><td>Website clicks</td><td>Visits to your site or form</td><td></td></tr>
+    <tr><td>Direction requests</td><td>People coming to you</td><td></td></tr>
+    <tr><td>New reviews</td><td>Trust building</td><td></td></tr>
+  </table></div>
+  <h3>Use the search terms</h3>
+  <div class="template"><pre>These are the search terms people used to find my [type of business] on Google this month: [paste]. Which services or areas should I mention more in my posts and services list? Suggest 3 post ideas based on them.</pre></div>
+  <h3>Your weekly 15-minute GBP routine</h3>
+  <ul class="checklist">
+    <li>Publish this week's post</li>
+    <li>Reply to new reviews</li>
+    <li>Add 1–2 new photos of recent work</li>
+    <li>Check hours are correct for upcoming public holidays</li>
+  </ul>
+  <h3>Next steps</h3>
+  <div class="two-col">
+    <div class="card upsell"><h3>AI Reviews &amp; Reputation – R499</h3><p>Get more reviews with an automated, POPIA-safe review request after every job.</p></div>
+    <div class="card upsell"><h3>Get More Leads with AI – R699</h3><p>Turn profile visitors into enquiries with a lead form and automatic follow-ups.</p></div>
+  </div>
+</div>$mai$, null, null, 5, 12
+from public.courses c where c.slug = $mai$ai-for-google-business-profile$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- ---------------------------------------------------------------------
+-- Course: AI Reviews & Reputation (R499)
+-- ---------------------------------------------------------------------
+insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
+values ($mai$ai-reviews-and-reputation$mai$, $mai$AI Reviews & Reputation$mai$, $mai$More real reviews, handled professionally$mai$, $mai$Ask every customer for a review the right way, automate review requests after each job, and reply with AI – POPIA-safe and within Google's rules.$mai$, $mai$<div class="card">
+  <span class="badge">Course overview</span>
+  <h2>What you'll achieve</h2>
+  <p>Reviews are the new word of mouth. Businesses with more recent, real reviews win more enquiries – and most happy customers would leave one if you just asked at the right moment. This course gives you a simple system to ask every customer, reply with AI, and handle the bad ones without panic.</p>
+  <ul class="checklist">
+    <li>Understand the rules: Google policy, the CPA and POPIA</li>
+    <li>Create your direct review link and a QR code</li>
+    <li>Write review-request messages that get responses</li>
+    <li>Automate a review request after every completed job</li>
+    <li>Reply to reviews with AI and handle negative ones professionally</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>What you need</h3>
+  <ul><li>A verified Google Business Profile (see <em>AI for Google Business Profile</em>)</li><li>WhatsApp Business</li><li>Free accounts: Google Sheets, Make.com and a free AI tool</li></ul>
+</div>$mai$, $mai$An automated, POPIA-safe review request after every job and a calm process for replying to every review$mai$, $mai$1.5 – 2 hours$mai$, 499, false, 8)
+on conflict (slug) do update set
+  title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
+  overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
+  price_zar = excluded.price_zar, is_free = excluded.is_free, "order" = excluded."order";
+
+-- Module 1: The rules of reviews  (optional video to record: ARR_M1_rules.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$the-rules-of-reviews$mai$, $mai$Module 1: The rules of reviews$mai$, $mai$Google's policies (no incentives, no gating, no fakes), the CPA and POPIA – what's allowed and what works.$mai$, $mai$<div class="card">
+  <h2>Module 1: The rules of reviews</h2>
+  <p><strong>Time:</strong> 10 – 15 minutes | <strong>Outcome:</strong> You know what's allowed before you ask anyone</p>
+  <h3>Google's rules</h3>
+  <ul>
+    <li><strong>No incentives.</strong> Don't offer discounts, entries or gifts for reviews.</li>
+    <li><strong>No "review gating".</strong> Don't ask only happy customers, or screen people first and only send the review link to those who say they're happy. Ask everyone.</li>
+    <li><strong>No fake reviews.</strong> Not from family, staff, friends or paid services – Google removes them and can suspend your profile.</li>
+    <li><strong>No reviewing on behalf of customers.</strong> They must write it themselves.</li>
+  </ul>
+  <h3>South African law</h3>
+  <ul>
+    <li><strong>Consumer Protection Act s41:</strong> fake or misleading testimonials are a false representation.</li>
+    <li><strong>POPIA:</strong> a review request to someone you've just done work for is fine – it relates to the service they bought. Add a simple opt-out ("Reply STOP and we won't message again") and respect it. Don't use their details for unrelated marketing unless they agreed.</li>
+  </ul>
+  <h3>What IS allowed and works</h3>
+  <ul class="checklist">
+    <li>Asking every customer, right after the job, with a direct link</li>
+    <li>Reminding once if they haven't left one</li>
+    <li>Showing a QR code at your counter or on your invoice</li>
+    <li>Replying to every review</li>
+    <li>Sharing great reviews on social media (they're already public)</li>
+  </ul>
+</div>$mai$, null, null, 1, 12
+from public.courses c where c.slug = $mai$ai-reviews-and-reputation$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 2: Your review link & request messages  (optional video to record: ARR_M2_link_messages.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$your-review-link-and-request-messages$mai$, $mai$Module 2: Your review link & request messages$mai$, $mai$Get your direct review link and QR code, and write request messages with AI.$mai$, $mai$<div class="card">
+  <h2>Module 2: Your review link &amp; request messages</h2>
+  <p><strong>Time:</strong> 20 – 25 minutes | <strong>Outcome:</strong> A direct review link, a QR code and 3 request messages</p>
+  <h3>Get your direct review link</h3>
+  <ol>
+    <li>Open your Google Business Profile (search your business name while logged in).</li>
+    <li>Tap <strong>Ask for reviews</strong> (or <strong>Read reviews → Get more reviews</strong>).</li>
+    <li>Copy the short link. Customers who tap it go straight to the star rating.</li>
+    <li>Use any free QR generator to turn the link into a QR code for your counter, invoice or vehicle.</li>
+  </ol>
+  <h3>When to ask</h3>
+  <p>Ask within a few hours of finishing the job – when they're happiest and it's fresh. The next day at the latest.</p>
+  <h3>Prompt – review request messages</h3>
+  <div class="template">
+    <pre>Write 3 short WhatsApp messages asking a customer for a Google review for [Business name], a [type of business] in [area], South Africa.
+1. Sent a few hours after the job – thank them for something specific.
+2. A gentle reminder 3 days later (once only).
+3. A version for a regular customer who's used us many times.
+Under 50 words each, warm, no pressure, no incentives, include [review link], end with "Reply STOP if you'd prefer we don't message you."</pre>
+  </div>
+  <div class="template">
+    <h4>Example</h4>
+    <pre>Hi Ayesha, thanks for having us out to fix the dishwasher today 🙏 If you have a minute, a quick Google review really helps a small business like ours: [link]
+Reply STOP if you'd prefer we don't message you.</pre>
+  </div>
+  <h3>Save as a quick reply</h3>
+  <p>WhatsApp Business → Settings → Business tools → Quick replies → shortcut <code>/review</code>.</p>
+  <ul class="checklist">
+    <li>Direct review link copied and tested</li>
+    <li>QR code printed or saved</li>
+    <li>/review quick reply saved</li>
+  </ul>
+</div>$mai$, null, null, 2, 22
+from public.courses c where c.slug = $mai$ai-reviews-and-reputation$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 3: Automate review requests  (optional video to record: ARR_M3_automate.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$automate-review-requests$mai$, $mai$Module 3: Automate review requests$mai$, $mai$Mark a job Done in your sheet and the review request goes out automatically. Includes the blueprint.$mai$, $mai$<div class="card">
+  <h2>Module 3: Automate review requests</h2>
+  <p><strong>Time:</strong> 30 – 40 minutes | <strong>Outcome:</strong> Mark a job "Done" in a sheet and the review request goes out automatically</p>
+  <h3>How it works</h3>
+  <pre>You mark a job "Done" in your Jobs sheet
+   → Make sees the change
+   → Sends the customer an email with your review link
+   → (or) emails YOU a tap-to-send WhatsApp link with the message pre-filled
+   → Marks "Review requested" so nobody gets asked twice</pre>
+  <h3>Step 1 – Jobs sheet</h3>
+  <pre>Date | Customer | WhatsApp | Email | Job | Status | Review requested | Opted out</pre>
+  <h3>Step 2 – Import the blueprint</h3>
+  <div class="template">
+    <h4>Blueprint – Job done → review request</h4>
+    <pre>{
+  "name": "Job done – review request",
+  "flow": [
+    { "id": 1, "module": "google-sheets:watchRows" },
+    { "id": 2, "module": "builtin:BasicFilter", "filter": "Status = Done AND Review requested is empty AND Opted out is empty" },
+    { "id": 3, "module": "email:sendEmail", "parameters": {
+        "to": "{{1.Email}}",
+        "subject": "Thanks from [Business name] – a quick favour?",
+        "body": "Hi {{1.Customer}}, thank you for choosing us for {{1.Job}}. If you have a minute, a Google review helps us a lot: [review link]. Reply STOP and we won't email you again." } },
+    { "id": 4, "module": "email:sendEmail", "parameters": {
+        "subject": "Send review request to {{1.Customer}} on WhatsApp",
+        "body": "Tap to send: https://wa.me/{{1.WhatsApp}}?text=Hi%20{{1.Customer}}%2C%20thanks%20for%20choosing%20us!%20A%20quick%20Google%20review%20would%20really%20help%3A%20[review link]" } },
+    { "id": 5, "module": "google-sheets:updateRow", "parameters": { "Review requested": "{{formatDate(now; \"YYYY-MM-DD\")}}" } }
+  ]
+}</pre>
+    <p><a class="btn secondary" href="/api/blueprints/review-request-after-job.json" download="review-request-after-job.json">Download review-request-after-job.json</a></p>
+  </div>
+  <ol>
+    <li>Import into Make, connect Google Sheets (your Jobs sheet) and Email.</li>
+    <li>Replace <code>[review link]</code> and <code>[Business name]</code> in both emails (URL-encode the link in the WhatsApp text or keep it at the end).</li>
+    <li>Run once, mark a test row "Done", check both emails arrive and the sheet updates.</li>
+  </ol>
+  <div class="note"><strong>Why a tap-to-send WhatsApp link?</strong> Sending WhatsApp messages fully automatically needs the paid WhatsApp Cloud API and opt-in. This way you send from your own phone in one tap – free and personal.</div>
+  <ul class="checklist">
+    <li>Jobs sheet created</li>
+    <li>Blueprint imported and tested</li>
+    <li>Opt-outs are respected (filter on "Opted out")</li>
+  </ul>
+</div>$mai$, null, null, 3, 35
+from public.courses c where c.slug = $mai$ai-reviews-and-reputation$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 4: Reply with AI & handle bad reviews  (optional video to record: ARR_M4_replies.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$reply-with-ai-and-handle-bad-reviews$mai$, $mai$Module 4: Reply with AI & handle bad reviews$mai$, $mai$The A.C.T. method for negative reviews, AI reply prompts and monthly reputation tracking.$mai$, $mai$<div class="card">
+  <h2>Module 4: Reply with AI &amp; handle bad reviews</h2>
+  <p><strong>Time:</strong> 20 – 25 minutes | <strong>Outcome:</strong> A calm, repeatable process for every review</p>
+  <h3>The 24-hour rule</h3>
+  <p>Reply to every review within 24 hours – but for negative ones, wait at least an hour so you're replying calmly, not angrily.</p>
+  <h3>The A.C.T. method for negative reviews</h3>
+  <ol>
+    <li><strong>Acknowledge</strong> – thank them and recognise their frustration.</li>
+    <li><strong>Clarify briefly</strong> – one fact, no blame, no private details.</li>
+    <li><strong>Take it offline</strong> – give a direct contact to sort it out.</li>
+  </ol>
+  <div class="template">
+    <h4>Prompt – negative review reply</h4>
+    <pre>Write a reply to this [X]-star Google review of my [business]: "[review]".
+What actually happened (for context only – don't reveal private details): [your side].
+Use the A.C.T. method: acknowledge, clarify one fact without blaming, take it offline with [contact]. Under 70 words. Calm, professional, sign off with my first name [name].</pre>
+  </div>
+  <h3>After you reply</h3>
+  <ul>
+    <li>Contact the customer privately and try to fix it.</li>
+    <li>If you resolve it, it's fine to ask (once) whether they'd consider updating their review. Never pressure or offer something in exchange.</li>
+    <li>If the review is fake or abusive, report it via your profile.</li>
+  </ul>
+  <div class="warn"><strong>Defamation and threats:</strong> Don't threaten legal action in a public reply. If a review contains false, damaging claims, report it and get advice before doing anything else.</div>
+  <h3>Track your reputation monthly</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Month</th><th>New reviews</th><th>Average stars</th><th>Requests sent</th><th>Response rate</th><th>Common theme</th></tr>
+    <tr><td>Dec</td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table></div>
+  <div class="template"><pre>Here are my last 20 reviews: [paste]. Summarise the top 3 things customers love and the top 2 complaints. Suggest one practical change for each complaint.</pre></div>
+  <h3>Next steps</h3>
+  <div class="two-col">
+    <div class="card upsell"><h3>AI for Google Business Profile – R499</h3><p>Turn your reviews into weekly posts and a stronger local profile.</p></div>
+    <div class="card upsell"><h3>AI for Follow-ups that Get Paid – R549</h3><p>Follow up quotes and invoices automatically so more jobs turn into payments.</p></div>
+  </div>
+</div>$mai$, null, null, 4, 22
+from public.courses c where c.slug = $mai$ai-reviews-and-reputation$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- ---------------------------------------------------------------------
+-- Course: AI for Follow-ups that Get Paid (R549)
+-- ---------------------------------------------------------------------
+insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
+values ($mai$ai-for-follow-ups-that-get-paid$mai$, $mai$AI for Follow-ups that Get Paid$mai$, $mai$24h, 3-day and 7-day follow-ups on autopilot$mai$, $mai$Write polite quote follow-ups and payment reminders with AI, and automate a 24-hour, 3-day and 7-day sequence that stops when customers reply or pay.$mai$, $mai$<div class="card">
+  <span class="badge">Course overview</span>
+  <h2>What you'll achieve</h2>
+  <p>Most small businesses don't have a lead problem – they have a follow-up problem. Quotes go quiet, invoices go unpaid, and nobody has time to chase. In this course you'll write polite follow-up sequences with AI and automate the 24-hour, 3-day and 7-day check-ins, plus payment reminders that keep the customer relationship intact.</p>
+  <ul class="checklist">
+    <li>Know exactly when and how often to follow up</li>
+    <li>Write quote follow-ups and payment reminders with AI</li>
+    <li>Automate a 24h → 3-day → 7-day sequence in Make.com</li>
+    <li>Stop the sequence automatically when someone replies, books or pays</li>
+    <li>Chase late payments firmly, legally and politely</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>What you need</h3>
+  <ul><li>Free accounts: Google Sheets, Gmail, Make.com and a free AI tool</li><li>A list of your open quotes and unpaid invoices</li></ul>
+  <div class="note"><strong>Make free plan:</strong> The sequence uses a scheduled scenario that checks your sheet once a day – well inside the free plan's operations.</div>
+</div>$mai$, $mai$Automated 24h / 3-day / 7-day follow-up and payment reminder sequences that win back quiet quotes and get invoices paid$mai$, $mai$2 – 2.5 hours$mai$, 549, false, 9)
+on conflict (slug) do update set
+  title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
+  overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
+  price_zar = excluded.price_zar, is_free = excluded.is_free, "order" = excluded."order";
+
+-- Module 1: Why follow-ups get you paid  (optional video to record: AFU_M1_why.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$why-follow-ups-get-you-paid$mai$, $mai$Module 1: Why follow-ups get you paid$mai$, $mai$Work out what quiet quotes and late invoices cost you, and the rules that keep follow-ups welcome.$mai$, $mai$<div class="card">
+  <h2>Module 1: Why follow-ups get you paid</h2>
+  <p><strong>Time:</strong> 10 – 15 minutes | <strong>Outcome:</strong> Your rand value of follow-ups and your sequence plan</p>
+  <h3>The quiet leak</h3>
+  <p>A customer who asked for a quote was interested. If they didn't reply, it's usually because they got busy, forgot, or were comparing – not because they said no. A short, friendly follow-up brings many of them back.</p>
+  <h3>Work out your number</h3>
+  <div class="template">
+    <div class="table-wrap"><table>
+      <tr><th></th><th>Your number</th></tr>
+      <tr><td>Quotes sent last month</td><td></td></tr>
+      <tr><td>Quotes that went quiet (no yes or no)</td><td></td></tr>
+      <tr><td>Average quote value (R)</td><td></td></tr>
+      <tr><td>If follow-up wins back just 1 in 5 of the quiet ones…</td><td>= quiet ÷ 5 × value</td></tr>
+      <tr><td>Unpaid invoices older than 30 days (R)</td><td></td></tr>
+    </table></div>
+  </div>
+  <h3>The sequences we'll build</h3>
+  <div class="two-col">
+    <div class="card"><h3>Quote follow-up</h3><ul><li><strong>24 hours:</strong> "Did it arrive? Any questions?"</li><li><strong>3 days:</strong> add value or a reason to book now</li><li><strong>7 days:</strong> close the loop politely</li></ul></div>
+    <div class="card"><h3>Payment reminders</h3><ul><li><strong>3 days before due:</strong> friendly heads-up</li><li><strong>Due date:</strong> payment link</li><li><strong>7 days late:</strong> firm, polite reminder</li><li><strong>30 days late:</strong> call + final notice</li></ul></div>
+  </div>
+  <h3>Rules that keep follow-ups welcome</h3>
+  <ul class="checklist">
+    <li>Max 3 follow-ups per quote – then stop</li>
+    <li>Stop immediately when they reply, book, pay or say no</li>
+    <li>Every message gives them an easy "no thanks" option</li>
+    <li>Follow-ups relate to what they asked for – not unrelated marketing (POPIA s69)</li>
+  </ul>
+</div>$mai$, null, null, 1, 12
+from public.courses c where c.slug = $mai$ai-for-follow-ups-that-get-paid$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 2: Write your follow-up sequences with AI  (optional video to record: AFU_M2_write.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$write-your-follow-up-sequences-with-ai$mai$, $mai$Module 2: Write your follow-up sequences with AI$mai$, $mai$Prompts for a 3-step quote follow-up and 4 payment reminders in your own voice.$mai$, $mai$<div class="card">
+  <h2>Module 2: Write your follow-up sequences with AI</h2>
+  <p><strong>Time:</strong> 20 – 30 minutes | <strong>Outcome:</strong> 3 quote follow-ups and 4 payment reminders in your voice</p>
+  <h3>Prompt – quote follow-up sequence</h3>
+  <div class="template">
+    <pre>I run [business type] in [area], South Africa. Write a 3-message follow-up sequence for customers who received a quote but haven't replied.
+Message 1 (24 hours): check the quote arrived, offer to answer questions.
+Message 2 (3 days): add value – a useful tip or a genuine reason to book soon: [e.g. limited slots before December, price increase on 1 Feb].
+Message 3 (7 days): close the loop politely, leave the door open.
+Each under 50 words, warm, WhatsApp style, use [Name] and [job] placeholders, include an easy way to say "no thanks". No fake urgency.</pre>
+  </div>
+  <h3>Prompt – payment reminders</h3>
+  <div class="template">
+    <pre>Write 4 payment reminder messages for my [business type] in South Africa. Placeholders: [Name], [invoice number], [amount], [due date], [payment link], [bank details].
+1. 3 days before due – friendly heads-up
+2. On the due date – include the payment link
+3. 7 days overdue – polite but firm, ask them to let me know if there's a problem
+4. 30 days overdue – final notice, say I'll call them, and that I may need to take further steps if we can't agree a plan
+Under 60 words each. Respectful – many customers are just disorganised, not dishonest.</pre>
+  </div>
+  <h3>Example outputs</h3>
+  <div class="template">
+    <h4>Quote – 3 days</h4>
+    <pre>Hi [Name], quick one on the [job] quote: our December slots are filling up, so if you'd like it done before the holidays, I'd book this week. Happy to answer any questions – or just reply "not now" and I'll leave it there 🙂</pre>
+    <h4>Payment – 7 days overdue</h4>
+    <pre>Hi [Name], invoice [number] for R[amount] was due on [date] and still shows as unpaid. Could you settle it via [payment link]? If something's wrong with the invoice or you need a payment plan, just let me know – happy to sort it out.</pre>
+  </div>
+  <div class="note"><strong>Make it yours:</strong> Ask the AI: "Rewrite these to sound like me – here are 3 messages I've sent customers: [paste]."</div>
+  <ul class="checklist">
+    <li>3 quote follow-ups saved</li>
+    <li>4 payment reminders saved</li>
+    <li>Each saved as a WhatsApp quick reply (/fu1, /fu2, /fu3, /pay1 …)</li>
+  </ul>
+</div>$mai$, null, null, 2, 25
+from public.courses c where c.slug = $mai$ai-for-follow-ups-that-get-paid$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 3: Automate the 24h → 3-day → 7-day sequence  (optional video to record: AFU_M3_automate.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$automate-the-24h-3-day-7-day-sequence$mai$, $mai$Module 3: Automate the 24h → 3-day → 7-day sequence$mai$, $mai$A daily Make scenario that sends the right message on the right day and stops when status changes. Includes the blueprint.$mai$, $mai$<div class="card">
+  <h2>Module 3: Automate the 24h → 3-day → 7-day sequence</h2>
+  <p><strong>Time:</strong> 40 – 50 minutes | <strong>Outcome:</strong> A daily automation that sends the right follow-up on the right day – and stops when it should</p>
+  <h3>Step 1 – The Follow-ups sheet</h3>
+  <pre>Name | Email | WhatsApp | Job | Quote sent (date) | Status | FU1 sent | FU2 sent | FU3 sent</pre>
+  <p>Status values: <code>Open</code>, <code>Replied</code>, <code>Won</code>, <code>Lost</code>. Only <code>Open</code> rows get follow-ups – change the status and the sequence stops.</p>
+  <h3>Step 2 – How the scenario works</h3>
+  <pre>Every day at 08:00
+  → Search rows where Status = Open
+  → Router:
+     • 1+ day since quote, FU1 empty  → send message 1, fill FU1
+     • 3+ days, FU2 empty, FU1 filled → send message 2, fill FU2
+     • 7+ days, FU3 empty, FU2 filled → send message 3, fill FU3
+  → Every send also emails YOU a tap-to-send WhatsApp link</pre>
+  <div class="template">
+    <h4>Blueprint – Follow-up sequence</h4>
+    <pre>{
+  "name": "Follow-up sequence – 24h / 3 days / 7 days",
+  "schedule": "daily 08:00",
+  "flow": [
+    { "id": 1, "module": "google-sheets:searchRows", "filter": "Status = Open" },
+    { "id": 2, "module": "builtin:BasicRouter", "routes": [
+      { "filter": "dateDifference(now; Quote sent) >= 1 day AND FU1 empty", "flow": ["email: message 1", "sheets: set FU1 = today"] },
+      { "filter": "dateDifference(now; Quote sent) >= 3 days AND FU1 filled AND FU2 empty", "flow": ["email: message 2", "sheets: set FU2 = today"] },
+      { "filter": "dateDifference(now; Quote sent) >= 7 days AND FU2 filled AND FU3 empty", "flow": ["email: message 3", "sheets: set FU3 = today"] }
+    ] }
+  ]
+}</pre>
+    <p class="muted">The downloadable file contains the full module settings.</p>
+    <p><a class="btn secondary" href="/api/blueprints/follow-up-sequence-24h-3d-7d.json" download="follow-up-sequence-24h-3d-7d.json">Download follow-up-sequence-24h-3d-7d.json</a></p>
+  </div>
+  <h3>Step 3 – Set up and test safely</h3>
+  <ol>
+    <li>Import the blueprint; connect Google Sheets and Email.</li>
+    <li>Paste your 3 messages from Module 2 into the three email modules.</li>
+    <li>Add a test row with <strong>your own email</strong> and a "Quote sent" date 8 days ago.</li>
+    <li>Run once – you should get message 1. Run again – message 2. Again – message 3. Then nothing.</li>
+    <li>Change the test row to <code>Won</code>, run again – nothing is sent. 🎉</li>
+    <li>Delete the test row, schedule daily at 08:00, switch ON.</li>
+  </ol>
+  <div class="warn"><strong>Test with your own details first.</strong> A broken filter can send all three messages to every customer at once.</div>
+  <h3>Use it for invoices too</h3>
+  <p>Duplicate the scenario, point it at an <strong>Invoices</strong> sheet (Due date, Paid Y/N) and change the rules to −3 days, 0 days and +7 days from the due date. Stop when <em>Paid</em> = Y.</p>
+  <ul class="checklist">
+    <li>Follow-ups sheet created</li>
+    <li>Scenario imported, messages pasted in</li>
+    <li>Test row received exactly 3 messages, then stopped</li>
+    <li>Scheduled daily and switched ON</li>
+  </ul>
+</div>$mai$, null, null, 3, 45
+from public.courses c where c.slug = $mai$ai-for-follow-ups-that-get-paid$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 4: Payment reminders that keep customers  (optional video to record: AFU_M4_payments.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$payment-reminders-that-keep-customers$mai$, $mai$Module 4: Payment reminders that keep customers$mai$, $mai$Prevent late payment, the escalation ladder, a letter of demand prompt and what the law allows.$mai$, $mai$<div class="card">
+  <h2>Module 4: Payment reminders that keep customers</h2>
+  <p><strong>Time:</strong> 20 – 25 minutes | <strong>Outcome:</strong> Fewer late payments, and a clear plan when someone won't pay</p>
+  <h3>Prevent late payment before the job</h3>
+  <ul>
+    <li><strong>Deposits:</strong> take 30–50% upfront for materials-heavy jobs.</li>
+    <li><strong>Pay-on-completion:</strong> bring a card machine (Yoco, iKhokha, SnapScan) or send a payment link before you leave.</li>
+    <li><strong>Clear terms:</strong> "Payment due on completion" or "within 7 days" – on the quote <em>and</em> the invoice.</li>
+    <li><strong>Make paying easy:</strong> one link beats bank details they have to type in.</li>
+  </ul>
+  <h3>When someone is late – the escalation ladder</h3>
+  <div class="table-wrap"><table>
+    <tr><th>When</th><th>Action</th></tr>
+    <tr><td>Due date</td><td>Automated reminder with payment link</td></tr>
+    <tr><td>+7 days</td><td>Polite firm reminder (automated)</td></tr>
+    <tr><td>+14 days</td><td>Phone call – ask if there's a problem; offer a payment plan in writing</td></tr>
+    <tr><td>+30 days</td><td>Final notice / letter of demand giving a clear deadline (e.g. 10 business days)</td></tr>
+    <tr><td>After deadline</td><td>Small Claims Court (claims up to R20 000, no lawyers needed) or a debt collector / attorney for larger amounts</td></tr>
+  </table></div>
+  <div class="template">
+    <h4>Prompt – letter of demand</h4>
+    <pre>Write a short, professional letter of demand from [my business, address, contact] to [customer name, address] for unpaid invoice [number] dated [date] for R[amount] for [service]. Previous reminders: [dates]. Give 10 business days to pay to [bank details / link], and say that if unpaid I may take the matter to the Small Claims Court without further notice. Firm but respectful. No threats beyond that.</pre>
+  </div>
+  <div class="warn"><strong>Stay within the law.</strong> Don't threaten, shame customers publicly or on social media, contact their employer or family, or add interest or penalties that weren't agreed in writing beforehand. Debts generally prescribe (expire) after 3 years – don't leave it that long.</div>
+  <div class="note"><strong>Not legal advice:</strong> For large amounts or disputes about the work itself, get advice from an attorney or your local Legal Aid office.</div>
+  <ul class="checklist">
+    <li>My quotes and invoices state payment terms</li>
+    <li>I have a payment link or card machine ready</li>
+    <li>Letter of demand template saved</li>
+  </ul>
+</div>$mai$, null, null, 4, 22
+from public.courses c where c.slug = $mai$ai-for-follow-ups-that-get-paid$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 5: Track, stop & improve  (optional video to record: AFU_M5_track.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$track-stop-and-improve$mai$, $mai$Module 5: Track, stop & improve$mai$, $mai$A monthly 10-minute review, improving messages with AI, and keeping your data clean.$mai$, $mai$<div class="card">
+  <h2>Module 5: Track, stop &amp; improve</h2>
+  <p><strong>Time:</strong> 10 – 15 minutes | <strong>Outcome:</strong> A monthly check that shows how much follow-ups earned you</p>
+  <h3>Your monthly 10-minute review</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Metric</th><th>How to find it</th><th>This month</th></tr>
+    <tr><td>Quotes followed up</td><td>Count rows with FU1 filled</td><td></td></tr>
+    <tr><td>Won after a follow-up</td><td>Status = Won and FU1 filled</td><td></td></tr>
+    <tr><td>Rand value won from follow-ups</td><td>Sum of those jobs</td><td></td></tr>
+    <tr><td>Invoices paid late</td><td>Paid after due date</td><td></td></tr>
+    <tr><td>Average days to get paid</td><td>Paid date − invoice date</td><td></td></tr>
+  </table></div>
+  <h3>Improve with AI</h3>
+  <div class="template"><pre>Here are my 3 quote follow-up messages and results: message 1 got [x] replies, message 2 got [y], message 3 got [z] from [n] quotes. Suggest one improvement to each message to get more replies, keeping them short and polite.</pre></div>
+  <h3>Keep it clean</h3>
+  <ul class="checklist">
+    <li>Update Status the same day someone replies, books or pays</li>
+    <li>Mark anyone who says "stop" as Lost – and never message again</li>
+    <li>Archive rows older than 3 months to a second tab</li>
+    <li>Delete personal info you no longer need (POPIA: don't keep it longer than necessary)</li>
+  </ul>
+  <h3>Next steps</h3>
+  <div class="two-col">
+    <div class="card upsell"><h3>AI for Quotes &amp; Proposals – R799</h3><p>Faster, clearer quotes that win more jobs before you even need to follow up.</p></div>
+    <div class="card upsell"><h3>Custom Automation – R2 500 – R7 500</h3><p>Connect follow-ups to your invoicing system or WhatsApp Cloud API, built for you.</p></div>
+  </div>
+</div>$mai$, null, null, 5, 12
+from public.courses c where c.slug = $mai$ai-for-follow-ups-that-get-paid$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- ---------------------------------------------------------------------
+-- Course: AI for Salons & Beauticians (R549)
+-- ---------------------------------------------------------------------
+insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
+values ($mai$ai-for-salons-and-beauticians$mai$, $mai$AI for Salons & Beauticians$mai$, $mai$Bookings, specials and reviews – done between clients$mai$, $mai$Answer booking enquiries in seconds, cut no-shows with deposits and reminders, fill quiet days with specials, and get more reviews – with AI.$mai$, $mai$<div class="card">
+  <span class="badge">Course overview</span>
+  <h2>What you'll achieve</h2>
+  <p>Your hands are busy with clients all day – which is exactly when booking enquiries arrive. This course sets up a salon-ready system: bookings that don't need back-and-forth, specials that fill quiet days, fewer no-shows, and a steady stream of reviews. All with free tools and AI.</p>
+  <ul class="checklist">
+    <li>Answer booking enquiries in seconds with AI-written quick replies</li>
+    <li>Set up online booking and a fair deposit and no-show policy</li>
+    <li>Create a month of specials and social posts in one sitting</li>
+    <li>Send reminders, aftercare and rebooking messages</li>
+    <li>Collect reviews and build a loyal regular base</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>Who it's for</h3>
+  <p>Hair salons, barbers, nail techs, lash and brow artists, beauty therapists, mobile beauticians and home-based salons.</p>
+  <h3>What you need</h3>
+  <ul><li>WhatsApp Business</li><li>A free AI tool</li><li>Optional: a free booking app (e.g. Fresha, Booksy or SimplyBook.me) and Canva</li></ul>
+</div>$mai$, $mai$A salon booking system with AI quick replies, a deposit policy, a month of specials and rebooking messages$mai$, $mai$1.5 – 2 hours$mai$, 549, false, 10)
+on conflict (slug) do update set
+  title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
+  overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
+  price_zar = excluded.price_zar, is_free = excluded.is_free, "order" = excluded."order";
+
+-- Module 1: Booking enquiries on autopilot  (optional video to record: SAL_M1_enquiries.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$booking-enquiries-on-autopilot$mai$, $mai$Module 1: Booking enquiries on autopilot$mai$, $mai$AI-written greeting, away and salon quick replies, plus your catalogue as a price list.$mai$, $mai$<div class="card">
+  <h2>Module 1: Booking enquiries on autopilot</h2>
+  <p><strong>Time:</strong> 20 – 25 minutes | <strong>Outcome:</strong> Greeting, away and 6 salon quick replies switched on</p>
+  <h3>The problem</h3>
+  <p>"Hi, how much for gel and do you have space Saturday?" arrives while you're mid-foil. By the time you reply, she's booked elsewhere. Quick replies let you answer in 5 seconds between clients.</p>
+  <h3>Prompt – salon quick replies</h3>
+  <div class="template">
+    <pre>I run [salon name], a [type: hair/nail/lash/beauty] salon in [area], South Africa. Hours: [hours]. Booking link: [link or "WhatsApp only"]. Deposit policy: [e.g. R100 deposit, non-refundable within 24 hours].
+Write short WhatsApp messages (max 50 words, friendly, 1 emoji max) for:
+/prices – my top services and prices: [list]
+/book – how to book and pay the deposit
+/available – asking which day and time suits, offering 2 options
+/location – address/parking or "we come to you" with area
+/prep – how to prepare (e.g. come with clean, dry hair; no nail polish)
+/aftercare – aftercare for [main service]
+Plus a greeting message and an away message ("with a client – back to you within the hour").</pre>
+  </div>
+  <h3>Example</h3>
+  <div class="template">
+    <h4>/prices</h4>
+    <pre>Hi lovely! 💅 Our prices: Gel overlay R250 · Gel toes R200 · Acrylic full set from R380 · Lash lift R350. Book here: [link] or tell me a day that suits!</pre>
+    <h4>Away message</h4>
+    <pre>Hi! I'm with a client right now 💇🏾‍♀️ I'll reply within the hour. To book faster, choose a slot here: [link]</pre>
+  </div>
+  <div class="note"><strong>Catalogue = price list.</strong> Add your services to the WhatsApp Business catalogue with photos and prices. Clients browse it themselves instead of asking.</div>
+  <ul class="checklist">
+    <li>Greeting and away messages on</li>
+    <li>6 quick replies saved</li>
+    <li>Top 5 services in my catalogue with photos</li>
+  </ul>
+</div>$mai$, null, null, 1, 22
+from public.courses c where c.slug = $mai$ai-for-salons-and-beauticians$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 2: Online booking, deposits & no-shows  (optional video to record: SAL_M2_booking.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$online-booking-deposits-and-no-shows$mai$, $mai$Module 2: Online booking, deposits & no-shows$mai$, $mai$Set up a booking link, write a fair deposit and cancellation policy, and send reminders.$mai$, $mai$<div class="card">
+  <h2>Module 2: Online booking, deposits &amp; no-shows</h2>
+  <p><strong>Time:</strong> 25 – 30 minutes | <strong>Outcome:</strong> A booking link and a clear, fair deposit policy</p>
+  <h3>Option A – Booking app (recommended)</h3>
+  <p>Free-to-start salon booking apps let clients pick a service and time slot themselves and send automatic reminders. Popular options in SA include Fresha, Booksy and SimplyBook.me. Check each one's fees – some charge on card payments or new-client bookings.</p>
+  <ol>
+    <li>Add your services with duration and price.</li>
+    <li>Set your working hours and breaks.</li>
+    <li>Switch on reminders (24 hours before).</li>
+    <li>Copy your booking link into your WhatsApp profile, Instagram bio and Google profile.</li>
+  </ol>
+  <h3>Option B – WhatsApp + Google Calendar</h3>
+  <p>No app? Use a shared Google Calendar and a Tally form asking: name, WhatsApp, service, preferred day/time. Confirm by WhatsApp and add it to your calendar.</p>
+  <h3>A fair deposit &amp; no-show policy</h3>
+  <div class="template">
+    <h4>Prompt</h4>
+    <pre>Write a short, friendly booking policy for my [salon type] in South Africa: deposit R[amount] to secure bookings over R[amount], paid via [payment method]; deposit is deducted from the final price; cancel or reschedule at least 24 hours before to move your deposit; late cancellations and no-shows forfeit the deposit; more than 15 minutes late may need to be rescheduled. Under 100 words, warm not strict.</pre>
+  </div>
+  <div class="note"><strong>Consumer Protection Act:</strong> A cancellation fee or forfeited deposit must be reasonable and told to the client upfront – before they book. Put the policy in your booking app, WhatsApp catalogue and confirmation message.</div>
+  <h3>Reminder messages</h3>
+  <div class="template">
+    <h4>24 hours before</h4>
+    <pre>Hi [Name]! Reminder: [service] tomorrow at [time] with [stylist] ✨ Reply 1 to confirm or 2 if you need to reschedule.</pre>
+    <h4>After a no-show</h4>
+    <pre>Hi [Name], we missed you today! Hope all's okay. As per our policy the deposit covers the slot, but I'd love to rebook you – what day suits?</pre>
+  </div>
+  <ul class="checklist">
+    <li>Booking link live (app or form)</li>
+    <li>Deposit and cancellation policy written and visible</li>
+    <li>24-hour reminders switched on</li>
+  </ul>
+</div>$mai$, null, null, 2, 28
+from public.courses c where c.slug = $mai$ai-for-salons-and-beauticians$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 3: Specials & social posts with AI  (optional video to record: SAL_M3_specials.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$specials-and-social-posts-with-ai$mai$, $mai$Module 3: Specials & social posts with AI$mai$, $mai$Fill quiet days with specials and plan a month of posts in one sitting.$mai$, $mai$<div class="card">
+  <h2>Module 3: Specials &amp; social posts with AI</h2>
+  <p><strong>Time:</strong> 25 – 30 minutes | <strong>Outcome:</strong> A month of specials and posts planned in one sitting</p>
+  <h3>Fill your quiet days, not your busy ones</h3>
+  <p>Look at your diary: which days and times are usually empty? That's where specials go. Never discount your Saturday.</p>
+  <h3>Special ideas that work</h3>
+  <ul>
+    <li><strong>Mid-week special:</strong> "Tuesday treat – gel + lash tint R399"</li>
+    <li><strong>Bring a friend:</strong> both get R50 off</li>
+    <li><strong>Payday / month-end:</strong> package deals (wash, cut, blow)</li>
+    <li><strong>Seasonal:</strong> matric dance, weddings, festive season, back-to-school braids</li>
+    <li><strong>Rebook reward:</strong> book your next appointment before you leave, get 10% off</li>
+  </ul>
+  <h3>Prompt – monthly content plan</h3>
+  <div class="template">
+    <pre>Create a 4-week social media plan for [salon name], a [type] salon in [area], South Africa, for [month].
+My quiet days: [days]. Specials: [list]. Services to push: [list]. Events this month: [e.g. matric dance, Women's Day, school holidays].
+For each week give: 1 WhatsApp Status, 1 Instagram/Facebook post caption (under 80 words, max 5 local hashtags) and a photo/video idea using my own work. Mix: specials, before/after, tips, meet the team, client love (only real reviews).</pre>
+  </div>
+  <h3>Design it in Canva (optional)</h3>
+  <p>Search Canva for "salon special" templates, add your logo and colours, and save as a template you reuse each month.</p>
+  <div class="note"><strong>Client photos:</strong> Always ask before posting a client's photo or face – a quick "Can I post your nails on our page?" is enough. Respect a no.</div>
+  <ul class="checklist">
+    <li>My quiet days identified</li>
+    <li>2 specials created for quiet days</li>
+    <li>4 weeks of posts written</li>
+  </ul>
+</div>$mai$, null, null, 3, 28
+from public.courses c where c.slug = $mai$ai-for-salons-and-beauticians$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 4: Aftercare, rebooking & loyalty  (optional video to record: SAL_M4_rebook.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$aftercare-rebooking-and-loyalty$mai$, $mai$Module 4: Aftercare, rebooking & loyalty$mai$, $mai$Aftercare, rebook, birthday and win-back messages, patch-test reminders and POPIA-safe client lists.$mai$, $mai$<div class="card">
+  <h2>Module 4: Aftercare, rebooking &amp; loyalty</h2>
+  <p><strong>Time:</strong> 20 – 25 minutes | <strong>Outcome:</strong> Messages that bring clients back every 3–6 weeks</p>
+  <h3>The rebooking cycle</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Service</th><th>Typical return</th><th>Send rebook reminder</th></tr>
+    <tr><td>Gel / acrylic</td><td>2–3 weeks</td><td>Day 14</td></tr>
+    <tr><td>Lashes (fill)</td><td>2–3 weeks</td><td>Day 14</td></tr>
+    <tr><td>Haircut</td><td>4–8 weeks</td><td>Week 5</td></tr>
+    <tr><td>Colour / relaxer</td><td>6–8 weeks</td><td>Week 6</td></tr>
+    <tr><td>Braids</td><td>6–8 weeks</td><td>Week 6</td></tr>
+  </table></div>
+  <h3>Prompt – aftercare &amp; rebook messages</h3>
+  <div class="template">
+    <pre>Write WhatsApp messages for my [salon type] in South Africa:
+1. Aftercare message sent the same day for [service], with 3 practical care tips.
+2. Rebook reminder sent at [day/week] – friendly, with booking link [link].
+3. Birthday message with a small treat: [e.g. free treatment upgrade this month].
+4. "We miss you" message for clients who haven't been in for 3 months.
+Under 50 words each, warm, use [Name].</pre>
+  </div>
+  <div class="note"><strong>Safety first:</strong> For hair colour, lash and brow tints, remind clients about the patch test (usually 48 hours before) – it's a manufacturer requirement for many products. Add it to your /prep quick reply.</div>
+  <h3>Simple client list (Google Sheet or your booking app)</h3>
+  <pre>Name | WhatsApp | Last visit | Service | Next due | Birthday month | OK to receive specials? (Y/N)</pre>
+  <div class="warn"><strong>POPIA:</strong> Only send specials and birthday messages to clients who said yes. Aftercare and rebook reminders about their own service are fine. Keep notes about allergies or skin conditions private – that's sensitive health information.</div>
+  <h3>Loyalty that costs little</h3>
+  <ul>
+    <li>Every 6th visit gets a free add-on (stamp card or note in your sheet)</li>
+    <li>Referral: "Send a friend – you both get R50 off"</li>
+  </ul>
+  <ul class="checklist">
+    <li>Aftercare message for my top service saved</li>
+    <li>Rebook reminders scheduled (in app or calendar)</li>
+    <li>Client list has an "OK to receive specials" column</li>
+  </ul>
+</div>$mai$, null, null, 4, 22
+from public.courses c where c.slug = $mai$ai-for-salons-and-beauticians$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 5: Reviews & your weekly routine  (optional video to record: SAL_M5_reviews.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$reviews-and-your-weekly-routine$mai$, $mai$Module 5: Reviews & your weekly routine$mai$, $mai$Ask every client for a review and a 20-minute weekly salon routine.$mai$, $mai$<div class="card">
+  <h2>Module 5: Reviews &amp; your weekly routine</h2>
+  <p><strong>Time:</strong> 15 – 20 minutes | <strong>Outcome:</strong> A review request habit and a 20-minute weekly routine</p>
+  <h3>Ask every client – at the right moment</h3>
+  <p>The best time is when she's admiring her nails in the mirror or just after she leaves. Send your Google review link the same day.</p>
+  <div class="template">
+    <pre>Thank you for coming in today, [Name]! 💖 If you love your [service], a quick Google review helps our small salon so much: [review link]</pre>
+  </div>
+  <div class="note"><strong>Rules:</strong> Ask every client (not just the happy ones), don't offer discounts for reviews, and never post fake reviews. Reply to every review – see the AI review prompt below.</div>
+  <div class="template">
+    <h4>Prompt – reply to a review</h4>
+    <pre>Reply to this Google review for my salon: "[review]". Thank them by first name, mention the service, under 40 words, warm. If negative, apologise, don't argue, and invite them to WhatsApp [number].</pre>
+  </div>
+  <h3>Your weekly 20-minute salon routine</h3>
+  <ul class="checklist">
+    <li>Monday: plan the week's Status posts and specials for quiet slots</li>
+    <li>Daily: send aftercare + review request to today's clients</li>
+    <li>Thursday: send rebook reminders to clients who are due</li>
+    <li>Sunday: reply to reviews and messages; check next week's bookings and deposits</li>
+  </ul>
+  <h3>Next steps</h3>
+  <div class="two-col">
+    <div class="card upsell"><h3>AI for Google Business Profile – R499</h3><p>Show up when people search "nail salon near me" – posts, photos and review replies.</p></div>
+    <div class="card upsell"><h3>AI for WhatsApp Business – R699</h3><p>Capture every booking enquiry in a sheet and qualify them automatically.</p></div>
+  </div>
+</div>$mai$, null, null, 5, 18
+from public.courses c where c.slug = $mai$ai-for-salons-and-beauticians$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- ---------------------------------------------------------------------
+-- Course: AI for Plumbers & Electricians (R599)
+-- ---------------------------------------------------------------------
+insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
+values ($mai$ai-for-plumbers-and-electricians$mai$, $mai$AI for Plumbers & Electricians$mai$, $mai$Emergencies, quotes and follow-ups for the trades$mai$, $mai$Triage emergency WhatsApps, get the right photos first time, quote faster with AI, follow up, and handle insurance jobs, CoCs and warranties.$mai$, $mai$<div class="card">
+  <span class="badge">Course overview</span>
+  <h2>What you'll achieve</h2>
+  <p>You're on a roof or in a DB board when the phone rings. This course builds a simple system for trades: emergency messages that triage burst geysers from dripping taps, faster quotes from photos, professional follow-ups, and a job record that keeps your CoCs and warranties straight.</p>
+  <ul class="checklist">
+    <li>Set up WhatsApp for trades: emergency vs routine enquiries</li>
+    <li>Get the right info and photos first time, every time</li>
+    <li>Quote faster from photos and your price list with AI</li>
+    <li>Follow up quotes and get paid on completion</li>
+    <li>Handle insurance jobs, CoCs and warranties without the admin headache</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>Who it's for</h3>
+  <p>Plumbers, electricians, gas installers, solar and backup-power installers, handymen and appliance repairers.</p>
+  <h3>What you need</h3>
+  <ul><li>WhatsApp Business</li><li>Your price list (call-out, hourly rate, common jobs)</li><li>Free accounts: Tally.so, Google Sheets, a free AI tool</li></ul>
+</div>$mai$, $mai$A trade-ready WhatsApp and quoting system: emergency triage, photo-based quotes, follow-ups and a job and warranty register$mai$, $mai$2 – 2.5 hours$mai$, 599, false, 11)
+on conflict (slug) do update set
+  title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
+  overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
+  price_zar = excluded.price_zar, is_free = excluded.is_free, "order" = excluded."order";
+
+-- Module 1: WhatsApp for trades – emergency vs routine  (optional video to record: PE_M1_triage.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$whatsapp-for-trades-emergency-vs-routine$mai$, $mai$Module 1: WhatsApp for trades – emergency vs routine$mai$, $mai$A greeting that triages emergencies with safety steps, and trade quick replies.$mai$, $mai$<div class="card">
+  <h2>Module 1: WhatsApp for trades – emergency vs routine</h2>
+  <p><strong>Time:</strong> 20 – 25 minutes | <strong>Outcome:</strong> Customers know instantly how to reach you in an emergency, and routine jobs wait their turn</p>
+  <h3>Two types of enquiry, two responses</h3>
+  <div class="two-col">
+    <div class="card"><h3>🚨 Emergency</h3><p>Burst geyser, major leak, no power to the whole house, sparking plug, smell of gas. Needs a call back within minutes and safety instructions now.</p></div>
+    <div class="card"><h3>🛠️ Routine</h3><p>Dripping tap, new plug point, quote for a geyser replacement, compliance certificate for a sale. Needs info and a quote within the day.</p></div>
+  </div>
+  <h3>Prompt – greeting with triage</h3>
+  <div class="template">
+    <pre>I'm a [plumber/electrician] in [area], South Africa. Write a WhatsApp Business greeting message that:
+- thanks them and says I'm probably on a job
+- says: for EMERGENCIES reply "URGENT" or call [number] (after-hours call-out R[amount])
+- gives 2–3 safety steps for my trade (e.g. switch off the geyser isolator and close the main water valve / switch off the main switch at the DB board)
+- for everything else, asks them to fill in my form [link] or send photos, and I'll reply within [X hours]
+Under 80 words, calm and clear.</pre>
+  </div>
+  <div class="template">
+    <h4>Example – plumber</h4>
+    <pre>Hi, thanks for contacting Mike's Plumbing – I'm on a job right now.
+🚨 EMERGENCY (burst geyser / major leak)? Call 082 xxx xxxx. First: switch off the geyser at the DB board and close your main water valve.
+For quotes, send 2–3 photos + your suburb, or fill this in: [link]. I'll reply by 5pm.</pre>
+  </div>
+  <div class="warn"><strong>Safety advice only, never DIY repair advice.</strong> Tell customers how to make things safe (isolate power or water, leave if they smell gas). Don't give step-by-step repair instructions for electrical, gas or geyser work – it's dangerous and can create liability for you.</div>
+  <h3>Quick replies for trades</h3>
+  <ul>
+    <li><code>/callout</code> – your call-out fee, what it covers, and that it's waived/credited if the job goes ahead (if that's your policy)</li>
+    <li><code>/photos</code> – which photos you need</li>
+    <li><code>/eta</code> – "On my way, ETA [time]"</li>
+    <li><code>/coc</code> – what a Certificate of Compliance is and when they need one</li>
+  </ul>
+  <ul class="checklist">
+    <li>Greeting with emergency instructions on</li>
+    <li>4 trade quick replies saved</li>
+    <li>Labels: Emergency, Quote needed, Booked, Awaiting payment, Insurance</li>
+  </ul>
+</div>$mai$, null, null, 1, 22
+from public.courses c where c.slug = $mai$ai-for-plumbers-and-electricians$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 2: Get the right info first time  (optional video to record: PE_M2_info.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$get-the-right-info-first-time$mai$, $mai$Module 2: Get the right info first time$mai$, $mai$A trade enquiry form, the /photos quick reply and an AI job-card prompt.$mai$, $mai$<div class="card">
+  <h2>Module 2: Get the right info first time</h2>
+  <p><strong>Time:</strong> 20 – 25 minutes | <strong>Outcome:</strong> A trade enquiry form that ends the back-and-forth</p>
+  <h3>The info you always need</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Field</th><th>Why</th></tr>
+    <tr><td>Full name + WhatsApp</td><td>To reply</td></tr>
+    <tr><td>Suburb</td><td>Travel time and whether you service the area</td></tr>
+    <tr><td>Type of job (dropdown)</td><td>e.g. Geyser, Leak, Blocked drain, New point, DB board, CoC, Other</td></tr>
+    <tr><td>Describe the problem</td><td>In their words</td></tr>
+    <tr><td>Photos (upload)</td><td>Quote without a site visit where possible</td></tr>
+    <tr><td>How urgent?</td><td>Emergency / This week / Just a quote</td></tr>
+    <tr><td>Insurance claim? (Y/N)</td><td>Changes the paperwork and payment timing</td></tr>
+    <tr><td>Owner or tenant?</td><td>Tenants may need the landlord's approval to proceed</td></tr>
+  </table></div>
+  <p>Build it in Tally (free, supports file uploads) and put the link in your greeting message, Google profile and van signage (as a QR code).</p>
+  <h3>The /photos quick reply</h3>
+  <div class="template">
+    <h4>Plumber</h4>
+    <pre>To quote accurately, please send: 1) the whole geyser/area, 2) the label sticker on the geyser (size + brand), 3) close-up of the leak, 4) where the geyser is (roof/cupboard). Thanks!</pre>
+    <h4>Electrician</h4>
+    <pre>Please send: 1) the DB board with the door open, 2) the problem plug/light/switch, 3) any burn marks or tripped switches. ⚠️ Don't remove covers or touch exposed wires.</pre>
+  </div>
+  <h3>Let AI turn messy messages into a job card</h3>
+  <div class="template"><pre>Turn this WhatsApp conversation into a job card with: customer name, suburb, job type, problem summary, urgency, access notes, what I still need to ask. Conversation: [paste]</pre></div>
+  <div class="note"><strong>POPIA:</strong> Store customer photos and addresses in one place (e.g. a Google Drive folder per job), not scattered across your phone gallery, and delete what you don't need once the warranty period ends.</div>
+  <ul class="checklist">
+    <li>Trade enquiry form published</li>
+    <li>/photos quick reply saved</li>
+    <li>Job card prompt tested on a real chat</li>
+  </ul>
+</div>$mai$, null, null, 2, 22
+from public.courses c where c.slug = $mai$ai-for-plumbers-and-electricians$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 3: Quote faster from photos  (optional video to record: PE_M3_quotes.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$quote-faster-from-photos$mai$, $mai$Module 3: Quote faster from photos$mai$, $mai$Your trade price list and a prompt that drafts quotes from photos and messages.$mai$, $mai$<div class="card">
+  <h2>Module 3: Quote faster from photos</h2>
+  <p><strong>Time:</strong> 25 – 30 minutes | <strong>Outcome:</strong> Same-day quotes for common jobs without a site visit</p>
+  <h3>Your trade price list</h3>
+  <p>AI quotes are only as good as your price list. Start with your 15 most common jobs:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Job</th><th>Price / from</th><th>Includes</th></tr>
+    <tr><td>Call-out (within 20 km)</td><td>R450</td><td>First 30 min on site</td></tr>
+    <tr><td>After-hours call-out</td><td>R950</td><td>Weekdays after 17:00, weekends, public holidays</td></tr>
+    <tr><td>150L geyser replacement</td><td>from R9 500</td><td>Geyser, valves, drip tray, CoC</td></tr>
+    <tr><td>New double plug point</td><td>from R850</td><td>Up to 3 m from source, CoC excluded</td></tr>
+    <tr><td>Electrical CoC (house)</td><td>from R2 500</td><td>Inspection + certificate; repairs extra</td></tr>
+  </table></div>
+  <h3>Prompt – quote from photos</h3>
+  <div class="template">
+    <pre>You're my quoting assistant. I'm a [trade] in [area], South Africa. My price list: [paste].
+Customer: [name], [suburb]. Their message: "[message]". I've attached photos.
+1. Describe what you can see in the photos (brand, size, visible damage) – say clearly if you're unsure.
+2. Draft a quote using ONLY my price list, with a "from" price if a site visit is needed to confirm.
+3. List what's NOT included and any assumptions.
+4. Suggest 2 questions I should ask before confirming.
+WhatsApp format, short lines.</pre>
+  </div>
+  <div class="warn"><strong>AI can't see inside walls.</strong> Use photos to give a "from" price or a range, and say the final price is confirmed on site. Under the Consumer Protection Act you can't charge more than an estimate without the customer's approval.</div>
+  <h3>Explain the "why" simply</h3>
+  <div class="template"><pre>Explain to a homeowner in 3 short sentences why [technical recommendation, e.g. "your geyser needs a vacuum breaker and drip tray to comply with SANS 10254"]. No jargon. Reassuring, not scary.</pre></div>
+  <ul class="checklist">
+    <li>Price list with my 15 most common jobs</li>
+    <li>Quote-from-photos prompt saved</li>
+    <li>3 quotes drafted from real past enquiries</li>
+  </ul>
+</div>$mai$, null, null, 3, 28
+from public.courses c where c.slug = $mai$ai-for-plumbers-and-electricians$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 4: Follow-ups & getting paid on completion  (optional video to record: PE_M4_paid.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$follow-ups-and-getting-paid-on-completion$mai$, $mai$Module 4: Follow-ups & getting paid on completion$mai$, $mai$Quote follow-ups, deposits, on-site payment and a job-done message.$mai$, $mai$<div class="card">
+  <h2>Module 4: Follow-ups &amp; getting paid on completion</h2>
+  <p><strong>Time:</strong> 20 – 25 minutes | <strong>Outcome:</strong> More quotes accepted and no more chasing payments for weeks</p>
+  <h3>Quote follow-ups for trades</h3>
+  <div class="template">
+    <h4>24 hours</h4>
+    <pre>Hi [Name], did the quote for the [job] come through OK? Happy to explain anything. I have a gap on [day] if you'd like to go ahead.</pre>
+    <h4>3 days (geyser example)</h4>
+    <pre>Hi [Name], just a heads-up: if the geyser is still leaking, it can damage your ceiling – and most insurers want it reported quickly. Let me know if you'd like me to book it in.</pre>
+    <h4>7 days</h4>
+    <pre>Hi [Name], I'll close this quote for now. If you need us later, just reply and I'll check the price is still the same. Thanks!</pre>
+  </div>
+  <h3>Get paid before you drive away</h3>
+  <ul>
+    <li>Take a deposit for materials on bigger jobs (e.g. 50% for geysers, DB boards, solar).</li>
+    <li>Carry a card machine (Yoco, iKhokha, SnapScan) or send a payment link on site.</li>
+    <li>Send the invoice from your phone before you leave – while the customer's happy and the water's running.</li>
+  </ul>
+  <div class="template">
+    <h4>Job done message</h4>
+    <pre>Hi [Name], all done ✅ [1-line summary of work]. Invoice [number] for R[amount] attached – you can pay here: [link]. Your [CoC / warranty] will follow by [date]. Thanks for choosing us!</pre>
+  </div>
+  <h3>Prompt – invoice line descriptions</h3>
+  <div class="template"><pre>Write clear invoice line items for this job: [what you did, parts used, hours]. Each line: short description a homeowner understands + quantity. Use my prices: [list].</pre></div>
+  <ul class="checklist">
+    <li>3 quote follow-ups saved as quick replies</li>
+    <li>Card machine or payment link ready</li>
+    <li>"Job done" message template saved</li>
+  </ul>
+</div>$mai$, null, null, 4, 22
+from public.courses c where c.slug = $mai$ai-for-plumbers-and-electricians$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 5: Insurance jobs, CoCs & warranties  (optional video to record: PE_M5_insurance.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$insurance-cocs-and-warranties$mai$, $mai$Module 5: Insurance jobs, CoCs & warranties$mai$, $mai$Insurance damage reports with AI, certificate basics and a job and warranty register.$mai$, $mai$<div class="card">
+  <h2>Module 5: Insurance jobs, CoCs &amp; warranties</h2>
+  <p><strong>Time:</strong> 20 – 25 minutes | <strong>Outcome:</strong> Less admin on insurance claims, certificates and call-backs</p>
+  <h3>Insurance jobs (burst geysers, storm damage, power surges)</h3>
+  <ol>
+    <li>Ask for the insurer and claim number up front.</li>
+    <li>Take clear before, during and after photos – insurers often require them.</li>
+    <li>Write a short damage report (cause, damage, work needed).</li>
+    <li>Know who pays you: the insurer, the homeowner, or both (excess).</li>
+  </ol>
+  <div class="template">
+    <h4>Prompt – insurance report</h4>
+    <pre>Write a short, factual damage report for an insurance claim. Job: [type]. Address: [suburb only]. Date attended: [date]. What I found: [notes]. Likely cause: [cause]. Work done / recommended: [work]. Photos attached: [list]. Use headings: Findings, Cause, Work required, Cost estimate reference. No speculation beyond my notes.</pre>
+  </div>
+  <h3>Certificates of Compliance</h3>
+  <ul>
+    <li><strong>Electrical CoC:</strong> only a registered electrical contractor may issue it.</li>
+    <li><strong>Plumbing CoC (e.g. geyser installs):</strong> issued by a registered plumber (e.g. PIRB-registered).</li>
+    <li><strong>Gas CoC:</strong> only a registered gas practitioner.</li>
+  </ul>
+  <p>AI can help you write the cover email and explain what the certificate covers – but never use it to fill in test results or sign-offs. Those must be your own measurements.</p>
+  <h3>Job &amp; warranty register (Google Sheet)</h3>
+  <pre>Job # | Date | Customer | Suburb | Work done | Parts (brand/serial) | CoC # | Warranty ends | Invoice # | Paid</pre>
+  <p>When a customer calls back in 8 months, you'll know exactly what you installed and whether it's under warranty.</p>
+  <h3>Next steps</h3>
+  <div class="two-col">
+    <div class="card upsell"><h3>AI for Quotes &amp; Proposals – R799</h3><p>Automate quote requests into drafted quotes in your inbox.</p></div>
+    <div class="card upsell"><h3>AI for Follow-ups that Get Paid – R549</h3><p>Automatic follow-up and payment reminder sequences.</p></div>
+  </div>
+</div>$mai$, null, null, 5, 22
+from public.courses c where c.slug = $mai$ai-for-plumbers-and-electricians$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- ---------------------------------------------------------------------
+-- Course: AI for Tutors & Education (R499)
+-- ---------------------------------------------------------------------
+insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
+values ($mai$ai-for-tutors-and-education$mai$, $mai$AI for Tutors & Education$mai$, $mai$Less admin, better lessons$mai$, $mai$Handle parent enquiries, scheduling and reminders, create CAPS-aligned worksheets and progress reports with AI – and protect learners' information.$mai$, $mai$<div class="card">
+  <span class="badge">Course overview</span>
+  <h2>What you'll achieve</h2>
+  <p>Tutoring is part teaching, part admin: enquiries from parents, scheduling, reminders, worksheets, progress reports and payments. This course uses AI to take the admin off your plate and to help you prepare better lessons faster – while keeping learners' information safe.</p>
+  <ul class="checklist">
+    <li>Answer lesson enquiries from parents quickly and professionally</li>
+    <li>Schedule, remind and reduce missed lessons</li>
+    <li>Create CAPS-aligned worksheets and memos with AI – and check them</li>
+    <li>Write clear progress reports for parents in minutes</li>
+    <li>Use AI responsibly with learners and protect children's information</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>Who it's for</h3>
+  <p>Private tutors, teachers who tutor after hours, small tutoring centres, music and language teachers, aftercare and homework clubs.</p>
+  <h3>What you need</h3>
+  <ul><li>WhatsApp Business</li><li>Free accounts: Google (Calendar, Docs, Sheets), Tally.so and a free AI tool</li></ul>
+</div>$mai$, $mai$An organised tutoring practice: enquiry form, reminders, AI worksheets with memos and monthly progress reports$mai$, $mai$1.5 – 2 hours$mai$, 499, false, 12)
+on conflict (slug) do update set
+  title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
+  overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
+  price_zar = excluded.price_zar, is_free = excluded.is_free, "order" = excluded."order";
+
+-- Module 1: Lesson enquiries from parents  (optional video to record: TUT_M1_enquiries.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$lesson-enquiries-from-parents$mai$, $mai$Module 1: Lesson enquiries from parents$mai$, $mai$An enquiry form that respects children's privacy and AI-written quick replies for parents.$mai$, $mai$<div class="card">
+  <h2>Module 1: Lesson enquiries from parents</h2>
+  <p><strong>Time:</strong> 20 – 25 minutes | <strong>Outcome:</strong> An enquiry form and quick replies that turn parent enquiries into bookings</p>
+  <h3>What parents want to know</h3>
+  <ul><li>Can you help with my child's grade, subject and curriculum (CAPS, IEB, Cambridge)?</li><li>Where and when – online, at home, at your venue?</li><li>How much, and how do I pay?</li><li>Are you qualified and trustworthy?</li></ul>
+  <h3>Enquiry form (Tally)</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Field</th><th>Notes</th></tr>
+    <tr><td>Parent/guardian name + WhatsApp</td><td>The contact person is the parent for under-18s</td></tr>
+    <tr><td>Learner's first name + grade</td><td>First name only is enough</td></tr>
+    <tr><td>Subject(s) + curriculum</td><td>Dropdowns</td></tr>
+    <tr><td>Main goal</td><td>Catch up / pass / improve marks / exam prep / extension</td></tr>
+    <tr><td>Preferred days and times</td><td>Checkboxes</td></tr>
+    <tr><td>Online or in person (suburb)</td><td></td></tr>
+  </table></div>
+  <div class="note"><strong>Children's information (POPIA):</strong> Information about a child may only be processed with the consent of a parent or guardian. Collect it from the parent, keep it minimal (no ID numbers, school reports only if needed), and add: "We only use this information to arrange and run lessons."</div>
+  <h3>Prompt – tutor quick replies</h3>
+  <div class="template">
+    <pre>I'm a [subject] tutor in [area], South Africa, for grades [x–y] ([CAPS/IEB]). Rates: [rates, packages]. Online via [Google Meet/Zoom] or in person at [venue/learner's home]. Qualifications: [your qualifications].
+Write short, professional WhatsApp replies for parents:
+/rates – rates and packages
+/howitworks – first lesson, assessment, regular slot
+/about – my experience in 2–3 lines
+/book – how to book and pay
+/online – how online lessons work and what the learner needs
+Under 60 words each, warm and reassuring.</pre>
+  </div>
+  <ul class="checklist">
+    <li>Enquiry form published</li>
+    <li>5 quick replies saved</li>
+    <li>WhatsApp profile mentions subjects, grades and area</li>
+  </ul>
+</div>$mai$, null, null, 1, 22
+from public.courses c where c.slug = $mai$ai-for-tutors-and-education$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 2: Scheduling, reminders & payments  (optional video to record: TUT_M2_schedule.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$scheduling-reminders-and-payments$mai$, $mai$Module 2: Scheduling, reminders & payments$mai$, $mai$Google Calendar timetable, reminder messages, packages and a lesson policy.$mai$, $mai$<div class="card">
+  <h2>Module 2: Scheduling, reminders &amp; payments</h2>
+  <p><strong>Time:</strong> 20 – 25 minutes | <strong>Outcome:</strong> Fewer missed lessons and on-time payments</p>
+  <h3>Use Google Calendar as your timetable</h3>
+  <ol>
+    <li>Create a calendar called <strong>Lessons</strong>.</li>
+    <li>Add each learner's regular slot as a repeating event (first name + subject).</li>
+    <li>For online lessons, add the Meet/Zoom link in the event.</li>
+    <li>Optional: invite the parent's email so they get Google's automatic reminders.</li>
+  </ol>
+  <h3>Reminder messages</h3>
+  <div class="template">
+    <h4>Day before</h4>
+    <pre>Hi [Parent], reminder: [Learner]'s [subject] lesson is tomorrow at [time] ([online link / venue]). Please have [textbook / past paper / calculator] ready. Reply if you need to reschedule.</pre>
+    <h4>Exam season</h4>
+    <pre>Hi [Parent], exams start on [date]. I'd suggest an extra revision session for [Learner] the week before – I have [slots]. Want me to book one?</pre>
+  </div>
+  <h3>Packages and payment</h3>
+  <ul>
+    <li>Sell lessons in monthly packages paid upfront (e.g. 4 lessons for R1 200) – fewer cancellations, steadier income.</li>
+    <li>Cancellation policy: 24 hours' notice to reschedule; late cancellations count as a lesson. Share it before the first lesson.</li>
+    <li>Send a payment link or bank details on the 25th for the next month.</li>
+  </ul>
+  <div class="template">
+    <h4>Prompt – cancellation policy</h4>
+    <pre>Write a short, friendly lesson policy for my tutoring for parents: monthly packages paid in advance by the 1st; 24 hours' notice to reschedule; late cancellations and no-shows count as a lesson; I'll reschedule lessons I cancel; school holidays [included / paused]. Under 100 words.</pre>
+  </div>
+  <ul class="checklist">
+    <li>Lessons calendar set up with repeating slots</li>
+    <li>Reminder messages saved</li>
+    <li>Policy shared with every parent</li>
+  </ul>
+</div>$mai$, null, null, 2, 22
+from public.courses c where c.slug = $mai$ai-for-tutors-and-education$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 3: Worksheets & lesson prep with AI  (optional video to record: TUT_M3_worksheets.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$worksheets-and-lesson-prep-with-ai$mai$, $mai$Module 3: Worksheets & lesson prep with AI$mai$, $mai$CAPS-aligned worksheets with memos, lesson plans and explanations – and how to check them.$mai$, $mai$<div class="card">
+  <h2>Module 3: Worksheets &amp; lesson prep with AI</h2>
+  <p><strong>Time:</strong> 30 – 35 minutes | <strong>Outcome:</strong> A worksheet + memo for your next lesson, checked and ready to print or share</p>
+  <h3>Prompt – CAPS-aligned worksheet</h3>
+  <div class="template">
+    <pre>Create a worksheet for a Grade [x] [subject] learner in South Africa following the [CAPS/IEB] curriculum, topic: [topic], term [x].
+- 10 questions from easy to hard (3 easy, 4 medium, 3 challenging)
+- Use South African contexts (rand, local names and places)
+- Include marks per question, total [x] marks
+- Then a separate MEMO with full worked solutions
+The learner struggles with: [e.g. word problems / factorising].</pre>
+  </div>
+  <div class="warn"><strong>Always work through the memo yourself.</strong> AI regularly makes maths errors, mixes up curricula, and gets facts wrong with full confidence. Check every answer before a learner sees it.</div>
+  <h3>Other prep prompts</h3>
+  <div class="template">
+    <h4>Explain it three ways</h4>
+    <pre>Explain [concept] to a Grade [x] learner in three different ways: 1) a simple everyday example, 2) a step-by-step method, 3) a visual description I can draw. Keep each under 100 words.</pre>
+    <h4>Lesson plan (60 min)</h4>
+    <pre>Plan a 60-minute one-on-one lesson on [topic] for Grade [x]: 5 min recap, 15 min teach, 25 min guided practice, 10 min independent questions, 5 min wrap-up and homework.</pre>
+    <h4>Home language support</h4>
+    <pre>Give me simple explanations of these terms in [isiXhosa/isiZulu/Afrikaans/Sesotho] with the English term in brackets: [terms]. Mark any you're unsure of.</pre>
+  </div>
+  <div class="note"><strong>Translations:</strong> AI is weaker in South African languages than in English. Check translations with a fluent speaker before giving them to learners.</div>
+  <h3>Past papers</h3>
+  <p>Real past exam papers and memos are free on the Department of Basic Education website and provincial education sites. Use AI to make <em>extra</em> practice in the same style – not to replace the real papers.</p>
+  <ul class="checklist">
+    <li>One worksheet + memo created and checked</li>
+    <li>Saved in a Google Drive folder per grade and topic</li>
+  </ul>
+</div>$mai$, null, null, 3, 32
+from public.courses c where c.slug = $mai$ai-for-tutors-and-education$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 4: Progress reports for parents  (optional video to record: TUT_M4_reports.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$progress-reports-for-parents$mai$, $mai$Module 4: Progress reports for parents$mai$, $mai$Turn 30-second lesson notes into a monthly parent report with AI.$mai$, $mai$<div class="card">
+  <h2>Module 4: Progress reports for parents</h2>
+  <p><strong>Time:</strong> 15 – 20 minutes | <strong>Outcome:</strong> A 5-minute monthly report per learner that keeps parents paying</p>
+  <h3>Keep quick notes after every lesson</h3>
+  <pre>Date | Learner | Topic | What went well | Still struggling with | Homework | Mark (if any)</pre>
+  <p>30 seconds per lesson in a Google Sheet. At month-end, AI turns them into a report.</p>
+  <h3>Prompt – monthly report</h3>
+  <div class="template">
+    <pre>Write a short monthly progress report for a parent. Learner: [first name], Grade [x], [subject]. My lesson notes this month: [paste].
+Structure: 1) What we covered, 2) Progress and strengths (specific), 3) What we're still working on, 4) What would help at home (1–2 practical suggestions), 5) Plan for next month.
+Under 200 words, encouraging and honest, plain English for a busy parent.</pre>
+  </div>
+  <div class="template">
+    <h4>Example extract</h4>
+    <pre>This month Lwazi worked on algebraic expressions and factorising. He's now confident with common factors and is getting 7 out of 10 on practice questions, up from 3. We're still working on trinomials. At home, 15 minutes of practice on the worksheets I send on Sundays would make a big difference…</pre>
+  </div>
+  <div class="note"><strong>Privacy:</strong> Use first names only in AI tools, and don't paste school reports, ID numbers or health/learning-difficulty diagnoses into AI. Send reports only to the parent or guardian.</div>
+  <ul class="checklist">
+    <li>Lesson notes sheet created</li>
+    <li>First report generated, edited and sent</li>
+  </ul>
+</div>$mai$, null, null, 4, 18
+from public.courses c where c.slug = $mai$ai-for-tutors-and-education$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 5: AI with learners – responsibly  (optional video to record: TUT_M5_responsible.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$ai-with-learners-responsibly$mai$, $mai$Module 5: AI with learners – responsibly$mai$, $mai$Teach learners to use AI as a tutor, not a cheat, and write your AI policy for parents.$mai$, $mai$<div class="card">
+  <h2>Module 5: AI with learners – responsibly</h2>
+  <p><strong>Time:</strong> 15 – 20 minutes | <strong>Outcome:</strong> A simple AI policy for your tutoring and growth next steps</p>
+  <h3>Teach learners to use AI as a tutor, not a cheat</h3>
+  <ul>
+    <li>Good: "Explain this step to me", "Give me 5 more questions like this", "Check my working and tell me where I went wrong – don't give me the answer".</li>
+    <li>Not good: pasting homework or assignments and copying the answer. Schools treat this as cheating, and it won't help in exams.</li>
+  </ul>
+  <div class="template">
+    <h4>A safe study prompt to give learners</h4>
+    <pre>I'm a Grade [x] learner studying [topic]. Act as my tutor. Ask me one question at a time. If I get it wrong, give me a hint, not the answer. After 5 questions, tell me what I should practise more.</pre>
+  </div>
+  <div class="note"><strong>Age limits:</strong> Many AI tools require users to be 13+ and some 18+, or need parental permission for teens. Check the tool's terms and get the parent's OK before suggesting a learner uses one.</div>
+  <h3>Your one-paragraph AI policy for parents</h3>
+  <div class="template"><pre>Write a short note for parents explaining how I use AI in my tutoring: to prepare worksheets and explanations (which I check), and to write progress reports (using first names only). Learners are taught to use AI for practice and explanations, not to do their homework. Under 100 words.</pre></div>
+  <h3>Grow your tutoring</h3>
+  <ul>
+    <li>Small groups (3–4 learners) at a per-learner discount = more income per hour</li>
+    <li>Exam bootcamps in June and October/November</li>
+    <li>Ask happy parents for a Google review and a referral</li>
+  </ul>
+  <h3>Next steps</h3>
+  <div class="two-col">
+    <div class="card upsell"><h3>Create &amp; Sell Digital Products with AI – R699</h3><p>Turn your best worksheets into revision packs you sell online.</p></div>
+    <div class="card upsell"><h3>AI for Google Business Profile – R499</h3><p>Show up when parents search "maths tutor near me".</p></div>
+  </div>
+</div>$mai$, null, null, 5, 18
+from public.courses c where c.slug = $mai$ai-for-tutors-and-education$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- ---------------------------------------------------------------------
+-- Course: AI on a Data Budget (free)
+-- ---------------------------------------------------------------------
+insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
+values ($mai$ai-on-a-data-budget$mai$, $mai$AI on a Data Budget$mai$, $mai$Use AI every day without burning data$mai$, $mai$Free: use AI on your phone while spending as little data as possible – phone settings, short prompts, free Wi-Fi and 10 everyday tasks.$mai$, $mai$<div class="card">
+  <span class="badge">Free course</span>
+  <h2>What you'll achieve</h2>
+  <p>Data is expensive. The good news: AI is mostly text, and text is tiny. This free course shows you how to use AI on your phone for real work while spending as little data and airtime as possible.</p>
+  <ul class="checklist">
+    <li>Know which AI tools and habits use little data – and which burn it</li>
+    <li>Set up your phone to save data automatically</li>
+    <li>Write short, powerful prompts that get it right first time</li>
+    <li>Find free Wi-Fi and cheaper data options</li>
+    <li>Do 10 everyday tasks with AI for less than the cost of a voice note</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>What you need</h3>
+  <p>Any smartphone with WhatsApp or a web browser. That's it.</p>
+</div>$mai$, $mai$Phone set up to save data, a prompt formula that works first time, and 10 low-data AI tasks you can do today$mai$, $mai$40 – 50 minutes$mai$, 0, true, 13)
+on conflict (slug) do update set
+  title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
+  overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
+  price_zar = excluded.price_zar, is_free = excluded.is_free, "order" = excluded."order";
+
+-- Lesson 1: Why AI can be cheap on data  (optional video to record: DATA_L1_why.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$why-ai-can-be-cheap-on-data$mai$, $mai$Lesson 1: Why AI can be cheap on data$mai$, $mai$Text is tiny – what uses data with AI, what doesn't, and the lowest-data ways to reach AI.$mai$, $mai$<div class="card">
+  <h2>Lesson 1: Why AI can be cheap on data</h2>
+  <p><strong>Time:</strong> 5 – 8 minutes | <strong>Outcome:</strong> You know what uses data and what doesn't</p>
+  <h3>Text is tiny</h3>
+  <p>A long AI answer is only a few kilobytes of text – smaller than one photo. What uses data is everything <em>around</em> the text: loading the app or website, images, voice, and video.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Activity</th><th>Data use (rough guide)</th></tr>
+    <tr><td>Typing a question and reading the answer</td><td>Very low</td></tr>
+    <tr><td>Opening an AI website for the first time</td><td>Medium – a few MB to load the page</td></tr>
+    <tr><td>Using an installed app</td><td>Low after install</td></tr>
+    <tr><td>Uploading a photo to AI</td><td>Medium – depends on photo size</td></tr>
+    <tr><td>Voice chat / talking to AI</td><td>High</td></tr>
+    <tr><td>Making AI images or video</td><td>High</td></tr>
+  </table></div>
+  <p class="muted">Exact amounts vary by app, phone and network – use your phone's data usage screen (Lesson 2) to see your real numbers.</p>
+  <h3>Low-data ways to reach AI</h3>
+  <ul>
+    <li><strong>An installed AI app</strong> (ChatGPT, Copilot, Gemini) – after the first download, text chats use little data. Install on Wi-Fi.</li>
+    <li><strong>AI inside WhatsApp</strong> – if your WhatsApp shows the Meta AI button or you've added an AI contact, you can chat in an app you already have open.</li>
+    <li><strong>Keep one chat open</strong> instead of opening new tabs and reloading the page.</li>
+  </ul>
+  <ul class="checklist">
+    <li>I know text is cheap and voice, images and video are expensive</li>
+    <li>I've picked one AI tool to use</li>
+  </ul>
+</div>$mai$, null, null, 1, 6
+from public.courses c where c.slug = $mai$ai-on-a-data-budget$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Lesson 2: Set up your phone to save data  (optional video to record: DATA_L2_phone.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$set-up-your-phone-to-save-data$mai$, $mai$Lesson 2: Set up your phone to save data$mai$, $mai$WhatsApp, Android and iPhone settings that stop background data waste.$mai$, $mai$<div class="card">
+  <h2>Lesson 2: Set up your phone to save data</h2>
+  <p><strong>Time:</strong> 8 – 10 minutes | <strong>Outcome:</strong> Your phone stops wasting data in the background</p>
+  <h3>WhatsApp (the biggest data user for most people)</h3>
+  <ol>
+    <li><strong>Settings → Storage and data → Media auto-download</strong> → for <em>When using mobile data</em>, untick photos, audio, video and documents. Download only what you tap.</li>
+    <li><strong>Settings → Storage and data → Use less data for calls</strong> → On (if your version has it).</li>
+    <li><strong>Settings → Chats → Chat backup</strong> → back up over Wi-Fi only, and don't include videos.</li>
+  </ol>
+  <h3>Android</h3>
+  <ul>
+    <li><strong>Settings → Network → Data Saver</strong> → On. Allow only WhatsApp and your banking app unrestricted.</li>
+    <li><strong>Play Store → Settings → Network preferences → App download/auto-update</strong> → Over Wi-Fi only.</li>
+    <li><strong>Settings → Network → Data usage</strong> → see which apps use the most. Restrict background data for the worst ones.</li>
+  </ul>
+  <h3>iPhone</h3>
+  <ul>
+    <li><strong>Settings → Mobile Data → Mobile Data Options → Low Data Mode</strong> → On.</li>
+    <li><strong>Settings → App Store</strong> → turn off automatic downloads and video autoplay on mobile data.</li>
+    <li><strong>Settings → Mobile Data</strong> → scroll down and switch off data for apps that don't need it.</li>
+  </ul>
+  <h3>Social media</h3>
+  <ul>
+    <li>Facebook/Instagram/TikTok: switch on <strong>Data saver</strong> in settings and turn off video autoplay.</li>
+  </ul>
+  <div class="note"><strong>Check your real numbers:</strong> After a week, look at your phone's data usage screen. Most people find 2–3 apps use 80% of their data – and it's rarely the AI app.</div>
+  <ul class="checklist">
+    <li>WhatsApp media auto-download off on mobile data</li>
+    <li>Data Saver / Low Data Mode on</li>
+    <li>App updates on Wi-Fi only</li>
+  </ul>
+</div>$mai$, null, null, 2, 10
+from public.courses c where c.slug = $mai$ai-on-a-data-budget$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Lesson 3: Short prompts that work first time  (optional video to record: DATA_L3_prompts.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$short-prompts-that-work-first-time$mai$, $mai$Lesson 3: Short prompts that work first time$mai$, $mai$The R.T.F. formula and data-saving prompt add-ons.$mai$, $mai$<div class="card">
+  <h2>Lesson 3: Short prompts that work first time</h2>
+  <p><strong>Time:</strong> 8 – 10 minutes | <strong>Outcome:</strong> A prompt formula that saves back-and-forth (and data)</p>
+  <h3>Every extra question costs data and time</h3>
+  <p>A vague question gets a vague answer, then you ask again, and again. Give the AI what it needs in one go.</p>
+  <h3>The R.T.F. formula</h3>
+  <ul>
+    <li><strong>R – Role/Context:</strong> who you are and the situation</li>
+    <li><strong>T – Task:</strong> exactly what you want</li>
+    <li><strong>F – Format:</strong> how long, what style, what language</li>
+  </ul>
+  <div class="two-col">
+    <div class="card"><h3>❌ Vague</h3><pre>write a message for my customers</pre></div>
+    <div class="card"><h3>✅ R.T.F.</h3><pre>I sell vetkoek in Khayelitsha. Write a WhatsApp Status telling customers I'm open on Saturday 7am–12pm with a R10 special. Max 30 words, friendly, 1 emoji.</pre></div>
+  </div>
+  <h3>Data-saving add-ons</h3>
+  <ul>
+    <li>"<strong>Short answer, max 5 bullet points.</strong>" – shorter answers load faster and are easier to read.</li>
+    <li>"<strong>No images.</strong>" – some tools add pictures if you don't say.</li>
+    <li>"<strong>Give me 3 options in one answer.</strong>" – instead of asking three times.</li>
+  </ul>
+  <h3>Save your best prompts</h3>
+  <p>Keep your favourite prompts in WhatsApp's "Message yourself" chat or a phone note. Copy, change the details, paste – no retyping.</p>
+  <ul class="checklist">
+    <li>I've written one prompt using R.T.F.</li>
+    <li>I've saved 3 prompts in a note or "Message yourself"</li>
+  </ul>
+</div>$mai$, null, null, 3, 10
+from public.courses c where c.slug = $mai$ai-on-a-data-budget$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Lesson 4: Free Wi-Fi & cheaper data  (optional video to record: DATA_L4_wifi.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$free-wi-fi-and-cheaper-data$mai$, $mai$Lesson 4: Free Wi-Fi & cheaper data$mai$, $mai$Where to find free Wi-Fi, staying safe on it, and buying data smarter.$mai$, $mai$<div class="card">
+  <h2>Lesson 4: Free Wi-Fi &amp; cheaper data</h2>
+  <p><strong>Time:</strong> 5 – 8 minutes | <strong>Outcome:</strong> A plan to do heavy tasks on free Wi-Fi and buy data smarter</p>
+  <h3>Do heavy tasks on Wi-Fi</h3>
+  <p>Downloading apps, updates, backups, videos and courses – save these for free Wi-Fi:</p>
+  <ul>
+    <li>Public libraries (many have free Wi-Fi and computers)</li>
+    <li>Municipal and community Wi-Fi hotspots in many metros and towns</li>
+    <li>Shopping centres, some taxi ranks, coffee shops and fast-food outlets</li>
+    <li>Community centres, Thusong Service Centres, some schools and TVET colleges</li>
+  </ul>
+  <div class="warn"><strong>Public Wi-Fi safety:</strong> Don't do banking or enter passwords on open public Wi-Fi. Use your mobile data for that – it's worth the few MB.</div>
+  <h3>Buy data smarter</h3>
+  <ul>
+    <li><strong>Never use out-of-bundle data.</strong> It's the most expensive way to pay. Ask your network to block out-of-bundle usage.</li>
+    <li><strong>Bigger bundles are usually cheaper per GB</strong> – if you can afford it, a monthly bundle beats daily ones.</li>
+    <li><strong>Night/off-peak bundles</strong> – where your network offers them, schedule big downloads for then.</li>
+    <li><strong>Check your network app</strong> for personalised deals – they're often cheaper than the standard price.</li>
+    <li><strong>Zero-rated sites:</strong> some job, learning and government sites are free to browse on certain networks (e.g. SAYouth.mobi). Check what's zero-rated on yours.</li>
+  </ul>
+  <ul class="checklist">
+    <li>I know where my nearest free Wi-Fi is</li>
+    <li>Out-of-bundle data blocked</li>
+  </ul>
+</div>$mai$, null, null, 4, 7
+from public.courses c where c.slug = $mai$ai-on-a-data-budget$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Lesson 5: 10 everyday tasks for less data  (optional video to record: DATA_L5_tasks.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$10-everyday-tasks-for-less-data$mai$, $mai$Lesson 5: 10 everyday tasks for less data$mai$, $mai$10 copy-and-paste prompts for business and life, all text-only.$mai$, $mai$<div class="card">
+  <h2>Lesson 5: 10 everyday tasks for less data</h2>
+  <p><strong>Time:</strong> 10 – 12 minutes | <strong>Outcome:</strong> 10 copy-and-paste prompts you can use today</p>
+  <p>Each of these is pure text – so it uses very little data. Copy, fill in the [brackets], paste.</p>
+  <div class="template">
+    <h4>1. Reply to a customer</h4>
+    <pre>Write a polite WhatsApp reply to a customer who asked "[message]". I sell [product/service]. Max 40 words.</pre>
+    <h4>2. WhatsApp Status for your business</h4>
+    <pre>Write 3 short WhatsApp Status messages for my [business] in [area]. Special: [special]. Max 25 words each.</pre>
+    <h4>3. Price list</h4>
+    <pre>Turn this into a neat WhatsApp price list with emojis: [items and prices].</pre>
+    <h4>4. Budget</h4>
+    <pre>My monthly income is R[x]. My costs: [list]. Make a simple budget and show where I could save R500.</pre>
+    <h4>5. Explain a letter or document</h4>
+    <pre>Explain this in simple English and tell me what I need to do and by when: [paste the text – remove ID numbers and account numbers first].</pre>
+    <h4>6. CV summary</h4>
+    <pre>Write a 3-line CV summary for me: [your experience and skills]. I'm applying for [job].</pre>
+    <h4>7. Translate</h4>
+    <pre>Translate this message into [isiXhosa/isiZulu/Afrikaans/English], keep it simple: [message].</pre>
+    <h4>8. Homework help (without cheating)</h4>
+    <pre>Explain how to solve this step by step, but let me try each step myself first: [question].</pre>
+    <h4>9. Complaint or request letter</h4>
+    <pre>Write a short, polite complaint to [company] about [problem]. I want [outcome]. Reference number: [ref].</pre>
+    <h4>10. Plan your week</h4>
+    <pre>Here's what I need to do this week: [list]. Make a simple daily plan, most important first.</pre>
+  </div>
+  <div class="warn"><strong>Protect yourself:</strong> Never paste ID numbers, bank details, PINs or passwords into any AI tool. Remove them first.</div>
+  <h3>Next steps</h3>
+  <div class="two-col">
+    <div class="card upsell"><h3>Get 1 Lead This Week – Free</h3><p>Build a free lead form and get your first lead with AI.</p></div>
+    <div class="card upsell"><h3>AI for WhatsApp Messages (Everyday) – R399</h3><p>Polite, quick replies for every situation – and save hours a week.</p></div>
+  </div>
+</div>$mai$, null, null, 5, 12
+from public.courses c where c.slug = $mai$ai-on-a-data-budget$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- ---------------------------------------------------------------------
+-- Course: AI for Your CV & Job Hunt (R449)
+-- ---------------------------------------------------------------------
+insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
+values ($mai$ai-for-your-cv-and-job-hunt$mai$, $mai$AI for Your CV & Job Hunt$mai$, $mai$Tailored CVs, cover letters and interview prep$mai$, $mai$Build an honest SA-format CV with AI, tailor it to every advert, write cover letters, practise interviews and avoid job scams.$mai$, $mai$<div class="card">
+  <span class="badge">Course overview</span>
+  <h2>What you'll achieve</h2>
+  <p>Recruiters spend seconds on each CV, and many applications are screened by software first. This course shows you how to use AI to build a strong South African CV, tailor it to each job in minutes, write cover letters that sound like you, prepare for interviews, and avoid job scams.</p>
+  <ul class="checklist">
+    <li>Build a clean, honest master CV with AI – SA format</li>
+    <li>Tailor your CV to each job advert in 10 minutes</li>
+    <li>Write short cover letters and application messages</li>
+    <li>Practise interviews with AI, including STAR answers</li>
+    <li>Run an organised, scam-free job search</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>Who it's for</h3>
+  <p>School leavers, graduates, people returning to work, career changers, and anyone applying for jobs or learnerships.</p>
+  <h3>What you need</h3>
+  <ul><li>A free AI tool</li><li>Google Docs (free) or Word</li><li>Your work history, education and certificates</li></ul>
+</div>$mai$, $mai$A master CV, a 10-minute tailoring routine, cover letter templates, 5 STAR interview stories and a job-search tracker$mai$, $mai$2 – 2.5 hours$mai$, 449, false, 14)
+on conflict (slug) do update set
+  title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
+  overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
+  price_zar = excluded.price_zar, is_free = excluded.is_free, "order" = excluded."order";
+
+-- Module 1: Build your master CV  (optional video to record: CV_M1_master.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$build-your-master-cv$mai$, $mai$Module 1: Build your master CV$mai$, $mai$SA CV basics (what to leave out), an AI prompt that organises your history, and duties into achievements.$mai$, $mai$<div class="card">
+  <h2>Module 1: Build your master CV</h2>
+  <p><strong>Time:</strong> 30 – 40 minutes | <strong>Outcome:</strong> A complete, 2-page master CV you'll tailor for every job</p>
+  <h3>SA CV basics</h3>
+  <ul>
+    <li><strong>Length:</strong> 1–2 pages (3 maximum for long careers).</li>
+    <li><strong>Include:</strong> name, cellphone, email, area (suburb, city), driver's licence code if you have one, a short profile, experience, education (matric/NQF level, qualifications), skills, and references (or "available on request").</li>
+    <li><strong>Leave out:</strong> your ID number, full home address, marital status, religion, a photo (unless asked) – POPIA and identity-theft risks, and it can invite bias.</li>
+    <li><strong>Format:</strong> simple layout, one font, no tables or text boxes (screening software can't read them well). Save as PDF.</li>
+  </ul>
+  <h3>Step 1 – Brain-dump everything</h3>
+  <p>Write down every job, piece-job, volunteering, learnership, school leadership role, course and skill. Don't worry about wording.</p>
+  <h3>Step 2 – Let AI organise it</h3>
+  <div class="template">
+    <pre>Help me write a professional CV for South Africa. Here is everything about me: [paste brain-dump].
+Format: Name and contact (cell, email, suburb/city, driver's licence) → Profile (3 lines) → Key skills (6–8) → Work experience (most recent first: job title, employer, dates, 3–4 achievement bullet points starting with action verbs) → Education → Certificates/short courses → References: available on request.
+Rules: only use what I've told you – do NOT invent experience, qualifications or numbers. Where an achievement could use a number, put [number?] so I can fill it in.</pre>
+  </div>
+  <h3>Turn duties into achievements</h3>
+  <div class="two-col">
+    <div class="card"><h3>Duty</h3><pre>Responsible for the till.</pre></div>
+    <div class="card"><h3>Achievement</h3><pre>Handled up to R25 000 in daily cash and card sales with zero shortfalls over 18 months.</pre></div>
+  </div>
+  <div class="template"><pre>Rewrite these duties as achievement bullet points using strong action verbs and, where possible, numbers. Mark any number I need to confirm. Duties: [paste]</pre></div>
+  <div class="warn"><strong>Never lie on your CV.</strong> Misrepresenting qualifications is a criminal offence in South Africa (National Qualifications Framework Amendment Act) and gets people fired years later. Employers verify matric and degrees.</div>
+  <ul class="checklist">
+    <li>Master CV written, no ID number or full address</li>
+    <li>Every bullet is true and checked</li>
+    <li>Saved as Google Doc + PDF</li>
+  </ul>
+</div>$mai$, null, null, 1, 35
+from public.courses c where c.slug = $mai$ai-for-your-cv-and-job-hunt$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 2: Tailor your CV to every job  (optional video to record: CV_M2_tailor.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$tailor-your-cv-to-every-job$mai$, $mai$Module 2: Tailor your CV to every job$mai$, $mai$Match your CV to any advert in 10 minutes – honestly.$mai$, $mai$<div class="card">
+  <h2>Module 2: Tailor your CV to every job</h2>
+  <p><strong>Time:</strong> 20 – 25 minutes | <strong>Outcome:</strong> A 10-minute process to match your CV to any advert</p>
+  <h3>Why tailor?</h3>
+  <p>Many companies use applicant tracking systems that look for the skills and words in the advert. A tailored CV gets past the filter and shows the recruiter you're a match in seconds.</p>
+  <h3>Prompt – tailor</h3>
+  <div class="template">
+    <pre>Here's a job advert: [paste advert].
+Here's my CV: [paste CV].
+1. List the top 8 skills/requirements in the advert.
+2. For each, say whether my CV shows it clearly, weakly, or not at all.
+3. Rewrite my Profile and Key skills to match the advert using its wording – ONLY where it's true for me.
+4. Suggest which bullet points to move up or reword.
+Don't add anything I haven't done.</pre>
+  </div>
+  <h3>The 10-minute routine</h3>
+  <ol>
+    <li>Duplicate your master CV and rename it: <code>CV – [Company] – [Job]</code>.</li>
+    <li>Run the tailor prompt.</li>
+    <li>Update Profile and Skills; reorder bullets.</li>
+    <li>Check the job title you're applying for appears in your profile.</li>
+    <li>Save as PDF named <code>Firstname-Surname-CV.pdf</code>.</li>
+  </ol>
+  <div class="note"><strong>Missing a requirement?</strong> Ask AI: "What's a free or low-cost way to show [skill] quickly?" – free online courses or a small project can fill the gap honestly.</div>
+  <ul class="checklist">
+    <li>Tailored CV for one real advert</li>
+    <li>File named properly as a PDF</li>
+  </ul>
+</div>$mai$, null, null, 2, 22
+from public.courses c where c.slug = $mai$ai-for-your-cv-and-job-hunt$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 3: Cover letters & application messages  (optional video to record: CV_M3_cover.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$cover-letters-and-application-messages$mai$, $mai$Module 3: Cover letters & application messages$mai$, $mai$A short cover letter prompt plus email and WhatsApp application templates.$mai$, $mai$<div class="card">
+  <h2>Module 3: Cover letters &amp; application messages</h2>
+  <p><strong>Time:</strong> 20 – 25 minutes | <strong>Outcome:</strong> A short cover letter, email and WhatsApp application template</p>
+  <h3>Short beats long</h3>
+  <p>Three short paragraphs: why this job, why you (2–3 proof points), and a clear close.</p>
+  <div class="template">
+    <h4>Prompt – cover letter</h4>
+    <pre>Write a cover letter (max 200 words) for the [job title] role at [company]. Advert: [paste key requirements]. My CV: [paste].
+Paragraph 1: why I want this role at this company (use something specific from the advert).
+Paragraph 2: 2–3 achievements from my CV that match their needs.
+Paragraph 3: availability and a polite close.
+Sound like a real person, not a robot. South African English. No clichés like "I am writing to express my interest".</pre>
+  </div>
+  <div class="template">
+    <h4>Application email</h4>
+    <pre>Subject: Application – [Job title] – [Your name]
+
+Dear [Name / Hiring Manager],
+Please find my CV attached for the [job title] position advertised on [where]. I have [1-line strongest match]. I'm available [immediately / from date] and can be reached on [cell].
+Kind regards,
+[Name]</pre>
+    <h4>WhatsApp application (when the advert says "WhatsApp your CV")</h4>
+    <pre>Good day, my name is [Name]. I'm applying for the [job] position in [area]. I have [1-line experience]. My CV is attached. Thank you for considering me.</pre>
+  </div>
+  <div class="note"><strong>Make it yours:</strong> Recruiters spot generic AI letters. Add one sentence only you could write – why you care about this company or a real moment from your work.</div>
+  <ul class="checklist">
+    <li>Cover letter for one real job, edited in my own words</li>
+    <li>Email and WhatsApp templates saved</li>
+  </ul>
+</div>$mai$, null, null, 3, 22
+from public.courses c where c.slug = $mai$ai-for-your-cv-and-job-hunt$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 4: Interview prep with AI  (optional video to record: CV_M4_interview.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$interview-prep-with-ai$mai$, $mai$Module 4: Interview prep with AI$mai$, $mai$Build STAR stories and run a full mock interview with AI feedback.$mai$, $mai$<div class="card">
+  <h2>Module 4: Interview prep with AI</h2>
+  <p><strong>Time:</strong> 30 – 35 minutes | <strong>Outcome:</strong> 5 strong STAR stories and a full mock interview</p>
+  <h3>The STAR method</h3>
+  <ul>
+    <li><strong>S – Situation:</strong> where and when</li>
+    <li><strong>T – Task:</strong> what you had to do</li>
+    <li><strong>A – Action:</strong> what <em>you</em> did</li>
+    <li><strong>R – Result:</strong> what happened (numbers if possible)</li>
+  </ul>
+  <div class="template">
+    <h4>Prompt – build STAR stories</h4>
+    <pre>Help me prepare STAR answers for an interview for [job]. Here are some situations from my experience: [describe 3–5 real situations briefly].
+Turn each into a STAR answer under 120 words. Then tell me which common interview questions each story can answer (e.g. "a time you handled a difficult customer").</pre>
+  </div>
+  <h3>Mock interview</h3>
+  <div class="template">
+    <pre>Act as an interviewer for a [job] role at [type of company] in South Africa. Ask me 8 questions one at a time, including "Tell me about yourself", 2 competency questions, 1 situational question, "Why should we hire you?" and "What are your salary expectations?". Wait for my answer each time. At the end, give me honest feedback and a score out of 10 for each answer.</pre>
+  </div>
+  <h3>Questions to research</h3>
+  <ul>
+    <li><strong>Salary:</strong> research the range for the role and area on job sites before the interview. Give a range, not a single number.</li>
+    <li><strong>The company:</strong> ask AI to summarise the company's website "About" page you paste in, and prepare 2 questions to ask them.</li>
+  </ul>
+  <h3>On the day</h3>
+  <ul class="checklist">
+    <li>Copies of CV, ID and certificates (certified if asked)</li>
+    <li>Know the route and arrive 15 minutes early (online: test link and data the day before)</li>
+    <li>2 questions ready to ask them</li>
+    <li>Thank-you message sent the same day</li>
+  </ul>
+</div>$mai$, null, null, 4, 32
+from public.courses c where c.slug = $mai$ai-for-your-cv-and-job-hunt$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 5: Run a smart, scam-free job search  (optional video to record: CV_M5_search.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$run-a-smart-scam-free-job-search$mai$, $mai$Module 5: Run a smart, scam-free job search$mai$, $mai$Where to look in SA, how to spot job scams, and a weekly routine and tracker.$mai$, $mai$<div class="card">
+  <h2>Module 5: Run a smart, scam-free job search</h2>
+  <p><strong>Time:</strong> 15 – 20 minutes | <strong>Outcome:</strong> A weekly job-search routine and a tracker</p>
+  <h3>Where to look</h3>
+  <ul>
+    <li>Job sites: PNet, CareerJunction, Indeed, LinkedIn</li>
+    <li>Youth opportunities: SAYouth.mobi (zero-rated on many networks) and youth employment programmes</li>
+    <li>Government: the Department of Public Service and Administration vacancy circular, and provincial and municipal websites</li>
+    <li>Company career pages directly – many jobs are never posted elsewhere</li>
+    <li>Your network: tell people you're looking; WhatsApp community groups</li>
+  </ul>
+  <h3>Spot job scams</h3>
+  <div class="warn"><strong>Red flags:</strong> you're asked to pay for training, uniforms, "registration" or a medical; a job offer without an interview; salary far above normal for little work; Gmail/WhatsApp-only contact for a "big company"; requests for your ID, bank details or banking PIN before a formal offer. <strong>A real employer never asks you to pay to get a job.</strong></div>
+  <div class="template"><pre>Is this job advert likely to be a scam? List any red flags you see and what I should check before replying: [paste advert]</pre></div>
+  <h3>Job tracker (Google Sheet)</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Date</th><th>Company</th><th>Job</th><th>Where found</th><th>CV version</th><th>Status</th><th>Follow-up date</th></tr>
+    <tr><td>3 Dec</td><td>ABC Retail</td><td>Store supervisor</td><td>PNet</td><td>CV – ABC</td><td>Applied</td><td>10 Dec</td></tr>
+  </table></div>
+  <h3>Weekly routine</h3>
+  <ul class="checklist">
+    <li>Monday: search and shortlist 5–10 real jobs</li>
+    <li>Tuesday–Thursday: tailor and apply (quality over quantity)</li>
+    <li>Friday: follow up on applications older than 7 days, update the tracker</li>
+  </ul>
+  <h3>Next steps</h3>
+  <div class="two-col">
+    <div class="card upsell"><h3>AI on a Data Budget – Free</h3><p>Do your job search with AI while saving data.</p></div>
+    <div class="card upsell"><h3>Sell Websites &amp; Hosting – R799</h3><p>Prefer to earn on your own terms? Build websites for local businesses.</p></div>
+  </div>
+</div>$mai$, null, null, 5, 18
+from public.courses c where c.slug = $mai$ai-for-your-cv-and-job-hunt$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- ---------------------------------------------------------------------
+-- Course: Create & Sell Digital Products with AI (R699)
+-- ---------------------------------------------------------------------
+insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
+values ($mai$create-and-sell-digital-products-with-ai$mai$, $mai$Create & Sell Digital Products with AI$mai$, $mai$Turn what you know into income$mai$, $mai$Create a checklist, guide or template with AI and Canva, sell it with SA payment options, and grow a list of buyers with a free lead magnet.$mai$, $mai$<div class="card">
+  <span class="badge">Course overview</span>
+  <h2>What you'll achieve</h2>
+  <p>You already know things other people would pay for: a cleaning checklist, a budget planner, a matric revision pack, a recipe book, a small-business starter guide. This course shows you how to turn that knowledge into a digital product with AI, sell it with free tools and South African payment options, and build a list of buyers who come back.</p>
+  <ul class="checklist">
+    <li>Pick a product idea people will actually buy</li>
+    <li>Create a checklist, guide or template with AI + Canva</li>
+    <li>Price it and set up payment with a SA-friendly option</li>
+    <li>Build a free lead magnet that grows your WhatsApp/email list</li>
+    <li>Launch, sell and stay legal (ECTA, CPA, POPIA, copyright, SARS)</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>What you need</h3>
+  <ul><li>A free AI tool and a free Canva account</li><li>Free accounts: Tally.so, Google Drive</li><li>A payment option: Payfast, Yoco, or similar (some charge setup or per-transaction fees)</li></ul>
+</div>$mai$, $mai$A validated, designed digital product with a payment link, delivery process, lead magnet and 7-day launch plan$mai$, $mai$2.5 – 3 hours$mai$, 699, false, 15)
+on conflict (slug) do update set
+  title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
+  overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
+  price_zar = excluded.price_zar, is_free = excluded.is_free, "order" = excluded."order";
+
+-- Module 1: Pick a product people will buy  (optional video to record: DP_M1_idea.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$pick-a-product-people-will-buy$mai$, $mai$Module 1: Pick a product people will buy$mai$, $mai$Good first products, an AI idea generator and how to validate before you build.$mai$, $mai$<div class="card">
+  <h2>Module 1: Pick a product people will buy</h2>
+  <p><strong>Time:</strong> 20 – 25 minutes | <strong>Outcome:</strong> One validated product idea</p>
+  <h3>Good first products</h3>
+  <ul>
+    <li><strong>Checklists:</strong> "Moving house checklist", "Start a spaza shop checklist"</li>
+    <li><strong>Templates:</strong> budget spreadsheet, invoice template, meal planner, wedding planner</li>
+    <li><strong>Short guides (10–20 pages):</strong> "How to register a small business in SA", "Grade 12 Life Sciences summaries"</li>
+    <li><strong>Packs:</strong> 30 social media captions for salons, worksheet bundles for tutors</li>
+  </ul>
+  <p>Small, specific and useful beats big and general. A R79 checklist that solves one urgent problem sells better than a R499 "ultimate guide".</p>
+  <h3>Prompt – idea generator</h3>
+  <div class="template">
+    <pre>I know a lot about [your skill/experience]. My audience is [who, e.g. new spaza owners / parents of matrics / small salons] in South Africa.
+Suggest 10 digital product ideas I could make in a weekend (checklist, template, short guide or pack). For each: the problem it solves, the format, a price in rand, and one way to check people want it before I make it.</pre>
+  </div>
+  <h3>Validate before you build</h3>
+  <ul>
+    <li>Search Facebook groups and WhatsApp communities: are people asking about this problem?</li>
+    <li>Post a WhatsApp Status: "Would a [product] for R[price] help you? Reply YES and I'll send it first."</li>
+    <li>5+ genuine YESes = build it.</li>
+  </ul>
+  <div class="warn"><strong>Avoid at first:</strong> anything that needs a professional licence (medical, legal, financial advice), "get rich quick" products, or copying someone else's paid content.</div>
+  <ul class="checklist">
+    <li>One product idea picked</li>
+    <li>Validation post sent – count the YESes</li>
+  </ul>
+</div>$mai$, null, null, 1, 22
+from public.courses c where c.slug = $mai$create-and-sell-digital-products-with-ai$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 2: Create your product with AI  (optional video to record: DP_M2_create.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$create-your-product-with-ai$mai$, $mai$Module 2: Create your product with AI$mai$, $mai$Outline and write with AI, fact-check, design in Canva and protect your copyright.$mai$, $mai$<div class="card">
+  <h2>Module 2: Create your product with AI</h2>
+  <p><strong>Time:</strong> 40 – 60 minutes | <strong>Outcome:</strong> A finished, designed PDF product</p>
+  <h3>Step 1 – Outline with AI</h3>
+  <div class="template">
+    <pre>Create a detailed outline for a [checklist/guide/template] called "[title]" for [audience] in South Africa. Goal: [what they'll be able to do after]. Length: [x] pages. Include sections, the key points in each, and where a checklist, table or example would help. Use South African context (rand, local laws, local suppliers) and mark anything that needs fact-checking.</pre>
+  </div>
+  <h3>Step 2 – Write it section by section</h3>
+  <div class="template">
+    <pre>Write section [x]: "[section title]" from this outline. Practical, plain language, short paragraphs and bullet points. Add one real-world example. Max [y] words. Mark facts, prices or legal requirements I should double-check with [CHECK].</pre>
+  </div>
+  <div class="warn"><strong>Your name is on it.</strong> AI gets SA laws, fees and processes wrong. Check every [CHECK] item against an official source (e.g. CIPC, SARS, your municipality) before you sell. Add your own experience – that's what buyers pay for.</div>
+  <h3>Step 3 – Design it in Canva</h3>
+  <ol>
+    <li>Canva → search "workbook", "checklist" or "ebook" templates → pick a clean one.</li>
+    <li>Paste your text in. Keep fonts to 2, add your colours and logo.</li>
+    <li>Add a cover page, a "How to use this" page, and a final page with your contact details and other products.</li>
+    <li>Download as <strong>PDF Standard</strong> (smaller file – better for buyers on data).</li>
+  </ol>
+  <h3>Copyright basics</h3>
+  <ul>
+    <li>Use only images from Canva's library (check licence terms), your own photos, or free-licence sites.</li>
+    <li>Don't copy text, past papers or worksheets from others and resell them.</li>
+    <li>Add "© [year] [your name]. For personal use only. Please don't share." to the footer.</li>
+  </ul>
+  <ul class="checklist">
+    <li>Outline done</li>
+    <li>All sections written, edited and fact-checked</li>
+    <li>PDF designed and downloaded</li>
+  </ul>
+</div>$mai$, null, null, 2, 50
+from public.courses c where c.slug = $mai$create-and-sell-digital-products-with-ai$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 3: Price it & set up payment  (optional video to record: DP_M3_payment.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$price-it-and-set-up-payment$mai$, $mai$Module 3: Price it & set up payment$mai$, $mai$SA pricing, payment links, delivery by Google Drive and the legal must-haves for selling online.$mai$, $mai$<div class="card">
+  <h2>Module 3: Price it &amp; set up payment</h2>
+  <p><strong>Time:</strong> 25 – 30 minutes | <strong>Outcome:</strong> A price, a payment link and a delivery method</p>
+  <h3>Pricing guide</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Product</th><th>Typical SA price</th></tr>
+    <tr><td>Single checklist or template</td><td>R49 – R99</td></tr>
+    <tr><td>Short guide (10–20 pages)</td><td>R99 – R249</td></tr>
+    <tr><td>Pack / bundle</td><td>R149 – R399</td></tr>
+  </table></div>
+  <p>Start low, get sales and feedback, then raise the price or bundle products.</p>
+  <h3>Payment options in SA</h3>
+  <ul>
+    <li><strong>Payment links</strong> from Payfast, Yoco, iKhokha or your bank – create a link for the product price and share it anywhere.</li>
+    <li><strong>EFT</strong> – simplest, but you must check each payment manually.</li>
+    <li><strong>Selling platforms</strong> that handle payment and delivery – check that they pay out to South African bank accounts and what fees they take.</li>
+  </ul>
+  <div class="note"><strong>Compare fees:</strong> A 3% fee on R99 is about R3. A fixed R2–R5 per transaction hits small products harder. Check each provider's current fees before you choose.</div>
+  <h3>Delivery</h3>
+  <ol>
+    <li>Upload your PDF to Google Drive → Share → "Anyone with the link can view".</li>
+    <li>When payment comes in, send the link with a thank-you message (template below).</li>
+    <li>Later, automate: Payfast/Yoco payment notification → Make.com → email with the link.</li>
+  </ol>
+  <div class="template">
+    <h4>Delivery message</h4>
+    <pre>Thank you for buying [product]! 🎉 Here's your download: [link]
+Tip: save it to your phone or print pages [x–y]. Questions? Just reply here.
+If it helped you, I'd love a short review I can share (with your permission).</pre>
+  </div>
+  <h3>Legal must-haves for selling online</h3>
+  <ul class="checklist">
+    <li>Your name/business name, contact details and physical address where you sell (ECTA s43)</li>
+    <li>Clear price in rand and what the buyer gets</li>
+    <li>A simple refund policy (e.g. refund if the file is faulty or not as described)</li>
+    <li>Income declared to SARS – keep a list of sales</li>
+  </ul>
+</div>$mai$, null, null, 3, 28
+from public.courses c where c.slug = $mai$create-and-sell-digital-products-with-ai$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 4: Build a free lead magnet  (optional video to record: DP_M4_lead_magnet.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$build-a-free-lead-magnet$mai$, $mai$Module 4: Build a free lead magnet$mai$, $mai$A free mini-product, a Tally opt-in form with POPIA consent and a 3-message follow-up.$mai$, $mai$<div class="card">
+  <h2>Module 4: Build a free lead magnet</h2>
+  <p><strong>Time:</strong> 25 – 30 minutes | <strong>Outcome:</strong> A free mini-product that grows your list of potential buyers</p>
+  <h3>What's a lead magnet?</h3>
+  <p>A small free item – a 1-page checklist, a sample, 5 tips – that people get in exchange for their name and WhatsApp or email. You then tell them about your paid product.</p>
+  <div class="template">
+    <h4>Prompt – lead magnet</h4>
+    <pre>My paid product is "[title]" for [audience], price R[x]. Suggest 3 free lead magnet ideas (1–2 pages each) that solve a small part of the same problem and naturally lead to the paid product. Then write the full content for the best one.</pre>
+  </div>
+  <h3>Set it up</h3>
+  <ol>
+    <li>Design the 1–2 page freebie in Canva → PDF → Google Drive link.</li>
+    <li>Tally form: <strong>First name</strong>, <strong>WhatsApp number</strong> or <strong>Email</strong>, plus a consent checkbox (below).</li>
+    <li>Tally → Settings → after submission, show a "Thank you" page with the download link (or email it with Tally's respondent email).</li>
+    <li>Optional: connect Tally → Google Sheets via Make (see <em>AI for WhatsApp Business</em>) to keep your list.</li>
+  </ol>
+  <div class="note"><strong>POPIA s69 – marketing consent:</strong> To send marketing messages to people who aren't customers yet, you need their opt-in. Add an <em>unticked</em> checkbox: "Yes, send me tips and offers by WhatsApp/email. I can unsubscribe anytime." Only message those who tick it, and include an opt-out in every message.</div>
+  <h3>Follow-up messages</h3>
+  <div class="template">
+    <pre>Day 0: Here's your free [freebie]: [link]. Enjoy!
+Day 2: Did you try [tip from freebie]? Here's how [someone] used it…
+Day 5: If you want the full [paid product], it's R[x] here: [link]. Reply STOP to opt out.</pre>
+  </div>
+  <ul class="checklist">
+    <li>Freebie PDF created</li>
+    <li>Tally form with consent checkbox live</li>
+    <li>3 follow-up messages written</li>
+  </ul>
+</div>$mai$, null, null, 4, 28
+from public.courses c where c.slug = $mai$create-and-sell-digital-products-with-ai$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 5: Launch & sell  (optional video to record: DP_M5_launch.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$launch-and-sell$mai$, $mai$Module 5: Launch & sell$mai$, $mai$A 7-day launch plan, AI launch posts and what to do after your first sales.$mai$, $mai$<div class="card">
+  <h2>Module 5: Launch &amp; sell</h2>
+  <p><strong>Time:</strong> 20 – 25 minutes | <strong>Outcome:</strong> A 7-day launch plan and your first sales</p>
+  <h3>7-day launch plan</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Day</th><th>Action</th></tr>
+    <tr><td>1</td><td>Message everyone who said YES in validation – early-bird price</td></tr>
+    <tr><td>2</td><td>WhatsApp Status: the problem your product solves</td></tr>
+    <tr><td>3</td><td>Share a free tip from inside the product (Facebook group, Status)</td></tr>
+    <tr><td>4</td><td>Post a preview: 2 pages as images</td></tr>
+    <tr><td>5</td><td>Share the first buyer's feedback (with permission)</td></tr>
+    <tr><td>6</td><td>Send the lead magnet list your offer</td></tr>
+    <tr><td>7</td><td>Last day of early-bird price</td></tr>
+  </table></div>
+  <div class="template">
+    <h4>Prompt – launch posts</h4>
+    <pre>Write 7 short launch posts (WhatsApp Status / Facebook) for my digital product "[title]" for [audience] at R[price] (early-bird R[x] until [date]). Follow this plan: [paste table]. Under 60 words each, honest, no fake scarcity or made-up testimonials. Include [payment link] where relevant.</pre>
+  </div>
+  <div class="warn"><strong>Honest marketing only:</strong> No fake reviews, fake "only 3 left" counters or income claims you can't back up – that's a false representation under the Consumer Protection Act.</div>
+  <h3>After launch</h3>
+  <ul class="checklist">
+    <li>Ask every buyer for feedback after 7 days</li>
+    <li>Improve the product, and send buyers the free update</li>
+    <li>Create a second product for the same audience, then bundle them</li>
+    <li>Keep a sales record (date, product, amount, fees) for SARS</li>
+  </ul>
+  <h3>Next steps</h3>
+  <div class="two-col">
+    <div class="card upsell"><h3>Get More Leads with AI – R699</h3><p>Build a full lead system with automatic follow-ups for your products.</p></div>
+    <div class="card upsell"><h3>Automate &amp; Save Hours – R999</h3><p>Automate delivery: payment → email with download link.</p></div>
+  </div>
+</div>$mai$, null, null, 5, 22
+from public.courses c where c.slug = $mai$create-and-sell-digital-products-with-ai$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- ---------------------------------------------------------------------
+-- Course: AI for WhatsApp Messages (Everyday) (R399)
+-- ---------------------------------------------------------------------
+insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
+values ($mai$ai-for-whatsapp-messages$mai$, $mai$AI for WhatsApp Messages (Everyday)$mai$, $mai$The right words, in seconds$mai$, $mai$Use AI to write polite replies, refusals, reminders, group announcements and translations on WhatsApp – and save hours every week.$mai$, $mai$<div class="card">
+  <span class="badge">Course overview</span>
+  <h2>What you'll achieve</h2>
+  <p>How many WhatsApps do you type a day? This course shows you how to use AI to write the tricky ones – polite no's, payment reminders, apologies, group announcements, messages in another language – in seconds, so you sound calm and professional even on a hectic day.</p>
+  <ul class="checklist">
+    <li>Use AI from your phone in under 30 seconds per message</li>
+    <li>Write polite replies, refusals and reminders without the stress</li>
+    <li>Handle difficult conversations with the right tone</li>
+    <li>Write group announcements, invitations and community notices</li>
+    <li>Translate and adapt messages for different languages and audiences</li>
+    <li>Save hours with quick replies, templates and voice-note summaries</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>Who it's for</h3>
+  <p>Everyone who uses WhatsApp for work, family, school, church, stokvels, sports clubs or community groups.</p>
+  <h3>What you need</h3>
+  <p>A smartphone with WhatsApp and any free AI tool (ChatGPT, Copilot, Gemini, or Meta AI if your WhatsApp has it).</p>
+</div>$mai$, $mai$A 30-second AI routine for any message, prompts for difficult conversations, and your 10 most-sent messages ready in one tap$mai$, $mai$1.5 – 2 hours$mai$, 399, false, 16)
+on conflict (slug) do update set
+  title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
+  overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
+  price_zar = excluded.price_zar, is_free = excluded.is_free, "order" = excluded."order";
+
+-- Module 1: AI on your phone in 30 seconds  (optional video to record: WAM_M1_routine.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$ai-on-your-phone-in-30-seconds$mai$, $mai$Module 1: AI on your phone in 30 seconds$mai$, $mai$The copy-ask-paste routine, 4 words that fix any reply, and teaching AI your style.$mai$, $mai$<div class="card">
+  <h2>Module 1: AI on your phone in 30 seconds</h2>
+  <p><strong>Time:</strong> 10 – 15 minutes | <strong>Outcome:</strong> A fast copy-ask-paste routine</p>
+  <h3>The routine</h3>
+  <ol>
+    <li><strong>Copy</strong> the message you need to reply to (long-press → Copy).</li>
+    <li><strong>Switch</strong> to your AI app (keep it on your home screen next to WhatsApp).</li>
+    <li><strong>Ask:</strong> "Reply politely to this: [paste]. I want to say [your point]. Max 40 words."</li>
+    <li><strong>Copy</strong> the answer, switch back, paste, <strong>read it</strong>, edit, send.</li>
+  </ol>
+  <h3>The 4 words that fix any reply</h3>
+  <ul>
+    <li><strong>"Shorter"</strong> – most AI replies are too long for WhatsApp.</li>
+    <li><strong>"Warmer"</strong> – adds friendliness.</li>
+    <li><strong>"Firmer"</strong> – when you need to hold a boundary.</li>
+    <li><strong>"Simpler"</strong> – plain words for anyone to understand.</li>
+  </ul>
+  <h3>Teach the AI your style once</h3>
+  <div class="template">
+    <pre>Here are 5 WhatsApp messages I've written: [paste]. Describe my writing style in 3 bullet points. From now on in this chat, write all replies in that style, short and WhatsApp-friendly.</pre>
+  </div>
+  <p>Keep using the same chat so the AI remembers your style.</p>
+  <div class="warn"><strong>Privacy:</strong> Don't paste ID numbers, bank details, medical details or other people's private information into AI. Replace names with [Name] if the message is sensitive.</div>
+  <ul class="checklist">
+    <li>AI app on my home screen</li>
+    <li>Style prompt done in a chat I'll reuse</li>
+    <li>I've replied to one real message using the routine</li>
+  </ul>
+</div>$mai$, null, null, 1, 12
+from public.courses c where c.slug = $mai$ai-for-whatsapp-messages$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 2: Polite replies, refusals & reminders  (optional video to record: WAM_M2_polite.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$polite-replies-refusals-and-reminders$mai$, $mai$Module 2: Polite replies, refusals & reminders$mai$, $mai$Prompts for saying no, asking for money, following up, setting boundaries and apologising.$mai$, $mai$<div class="card">
+  <h2>Module 2: Polite replies, refusals &amp; reminders</h2>
+  <p><strong>Time:</strong> 15 – 20 minutes | <strong>Outcome:</strong> Ready-made prompts for the messages people avoid</p>
+  <h3>Saying no without guilt</h3>
+  <div class="template">
+    <pre>Help me say no politely to: "[request]". Reason (if I want to share one): [reason or "none"]. Keep the relationship good. Max 40 words.</pre>
+    <h4>Example</h4>
+    <pre>Hi Auntie, thank you for thinking of me! I can't take on the catering this time – my December is full. I hope the party is beautiful 💛</pre>
+  </div>
+  <h3>Asking for money you're owed</h3>
+  <div class="template">
+    <pre>Write a friendly but clear reminder to [Name] about the R[amount] for [what] that was due on [date]. Not rude, not apologetic. Include my bank details/link: [details]. Max 50 words.</pre>
+  </div>
+  <h3>Following up when someone's ignoring you</h3>
+  <div class="template"><pre>Write a polite follow-up to [Name] about [topic] – I messaged on [date] and haven't heard back. Make it easy for them to reply with a quick yes or no. Max 35 words.</pre></div>
+  <h3>Setting a boundary</h3>
+  <div class="template">
+    <pre>Write a calm message to [Name] saying I won't be [replying to work messages after 6pm / lending money / doing this again]. Kind but firm. Max 40 words.</pre>
+  </div>
+  <h3>Apologising properly</h3>
+  <div class="template"><pre>Help me apologise to [Name] for [what happened]. Take responsibility, no excuses, say what I'll do to fix it: [fix]. Max 50 words.</pre></div>
+  <ul class="checklist">
+    <li>Saved these 5 prompts in a note</li>
+    <li>Sent one message I'd been avoiding</li>
+  </ul>
+</div>$mai$, null, null, 2, 18
+from public.courses c where c.slug = $mai$ai-for-whatsapp-messages$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 3: Difficult conversations & tone  (optional video to record: WAM_M3_tone.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$difficult-conversations-and-tone$mai$, $mai$Module 3: Difficult conversations & tone$mai$, $mai$Check your tone before you send, and calm angry customers and group arguments.$mai$, $mai$<div class="card">
+  <h2>Module 3: Difficult conversations &amp; tone</h2>
+  <p><strong>Time:</strong> 15 – 20 minutes | <strong>Outcome:</strong> You can calm a heated chat instead of making it worse</p>
+  <h3>The "pause and check" prompt</h3>
+  <p>Before you send a reply when you're upset, ask AI to check the tone:</p>
+  <div class="template">
+    <pre>I'm about to send this message: "[your draft]". The other person said: "[their message]". How might it come across? Rewrite it to make my point clearly without making things worse. Max 60 words.</pre>
+  </div>
+  <h3>Common situations</h3>
+  <div class="template">
+    <h4>An angry customer</h4>
+    <pre>A customer sent this angry message: "[message]". Write a calm reply that acknowledges their frustration, doesn't admit fault for things I don't know yet, and offers a next step: [e.g. call them, fix it, refund]. Max 60 words.</pre>
+    <h4>A group chat argument</h4>
+    <pre>There's an argument in our [school/church/street] WhatsApp group about [topic]. As admin, write a short neutral message asking everyone to keep it respectful and take personal disagreements to private chats. Max 40 words.</pre>
+    <h4>Bad news</h4>
+    <pre>I need to tell [person] that [bad news]. Write a kind, honest message that's clear about what happens next. Max 60 words.</pre>
+  </div>
+  <div class="note"><strong>When to phone instead:</strong> Grief, serious conflict, job loss, and anything where tone could easily be misread – a call or voice note is often kinder than text. AI can still help you plan what to say.</div>
+  <ul class="checklist">
+    <li>I've used "pause and check" on at least one draft</li>
+    <li>Saved the angry-customer prompt</li>
+  </ul>
+</div>$mai$, null, null, 3, 18
+from public.courses c where c.slug = $mai$ai-for-whatsapp-messages$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 4: Group announcements & invitations  (optional video to record: WAM_M4_groups.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$group-announcements-and-invitations$mai$, $mai$Module 4: Group announcements & invitations$mai$, $mai$The announcement formula, invitations, reminders and meeting summaries.$mai$, $mai$<div class="card">
+  <h2>Module 4: Group announcements &amp; invitations</h2>
+  <p><strong>Time:</strong> 15 – 20 minutes | <strong>Outcome:</strong> Clear group messages people actually read</p>
+  <h3>The announcement formula</h3>
+  <pre>1 line: what it's about (with 1 emoji)
+WHAT / WHEN / WHERE / COST
+What you need to do + by when
+Who to contact</pre>
+  <div class="template">
+    <h4>Prompt</h4>
+    <pre>Write a WhatsApp group announcement for [group, e.g. Grade 4 parents / stokvel / soccer club] about [event/news]. Details: [what, when, where, cost, deadline, contact]. Use the format: headline line, short details list, action needed, contact. Max 80 words, easy to scan on a phone.</pre>
+  </div>
+  <div class="template">
+    <h4>Example – stokvel</h4>
+    <pre>📢 December payout meeting
+🗓 Sat 13 Dec, 2pm
+📍 Nomsa's house, 12 Jacaranda St
+💰 Final contributions due Fri 12 Dec
+Please confirm attendance with 👍 by Thursday. Questions → Thabo 072 xxx xxxx</pre>
+  </div>
+  <h3>Other useful prompts</h3>
+  <div class="template">
+    <h4>Invitation</h4>
+    <pre>Write a warm WhatsApp invitation to my [event] on [date] at [place]. RSVP by [date] to [number]. Max 50 words, 2 emojis.</pre>
+    <h4>Reminder for people who haven't responded</h4>
+    <pre>Write a friendly group reminder that we still need replies from a few people for [thing] by [date]. Don't name or shame anyone. Max 30 words.</pre>
+    <h4>Meeting summary</h4>
+    <pre>Turn these meeting notes into a short WhatsApp summary with decisions and who's doing what by when: [notes].</pre>
+  </div>
+  <div class="note"><strong>Group privacy:</strong> Don't share people's phone numbers, addresses or personal situations in a group without their OK. Use the Community/Announcements feature for big groups so only admins can post.</div>
+  <ul class="checklist">
+    <li>One announcement written with the formula</li>
+    <li>Saved the meeting-summary prompt</li>
+  </ul>
+</div>$mai$, null, null, 4, 18
+from public.courses c where c.slug = $mai$ai-for-whatsapp-messages$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 5: Translate & adapt for any audience  (optional video to record: WAM_M5_translate.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$translate-and-adapt-for-any-audience$mai$, $mai$Module 5: Translate & adapt for any audience$mai$, $mai$Translate into SA languages (and check), adapt tone and simplify.$mai$, $mai$<div class="card">
+  <h2>Module 5: Translate &amp; adapt for any audience</h2>
+  <p><strong>Time:</strong> 10 – 15 minutes | <strong>Outcome:</strong> Messages that land with grandparents, customers, teachers and teenagers alike</p>
+  <h3>Translate</h3>
+  <div class="template">
+    <pre>Translate this WhatsApp message into [isiZulu / isiXhosa / Afrikaans / Sesotho / Setswana / English]. Keep it natural and conversational, not formal: "[message]".</pre>
+  </div>
+  <div class="warn"><strong>Check important translations.</strong> AI is less accurate in South African languages than in English, and can sound stiff or get words wrong. For anything important (prices, medical, legal, funerals), ask a fluent speaker to check.</div>
+  <h3>Adapt the tone for the audience</h3>
+  <div class="template">
+    <pre>Rewrite this message for [my boss / a customer / my child's teacher / my gogo / a teenager]: "[message]". Keep the same meaning. Max [x] words.</pre>
+  </div>
+  <h3>Make it simpler</h3>
+  <div class="template"><pre>Rewrite this so anyone can understand it, using short sentences and everyday words: "[message or text from a letter]".</pre></div>
+  <h3>Understand a confusing message</h3>
+  <div class="template"><pre>What does this message mean, and what is the person asking me to do? "[message]"</pre></div>
+  <ul class="checklist">
+    <li>Translated one message and had it checked</li>
+    <li>Rewrote one message for a different audience</li>
+  </ul>
+</div>$mai$, null, null, 5, 12
+from public.courses c where c.slug = $mai$ai-for-whatsapp-messages$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Module 6: Save hours with quick replies & templates  (optional video to record: WAM_M6_templates.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$save-hours-with-quick-replies-and-templates$mai$, $mai$Module 6: Save hours with quick replies & templates$mai$, $mai$Turn your 10 most-sent messages into one-tap templates, and summarise voice notes.$mai$, $mai$<div class="card">
+  <h2>Module 6: Save hours with quick replies &amp; templates</h2>
+  <p><strong>Time:</strong> 15 – 20 minutes | <strong>Outcome:</strong> Your 10 most-sent messages ready in one tap</p>
+  <h3>Find your repeat messages</h3>
+  <p>Scroll through your sent messages from the last week. What did you type more than twice? Directions, prices, bank details, "running late", "thank you", "call me when free"…</p>
+  <div class="template">
+    <pre>Here are messages I send often: [list]. Polish each into a short, friendly template with [placeholders] for the parts that change. Max 40 words each.</pre>
+  </div>
+  <h3>Where to save them</h3>
+  <ul>
+    <li><strong>WhatsApp Business:</strong> Settings → Business tools → Quick replies → type <code>/</code> to use them.</li>
+    <li><strong>Normal WhatsApp:</strong> save them in your "Message yourself" chat, or star messages (long-press → ⭐) and find them under Starred.</li>
+    <li><strong>Phone keyboard:</strong> many keyboards (e.g. Gboard, Samsung Keyboard) let you save text shortcuts – type "addr" to insert your full address.</li>
+  </ul>
+  <h3>Voice notes</h3>
+  <p>Got a 4-minute voice note? Many phones and WhatsApp versions can show a transcript (look for "Transcribe" when you long-press a voice note). Then ask AI:</p>
+  <div class="template"><pre>Summarise this voice-note transcript in 3 bullet points and tell me what I need to reply to: [paste transcript].</pre></div>
+  <h3>Your top 10 starter list</h3>
+  <ul class="checklist">
+    <li>Bank details / payment link</li>
+    <li>Address and directions (or a Google Maps pin)</li>
+    <li>"Running late, ETA [x]"</li>
+    <li>"Thank you – received"</li>
+    <li>"Can I call you at [time]?"</li>
+    <li>Polite no</li>
+    <li>Payment reminder</li>
+    <li>Prices / what I offer</li>
+    <li>Out of office / busy message</li>
+    <li>Follow-up</li>
+  </ul>
+  <h3>Next steps</h3>
+  <div class="two-col">
+    <div class="card upsell"><h3>AI for WhatsApp Business – R699</h3><p>Run your business on WhatsApp: auto-replies, lead capture and a Google Sheet of every enquiry.</p></div>
+    <div class="card upsell"><h3>AI on a Data Budget – Free</h3><p>Use AI every day without burning through your data.</p></div>
+  </div>
+</div>$mai$, null, null, 6, 18
+from public.courses c where c.slug = $mai$ai-for-whatsapp-messages$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- ---------------------------------------------------------------------
+-- Course: AI for Spaza Shops & Micro Businesses (free)
+-- ---------------------------------------------------------------------
+insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
+values ($mai$ai-for-spaza-shops-and-micro-businesses$mai$, $mai$AI for Spaza Shops & Micro Businesses$mai$, $mai$Price lists, flyers and orders on your phone$mai$, $mai$Free: use your phone and free AI to make WhatsApp price lists and flyers, take orders without mix-ups, and keep simple records.$mai$, $mai$<div class="card">
+  <span class="badge">Free course</span>
+  <h2>What you'll achieve</h2>
+  <p>You don't need a laptop or a big budget to use AI in your shop. This free course shows spaza shops, tuck shops, street vendors, home bakers and other micro businesses how to use a phone and free AI to share prices on WhatsApp, make simple flyers, take orders, and keep basic records.</p>
+  <ul class="checklist">
+    <li>Make a clear WhatsApp price list in 5 minutes</li>
+    <li>Create a simple flyer or poster with AI and free Canva</li>
+    <li>Take orders on WhatsApp without mix-ups</li>
+    <li>Keep simple stock, sales and credit records</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>What you need</h3>
+  <p>A smartphone with WhatsApp (WhatsApp Business is free and better) and a free AI tool. All lessons are short and text-first to save data.</p>
+</div>$mai$, $mai$A WhatsApp price list, a flyer, an order process and simple stock, sales and credit records$mai$, $mai$40 – 50 minutes$mai$, 0, true, 17)
+on conflict (slug) do update set
+  title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
+  overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
+  price_zar = excluded.price_zar, is_free = excluded.is_free, "order" = excluded."order";
+
+-- Lesson 1: Your WhatsApp price list  (optional video to record: SPZ_L1_prices.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$your-whatsapp-price-list$mai$, $mai$Lesson 1: Your WhatsApp price list$mai$, $mai$Set up WhatsApp Business and let AI make a neat price list for Status and quick replies.$mai$, $mai$<div class="card">
+  <h2>Lesson 1: Your WhatsApp price list</h2>
+  <p><strong>Time:</strong> 8 – 10 minutes | <strong>Outcome:</strong> A neat price list you can send and post on Status</p>
+  <h3>Step 1 – Switch to WhatsApp Business (free)</h3>
+  <p>Download <strong>WhatsApp Business</strong>. It can use your current number and keeps your chats. Fill in your shop name, address or area, and opening hours.</p>
+  <h3>Step 2 – Let AI make your price list</h3>
+  <div class="template">
+    <pre>Make a neat WhatsApp price list for my spaza shop "[shop name]" in [area]. Use emojis and group items by type (bread, drinks, airtime, etc.). Items and prices: [e.g. bread R18, 2L Coke R30, eggs (6) R22, maize meal 5kg R75]. Add our hours: [hours] and "WhatsApp your order!" at the bottom.</pre>
+  </div>
+  <div class="template">
+    <h4>Example</h4>
+    <pre>🛒 MAMA THANDI'S SPAZA – Price list
+🍞 Bread (white/brown) – R18
+🥚 Eggs (6) – R22
+🌽 Maize meal 5kg – R75
+🥤 2L cold drink – R30
+📱 Airtime & data – all networks
+⏰ Open 6am – 9pm, every day
+📲 WhatsApp your order – collect in 10 minutes!</pre>
+  </div>
+  <h3>Step 3 – Share it</h3>
+  <ul>
+    <li>Save it as a <strong>quick reply</strong>: Settings → Business tools → Quick replies → shortcut <code>/prices</code>.</li>
+    <li>Post it on your <strong>Status</strong> every Monday and when prices change.</li>
+    <li>Add your best sellers to the WhatsApp Business <strong>Catalogue</strong> with a photo.</li>
+  </ul>
+  <div class="note"><strong>Prices change often?</strong> Ask AI: "Update this price list: bread now R19, eggs R24" – it rewrites the whole list for you.</div>
+  <ul class="checklist">
+    <li>WhatsApp Business set up</li>
+    <li>Price list made and saved as /prices</li>
+    <li>Posted on my Status</li>
+  </ul>
+</div>$mai$, null, null, 1, 10
+from public.courses c where c.slug = $mai$ai-for-spaza-shops-and-micro-businesses$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Lesson 2: Simple flyers & specials  (optional video to record: SPZ_L2_flyers.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$simple-flyers-and-specials$mai$, $mai$Lesson 2: Simple flyers & specials$mai$, $mai$Write flyer text with AI, design it free in Canva, and special ideas that sell.$mai$, $mai$<div class="card">
+  <h2>Lesson 2: Simple flyers &amp; specials</h2>
+  <p><strong>Time:</strong> 10 – 12 minutes | <strong>Outcome:</strong> A flyer or poster for your shop or Status</p>
+  <h3>Step 1 – Write the words with AI</h3>
+  <div class="template">
+    <pre>Write the text for a simple flyer for my [spaza/tuck shop/bakery/food stall] "[name]" in [area]. Special: [e.g. bread + 6 eggs R38 this weekend]. Include: a short headline, the special, hours, location, "WhatsApp orders: [number]". Max 30 words. Easy to read from far away.</pre>
+  </div>
+  <h3>Step 2 – Make it look good (free)</h3>
+  <ol>
+    <li>Open the free <strong>Canva</strong> app → search "sale flyer" or "grocery poster".</li>
+    <li>Pick a template, replace the text with your AI words, add a photo of your product.</li>
+    <li>Download as <strong>PNG</strong> for WhatsApp Status, or <strong>PDF</strong> to print.</li>
+  </ol>
+  <p>No Canva? Write the special neatly on a card, take a photo in good light, and post that – it works too.</p>
+  <h3>Special ideas</h3>
+  <ul>
+    <li><strong>Combo deals:</strong> bread + milk, airtime + snack</li>
+    <li><strong>Month-end and payday:</strong> bulk buys (maize meal + oil + sugar)</li>
+    <li><strong>Weather:</strong> cold drinks and ice on hot days, paraffin and candles in winter</li>
+    <li><strong>School:</strong> lunchbox specials, back-to-school stationery</li>
+  </ul>
+  <div class="note"><strong>Be honest:</strong> Only advertise a special if you have the stock, and show the real price. Under the Consumer Protection Act, if you advertise a price you must honour it.</div>
+  <ul class="checklist">
+    <li>One flyer made</li>
+    <li>Posted on Status and/or printed for my shop</li>
+  </ul>
+</div>$mai$, null, null, 2, 12
+from public.courses c where c.slug = $mai$ai-for-spaza-shops-and-micro-businesses$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Lesson 3: Take orders on WhatsApp  (optional video to record: SPZ_L3_orders.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$take-orders-on-whatsapp$mai$, $mai$Lesson 3: Take orders on WhatsApp$mai$, $mai$An order quick reply, confirmations, labels and safer payments.$mai$, $mai$<div class="card">
+  <h2>Lesson 3: Take orders on WhatsApp</h2>
+  <p><strong>Time:</strong> 10 – 12 minutes | <strong>Outcome:</strong> Orders that are clear, confirmed and paid</p>
+  <h3>The order message</h3>
+  <p>Ask customers to order in one message. Save this as quick reply <code>/order</code>:</p>
+  <div class="template">
+    <pre>Thanks for ordering! 🛒 Please send in ONE message:
+1. Your name
+2. What you want + how many
+3. Collect or delivery (delivery R[x], [area] only)
+4. Pay: cash / card / [e.g. SnapScan, Capitec Pay, eWallet]
+We'll confirm your total and when it's ready ✅</pre>
+  </div>
+  <h3>Confirm every order</h3>
+  <div class="template">
+    <pre>✅ Order confirmed, [Name]:
+- 2x bread – R36
+- 6 eggs – R22
+Total: R58
+Ready for collection at [time]. Thank you!</pre>
+  </div>
+  <p>Ask AI to add it up for you if the order is long:</p>
+  <div class="template"><pre>Add up this order and write a confirmation message: [paste the customer's order]. My prices: [paste price list].</pre></div>
+  <div class="warn"><strong>Check the maths yourself.</strong> AI sometimes adds wrong. A quick check on your phone calculator takes 10 seconds and saves an argument.</div>
+  <h3>Use labels to stay organised</h3>
+  <p>In WhatsApp Business, label chats: <strong>New order</strong> → <strong>Ready</strong> → <strong>Paid</strong>. At the end of the day, anything not "Paid" needs attention.</p>
+  <h3>Safer payments</h3>
+  <ul>
+    <li>Card machines and QR payments (e.g. Yoco, SnapScan, Zapper, Kazang) mean less cash to keep safe.</li>
+    <li>Never hand over goods for an EFT until the money is actually in your account – fake proof-of-payment screenshots are common.</li>
+  </ul>
+  <ul class="checklist">
+    <li>/order quick reply saved</li>
+    <li>Labels set up</li>
+  </ul>
+</div>$mai$, null, null, 3, 12
+from public.courses c where c.slug = $mai$ai-for-spaza-shops-and-micro-businesses$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Lesson 4: Simple records & next steps  (optional video to record: SPZ_L4_records.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$simple-records-and-next-steps$mai$, $mai$Lesson 4: Simple records & next steps$mai$, $mai$Stock, sales and credit lists, AI profit check-ups, and keeping your shop registered and safe.$mai$, $mai$<div class="card">
+  <h2>Lesson 4: Simple records &amp; next steps</h2>
+  <p><strong>Time:</strong> 10 – 12 minutes | <strong>Outcome:</strong> You know what you sold, what you need to buy and who owes you</p>
+  <h3>The 3 lists every small shop needs</h3>
+  <div class="two-col">
+    <div class="card"><h3>📦 Stock to buy</h3><p>Write it down the moment something runs low. Before you go to the wholesaler, ask AI: "Turn this into a shopping list grouped by section: [list]".</p></div>
+    <div class="card"><h3>💰 Daily sales</h3><p>At closing: cash + card + other payments = total. Write it in a notebook or a "Message yourself" WhatsApp chat.</p></div>
+  </div>
+  <div class="card"><h3>📒 Credit book</h3><p>Who owes what, since when. Keep it private – not in a WhatsApp group.</p></div>
+  <h3>Let AI spot patterns</h3>
+  <div class="template">
+    <pre>Here are my daily sales totals for this month: [list]. And my main costs: [stock R…, rent R…, transport R…]. Tell me: my best and worst days, my rough profit for the month, and 3 simple ideas to make more money. Keep it short and simple.</pre>
+  </div>
+  <div class="note"><strong>Know your profit, not just your sales.</strong> If you sell R30 000 a month but buy R26 000 of stock and pay R2 000 rent and transport, your profit is R2 000. AI can help you check which items make the most profit per rand.</div>
+  <h3>Keep your shop legal and safe</h3>
+  <ul>
+    <li>Make sure your spaza or food business is <strong>registered with your municipality</strong> – registration and trading permits have been required for spaza shops since the 2024/25 food safety measures. Ask your municipality's local economic development office.</li>
+    <li>Check expiry dates when stock arrives and remove expired items.</li>
+    <li>Buy from registered wholesalers and keep your receipts.</li>
+  </ul>
+  <div class="warn"><strong>Private information:</strong> Don't put customers' names and debts into AI tools, and don't post who owes money in groups or on Status.</div>
+  <h3>Next steps</h3>
+  <div class="two-col">
+    <div class="card upsell"><h3>AI on a Data Budget – Free</h3><p>Use AI every day without wasting data.</p></div>
+    <div class="card upsell"><h3>AI for WhatsApp Messages (Everyday) – R399</h3><p>Polite replies, reminders and announcements in seconds.</p></div>
+  </div>
+</div>$mai$, null, null, 4, 12
+from public.courses c where c.slug = $mai$ai-for-spaza-shops-and-micro-businesses$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
 commit;

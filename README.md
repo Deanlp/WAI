@@ -9,6 +9,20 @@ A mobile-first, text-first and data-friendly AI learning platform for South Afri
 | Get 1 Lead This Week | `get-1-lead-this-week` | Free | 5 |
 | Get More Leads with AI | `get-more-leads-with-ai` | R699 | 6 |
 | Automate & Save Hours | `automate-and-save-hours` | R999 | 6 |
+| Sell Websites & Hosting | `sell-websites-and-hosting` | R799 | 6 |
+| AI for WhatsApp Business | `ai-for-whatsapp-business` | R699 | 6 |
+| AI for Quotes & Proposals | `ai-for-quotes-and-proposals` | R799 | 6 |
+| AI for Google Business Profile | `ai-for-google-business-profile` | R499 | 5 |
+| AI Reviews & Reputation | `ai-reviews-and-reputation` | R499 | 4 |
+| AI for Follow-ups that Get Paid | `ai-for-follow-ups-that-get-paid` | R549 | 5 |
+| AI for Salons & Beauticians | `ai-for-salons-and-beauticians` | R549 | 5 |
+| AI for Plumbers & Electricians | `ai-for-plumbers-and-electricians` | R599 | 5 |
+| AI for Tutors & Education | `ai-for-tutors-and-education` | R499 | 5 |
+| AI on a Data Budget | `ai-on-a-data-budget` | Free | 5 |
+| AI for Your CV & Job Hunt | `ai-for-your-cv-and-job-hunt` | R449 | 5 |
+| Create & Sell Digital Products with AI | `create-and-sell-digital-products-with-ai` | R699 | 5 |
+| AI for WhatsApp Messages (Everyday) | `ai-for-whatsapp-messages` | R399 | 6 |
+| AI for Spaza Shops & Micro Businesses | `ai-for-spaza-shops-and-micro-businesses` | Free | 4 |
 
 ---
 
@@ -18,7 +32,7 @@ A mobile-first, text-first and data-friendly AI learning platform for South Afri
 1. Create a project at [supabase.com](https://supabase.com). If you have a choice, pick a region close to SA and note it for your privacy policy (POPIA s72 cross-border transfers).
 2. Open **SQL Editor** and run, in order:
    - `supabase/migrations/20261202000000_init_schema.sql` (tables, RLS, triggers, storage bucket)
-   - `supabase/seed.sql` (the 3 courses and 17 lessons with their full content)
+   - `supabase/seed.sql` (all 17 courses and 89 lessons with their full content)
 3. Go to **Authentication → URL Configuration**:
    - Site URL: `https://your-domain.co.za`
    - Redirect URLs: `https://your-domain.co.za/auth/callback**` and `http://localhost:3000/auth/callback**`
@@ -168,6 +182,8 @@ Lesson HTML lives in `content/courses/<slug>/*.html` and the metadata in `conten
 ```bash
 npm run seed:generate
 ```
+When you add a blueprint, put the JSON in `content/blueprints/`, list it under `blueprints` in `catalog.json` (with the course it belongs to), and import it into the `BUNDLED` map in `app/api/blueprints/[file]/route.ts` so the fallback download works before it's uploaded to Storage.
+
 To add a video to a lesson, set `lessons.video_url` to a YouTube URL (with `video_type = 'youtube'`) or a Storage path such as `videos/L1_pick_your_lead.mp4` (with `video_type = 'mp4'`). Videos never autoplay and only load when the learner taps **Play video**.
 
 ## 7. Project structure

@@ -1,0 +1,21 @@
+{
+  "name": "Quote request – AI draft to owner",
+  "flow": [
+    { "id": 1, "module": "tally:watchNewSubmissions", "parameters": { "formId": "{{1.formId}}" } },
+    { "id": 2, "module": "google-sheets:getRange", "parameters": { "sheetId": "{{2.sheetId}}", "range": "Price List!A:E" } },
+    { "id": 3, "module": "openai-gpt-3:CreateCompletion", "parameters": {
+        "model": "{{3.model}}",
+        "messages": [
+          { "role": "system", "content": "You are a quoting assistant for a South African small business. Use ONLY the price list provided. Never invent prices or items. Output: summary, line items with totals, total, included, not included, assumptions, questions to ask. Format for WhatsApp." },
+          { "role": "user", "content": "Price list: {{2.values}}\nService: {{1.data.Service}}\nJob: {{1.data.Describe the job}}\nSuburb: {{1.data.Suburb}}\nHow soon: {{1.data.How soon?}}\nCustomer: {{1.data.Full name}}" }
+        ]
+      }
+    },
+    { "id": 4, "module": "email:sendEmail", "parameters": {
+        "to": "{{4.to}}",
+        "subject": "Draft quote for {{1.data.Full name}} – CHECK BEFORE SENDING",
+        "body": "{{3.choices[].message.content}}\n\n---\nCustomer WhatsApp: https://wa.me/{{1.data.Your WhatsApp number}}\nEmail: {{1.data.Email}}\nSuburb: {{1.data.Suburb}}"
+      }
+    }
+  ]
+}

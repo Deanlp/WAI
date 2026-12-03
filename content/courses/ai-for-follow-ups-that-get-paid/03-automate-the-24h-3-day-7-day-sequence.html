@@ -1,0 +1,50 @@
+<div class="card">
+  <h2>Module 3: Automate the 24h → 3-day → 7-day sequence</h2>
+  <p><strong>Time:</strong> 40 – 50 minutes | <strong>Outcome:</strong> A daily automation that sends the right follow-up on the right day – and stops when it should</p>
+  <h3>Step 1 – The Follow-ups sheet</h3>
+  <pre>Name | Email | WhatsApp | Job | Quote sent (date) | Status | FU1 sent | FU2 sent | FU3 sent</pre>
+  <p>Status values: <code>Open</code>, <code>Replied</code>, <code>Won</code>, <code>Lost</code>. Only <code>Open</code> rows get follow-ups – change the status and the sequence stops.</p>
+  <h3>Step 2 – How the scenario works</h3>
+  <pre>Every day at 08:00
+  → Search rows where Status = Open
+  → Router:
+     • 1+ day since quote, FU1 empty  → send message 1, fill FU1
+     • 3+ days, FU2 empty, FU1 filled → send message 2, fill FU2
+     • 7+ days, FU3 empty, FU2 filled → send message 3, fill FU3
+  → Every send also emails YOU a tap-to-send WhatsApp link</pre>
+  <div class="template">
+    <h4>Blueprint – Follow-up sequence</h4>
+    <pre>{
+  "name": "Follow-up sequence – 24h / 3 days / 7 days",
+  "schedule": "daily 08:00",
+  "flow": [
+    { "id": 1, "module": "google-sheets:searchRows", "filter": "Status = Open" },
+    { "id": 2, "module": "builtin:BasicRouter", "routes": [
+      { "filter": "dateDifference(now; Quote sent) >= 1 day AND FU1 empty", "flow": ["email: message 1", "sheets: set FU1 = today"] },
+      { "filter": "dateDifference(now; Quote sent) >= 3 days AND FU1 filled AND FU2 empty", "flow": ["email: message 2", "sheets: set FU2 = today"] },
+      { "filter": "dateDifference(now; Quote sent) >= 7 days AND FU2 filled AND FU3 empty", "flow": ["email: message 3", "sheets: set FU3 = today"] }
+    ] }
+  ]
+}</pre>
+    <p class="muted">The downloadable file contains the full module settings.</p>
+    <p><a class="btn secondary" href="/api/blueprints/follow-up-sequence-24h-3d-7d.json" download="follow-up-sequence-24h-3d-7d.json">Download follow-up-sequence-24h-3d-7d.json</a></p>
+  </div>
+  <h3>Step 3 – Set up and test safely</h3>
+  <ol>
+    <li>Import the blueprint; connect Google Sheets and Email.</li>
+    <li>Paste your 3 messages from Module 2 into the three email modules.</li>
+    <li>Add a test row with <strong>your own email</strong> and a "Quote sent" date 8 days ago.</li>
+    <li>Run once – you should get message 1. Run again – message 2. Again – message 3. Then nothing.</li>
+    <li>Change the test row to <code>Won</code>, run again – nothing is sent. 🎉</li>
+    <li>Delete the test row, schedule daily at 08:00, switch ON.</li>
+  </ol>
+  <div class="warn"><strong>Test with your own details first.</strong> A broken filter can send all three messages to every customer at once.</div>
+  <h3>Use it for invoices too</h3>
+  <p>Duplicate the scenario, point it at an <strong>Invoices</strong> sheet (Due date, Paid Y/N) and change the rules to −3 days, 0 days and +7 days from the due date. Stop when <em>Paid</em> = Y.</p>
+  <ul class="checklist">
+    <li>Follow-ups sheet created</li>
+    <li>Scenario imported, messages pasted in</li>
+    <li>Test row received exactly 3 messages, then stopped</li>
+    <li>Scheduled daily and switched ON</li>
+  </ul>
+</div>

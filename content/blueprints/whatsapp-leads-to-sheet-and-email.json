@@ -1,0 +1,18 @@
+{
+  "name": "WhatsApp Leads – Tally to Sheet + Email",
+  "flow": [
+    { "id": 1, "module": "tally:watchNewSubmissions", "parameters": { "formId": "{{1.formId}}" } },
+    { "id": 2, "module": "google-sheets:addRow", "parameters": {
+        "sheetId": "{{2.sheetId}}",
+        "tableRange": "Sheet1!A:I",
+        "values": [ "{{formatDate(now; \"YYYY-MM-DD HH:mm\")}}", "{{1.data.Full name}}", "{{1.data.Your WhatsApp number}}", "{{1.data.Suburb}}", "{{1.data.What do you need?}}", "{{1.data.How soon?}}", "{{1.data.Budget}}", "New", "" ]
+      }
+    },
+    { "id": 3, "module": "email:sendEmail", "parameters": {
+        "to": "{{3.to}}",
+        "subject": "New WhatsApp lead: {{1.data.Full name}} ({{1.data.How soon?}})",
+        "body": "Name: {{1.data.Full name}}\nWhatsApp: https://wa.me/{{1.data.Your WhatsApp number}}\nSuburb: {{1.data.Suburb}}\nNeed: {{1.data.What do you need?}}\nHow soon: {{1.data.How soon?}}\nBudget: {{1.data.Budget}}"
+      }
+    }
+  ]
+}

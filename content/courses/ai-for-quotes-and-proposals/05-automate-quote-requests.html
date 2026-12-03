@@ -1,0 +1,48 @@
+<div class="card">
+  <h2>Module 5: Automate – quote request → drafted quote</h2>
+  <p><strong>Time:</strong> 40 – 50 minutes | <strong>Outcome:</strong> A form that produces a draft quote in your inbox within minutes</p>
+  <h3>Two ways to build it</h3>
+  <div class="two-col">
+    <div class="card"><h3>Path A – Template only (free)</h3><p>Customer picks from fixed services on the form. Make copies your Google Docs template, fills in the price from your list and emails you a PDF draft. No AI costs.</p></div>
+    <div class="card"><h3>Path B – AI draft</h3><p>Customer describes the job in their own words. Make sends it with your price list to OpenAI, which drafts line items, assumptions and questions. Needs an OpenAI API key (usually a few cents per quote).</p></div>
+  </div>
+  <h3>Step 1 – Quote request form (Tally)</h3>
+  <p>Fields: <strong>Full name</strong>, <strong>Your WhatsApp number</strong>, <strong>Email</strong>, <strong>Suburb</strong>, <strong>Service</strong> (dropdown of your services), <strong>Describe the job</strong>, <strong>Photos</strong> (file upload, optional), <strong>How soon?</strong></p>
+  <h3>Step 2 – Import the blueprint</h3>
+  <div class="template">
+    <h4>Blueprint – Quote request → AI draft → email to you</h4>
+    <pre>{
+  "name": "Quote request – AI draft to owner",
+  "flow": [
+    { "id": 1, "module": "tally:watchNewSubmissions" },
+    { "id": 2, "module": "google-sheets:getRange", "parameters": { "range": "Price List!A:E" } },
+    { "id": 3, "module": "openai-gpt-3:CreateCompletion", "parameters": {
+        "messages": [
+          { "role": "system", "content": "You are a quoting assistant for a South African small business. Use ONLY the price list provided. Never invent prices. List assumptions and questions." },
+          { "role": "user", "content": "Price list: {{2.values}}\nService: {{1.data.Service}}\nJob: {{1.data.Describe the job}}\nSuburb: {{1.data.Suburb}}\nCustomer: {{1.data.Full name}}" }
+        ] } },
+    { "id": 4, "module": "email:sendEmail", "parameters": {
+        "subject": "Draft quote for {{1.data.Full name}} – CHECK BEFORE SENDING",
+        "body": "{{3.choices[].message.content}}\n\nCustomer WhatsApp: https://wa.me/{{1.data.Your WhatsApp number}}\nEmail: {{1.data.Email}}" } }
+  ]
+}</pre>
+    <p><a class="btn secondary" href="/api/blueprints/quote-request-to-ai-draft.json" download="quote-request-to-ai-draft.json">Download quote-request-to-ai-draft.json</a></p>
+  </div>
+  <ol>
+    <li>Import into Make (Scenarios → ⋯ → Import blueprint).</li>
+    <li>Connect Tally (your quote form), Google Sheets (your Price List), OpenAI (paste your API key), and Email.</li>
+    <li><strong>Path A:</strong> delete the OpenAI module and add <strong>Google Docs → Create a document from a template</strong>, mapping the placeholders from Module 2.</li>
+    <li>Run once → submit a test → check your inbox.</li>
+  </ol>
+  <h3>Step 3 – Instant confirmation to the customer</h3>
+  <p>Add an email to the customer (or use Tally's built-in respondent email):</p>
+  <div class="template"><pre>Hi {{Full name}}, thanks for your quote request for {{Service}}. We'll send your quote within [2 business hours]. If it's urgent, WhatsApp us on [number].</pre></div>
+  <div class="warn"><strong>Don't auto-send AI quotes to customers.</strong> Send the draft to yourself, check it, then send. Auto-send only works for fixed-price items where Path A pulls the exact price from your list.</div>
+  <div class="note"><strong>POPIA:</strong> Sending customer descriptions to OpenAI moves personal info outside SA. Leave out ID numbers and full addresses, and mention in your privacy notice that you use a third-party AI tool to prepare quotes.</div>
+  <ul class="checklist">
+    <li>Quote form published</li>
+    <li>Blueprint imported and connected</li>
+    <li>Test request produced a draft in my inbox</li>
+    <li>Customer gets an instant "we've received it" message</li>
+  </ul>
+</div>
