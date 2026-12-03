@@ -1,0 +1,26 @@
+{
+  "name": "WhatsApp Leads – Qualify and route",
+  "flow": [
+    { "id": 1, "module": "tally:watchNewSubmissions", "parameters": { "formId": "{{1.formId}}" } },
+    { "id": 2, "module": "builtin:BasicRouter", "routes": [
+      {
+        "filter": { "name": "HOT – today or this week", "conditions": [
+          [ { "a": "{{1.data.How soon?}}", "o": "text:equal", "b": "Today" } ],
+          [ { "a": "{{1.data.How soon?}}", "o": "text:equal", "b": "This week" } ]
+        ] },
+        "flow": [ { "id": 3, "module": "email:sendEmail", "parameters": {
+          "to": "{{3.to}}",
+          "subject": "🔥 HOT lead: {{1.data.Full name}} – reply now",
+          "body": "WhatsApp: https://wa.me/{{1.data.Your WhatsApp number}}\nNeed: {{1.data.What do you need?}}\nSuburb: {{1.data.Suburb}}\nBudget: {{1.data.Budget}}"
+        } } ]
+      },
+      {
+        "flow": [ { "id": 4, "module": "email:sendEmail", "parameters": {
+          "to": "{{4.to}}",
+          "subject": "New lead: {{1.data.Full name}} ({{1.data.How soon?}})",
+          "body": "WhatsApp: https://wa.me/{{1.data.Your WhatsApp number}}\nNeed: {{1.data.What do you need?}}\nSuburb: {{1.data.Suburb}}"
+        } } ]
+      }
+    ] }
+  ]
+}

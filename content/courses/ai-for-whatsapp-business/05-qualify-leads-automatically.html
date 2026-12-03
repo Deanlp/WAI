@@ -1,0 +1,44 @@
+<div class="card">
+  <h2>Module 5: Qualify leads automatically</h2>
+  <p><strong>Time:</strong> 20 – 25 minutes | <strong>Outcome:</strong> HOT leads flagged instantly so you call them first</p>
+  <h3>What makes a lead HOT?</h3>
+  <p>Decide your own rules. A good starting point:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Score</th><th>Rule</th><th>Action</th></tr>
+    <tr><td>🔥 HOT</td><td>How soon = Today or This week</td><td>Reply within 15 minutes</td></tr>
+    <tr><td>🙂 WARM</td><td>How soon = This month</td><td>Reply same day, follow up in 3 days</td></tr>
+    <tr><td>🧊 COLD</td><td>Just checking prices</td><td>Send price list, follow up in 7 days</td></tr>
+  </table></div>
+  <h3>Add a Router in Make</h3>
+  <ol>
+    <li>Open your scenario. Between Tally and Email, add <strong>Flow control → Router</strong>.</li>
+    <li>Route 1 filter: <em>How soon</em> <strong>equals</strong> "Today" <strong>OR</strong> "This week" → Email with subject <code>🔥 HOT lead: {{1.data.Full name}}</code>.</li>
+    <li>Route 2 (fallback): the normal email.</li>
+    <li>In Google Sheets, set column H (Status) to <code>HOT</code>, <code>WARM</code> or <code>COLD</code> using an <code>if()</code> formula in Make.</li>
+  </ol>
+  <div class="template">
+    <h4>Blueprint – Lead qualifier</h4>
+    <pre>{
+  "name": "WhatsApp Leads – Qualify and route",
+  "flow": [
+    { "id": 1, "module": "tally:watchNewSubmissions" },
+    { "id": 2, "module": "builtin:BasicRouter", "routes": [
+      { "filter": { "name": "HOT", "conditions": [[{ "a": "{{1.data.How soon?}}", "o": "text:equal", "b": "Today" }], [{ "a": "{{1.data.How soon?}}", "o": "text:equal", "b": "This week" }]] },
+        "flow": [{ "id": 3, "module": "email:sendEmail", "parameters": { "subject": "🔥 HOT lead: {{1.data.Full name}} – reply now", "body": "WhatsApp: https://wa.me/{{1.data.Your WhatsApp number}}\nNeed: {{1.data.What do you need?}}\nSuburb: {{1.data.Suburb}}" } }] },
+      { "flow": [{ "id": 4, "module": "email:sendEmail", "parameters": { "subject": "New lead: {{1.data.Full name}} ({{1.data.How soon?}})", "body": "WhatsApp: https://wa.me/{{1.data.Your WhatsApp number}}\nNeed: {{1.data.What do you need?}}" } }] }
+    ] }
+  ]
+}</pre>
+    <p><a class="btn secondary" href="/api/blueprints/whatsapp-lead-qualifier.json" download="whatsapp-lead-qualifier.json">Download whatsapp-lead-qualifier.json</a></p>
+  </div>
+  <h3>Use AI to draft your first reply</h3>
+  <div class="template">
+    <pre>A customer enquired: Name [name], Suburb [suburb], Need "[need]", How soon [how soon], Budget [budget].
+I'm a [business] and my prices are: [list]. Write a short, friendly WhatsApp reply that confirms what they need, gives a price or range, asks one question to confirm, and suggests 2 time slots. Max 60 words.</pre>
+  </div>
+  <div class="note"><strong>Human in the loop:</strong> Let AI draft – you send. Never let an automation promise prices or times you haven't checked.</div>
+  <ul class="checklist">
+    <li>I've written my HOT / WARM / COLD rules</li>
+    <li>Router added and tested with a "Today" submission</li>
+  </ul>
+</div>

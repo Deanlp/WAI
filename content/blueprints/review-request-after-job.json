@@ -1,0 +1,24 @@
+{
+  "name": "Job done – review request",
+  "flow": [
+    { "id": 1, "module": "google-sheets:watchRows", "parameters": { "sheetId": "{{1.sheetId}}", "sheetName": "Jobs", "tableContainsHeaders": true } },
+    { "id": 2, "module": "builtin:BasicFilter", "filter": { "name": "Done, not yet asked, not opted out", "conditions": [ [
+      { "a": "{{1.Status}}", "o": "text:equal", "b": "Done" },
+      { "a": "{{1.`Review requested`}}", "o": "notexist" },
+      { "a": "{{1.`Opted out`}}", "o": "notexist" }
+    ] ] } },
+    { "id": 3, "module": "email:sendEmail", "parameters": {
+        "to": "{{1.Email}}",
+        "subject": "Thanks from [Business name] – a quick favour?",
+        "body": "Hi {{1.Customer}}, thank you for choosing us for {{1.Job}}. If you have a minute, a Google review helps a small business like ours a lot: [review link]\n\nReply STOP and we won't email you again."
+      }
+    },
+    { "id": 4, "module": "email:sendEmail", "parameters": {
+        "to": "{{4.to}}",
+        "subject": "Send review request to {{1.Customer}} on WhatsApp",
+        "body": "Tap to send from your phone: https://wa.me/{{1.WhatsApp}}?text=Hi%20{{1.Customer}}%2C%20thanks%20for%20choosing%20us!%20A%20quick%20Google%20review%20would%20really%20help%3A%20[review link]"
+      }
+    },
+    { "id": 5, "module": "google-sheets:updateRow", "parameters": { "rowNumber": "{{1.__ROW_NUMBER__}}", "values": { "Review requested": "{{formatDate(now; \"YYYY-MM-DD\")}}" } } }
+  ]
+}

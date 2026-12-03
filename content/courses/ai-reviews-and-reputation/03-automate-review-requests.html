@@ -1,0 +1,43 @@
+<div class="card">
+  <h2>Module 3: Automate review requests</h2>
+  <p><strong>Time:</strong> 30 – 40 minutes | <strong>Outcome:</strong> Mark a job "Done" in a sheet and the review request goes out automatically</p>
+  <h3>How it works</h3>
+  <pre>You mark a job "Done" in your Jobs sheet
+   → Make sees the change
+   → Sends the customer an email with your review link
+   → (or) emails YOU a tap-to-send WhatsApp link with the message pre-filled
+   → Marks "Review requested" so nobody gets asked twice</pre>
+  <h3>Step 1 – Jobs sheet</h3>
+  <pre>Date | Customer | WhatsApp | Email | Job | Status | Review requested | Opted out</pre>
+  <h3>Step 2 – Import the blueprint</h3>
+  <div class="template">
+    <h4>Blueprint – Job done → review request</h4>
+    <pre>{
+  "name": "Job done – review request",
+  "flow": [
+    { "id": 1, "module": "google-sheets:watchRows" },
+    { "id": 2, "module": "builtin:BasicFilter", "filter": "Status = Done AND Review requested is empty AND Opted out is empty" },
+    { "id": 3, "module": "email:sendEmail", "parameters": {
+        "to": "{{1.Email}}",
+        "subject": "Thanks from [Business name] – a quick favour?",
+        "body": "Hi {{1.Customer}}, thank you for choosing us for {{1.Job}}. If you have a minute, a Google review helps us a lot: [review link]. Reply STOP and we won't email you again." } },
+    { "id": 4, "module": "email:sendEmail", "parameters": {
+        "subject": "Send review request to {{1.Customer}} on WhatsApp",
+        "body": "Tap to send: https://wa.me/{{1.WhatsApp}}?text=Hi%20{{1.Customer}}%2C%20thanks%20for%20choosing%20us!%20A%20quick%20Google%20review%20would%20really%20help%3A%20[review link]" } },
+    { "id": 5, "module": "google-sheets:updateRow", "parameters": { "Review requested": "{{formatDate(now; \"YYYY-MM-DD\")}}" } }
+  ]
+}</pre>
+    <p><a class="btn secondary" href="/api/blueprints/review-request-after-job.json" download="review-request-after-job.json">Download review-request-after-job.json</a></p>
+  </div>
+  <ol>
+    <li>Import into Make, connect Google Sheets (your Jobs sheet) and Email.</li>
+    <li>Replace <code>[review link]</code> and <code>[Business name]</code> in both emails (URL-encode the link in the WhatsApp text or keep it at the end).</li>
+    <li>Run once, mark a test row "Done", check both emails arrive and the sheet updates.</li>
+  </ol>
+  <div class="note"><strong>Why a tap-to-send WhatsApp link?</strong> Sending WhatsApp messages fully automatically needs the paid WhatsApp Cloud API and opt-in. This way you send from your own phone in one tap – free and personal.</div>
+  <ul class="checklist">
+    <li>Jobs sheet created</li>
+    <li>Blueprint imported and tested</li>
+    <li>Opt-outs are respected (filter on "Opted out")</li>
+  </ul>
+</div>
