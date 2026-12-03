@@ -9,7 +9,6 @@ A mobile-first, text-first and data-friendly AI learning platform for South Afri
 | Get 1 Lead This Week | `get-1-lead-this-week` | Free | 5 |
 | Get More Leads with AI | `get-more-leads-with-ai` | R699 | 6 |
 | Automate & Save Hours | `automate-and-save-hours` | R999 | 6 |
-| Sell Websites & Hosting | `sell-websites-and-hosting` | R799 | 6 |
 | AI for WhatsApp Business | `ai-for-whatsapp-business` | R699 | 6 |
 | AI for Quotes & Proposals | `ai-for-quotes-and-proposals` | R799 | 6 |
 | AI for Google Business Profile | `ai-for-google-business-profile` | R499 | 5 |
@@ -32,7 +31,7 @@ A mobile-first, text-first and data-friendly AI learning platform for South Afri
 1. Create a project at [supabase.com](https://supabase.com). If you have a choice, pick a region close to SA and note it for your privacy policy (POPIA s72 cross-border transfers).
 2. Open **SQL Editor** and run, in order:
    - `supabase/migrations/20261202000000_init_schema.sql` (tables, RLS, triggers, storage bucket)
-   - `supabase/seed.sql` (all 17 courses and 89 lessons with their full content)
+   - `supabase/seed.sql` (all 16 courses and 83 lessons with their full content)
 3. Go to **Authentication → URL Configuration**:
    - Site URL: `https://your-domain.co.za`
    - Redirect URLs: `https://your-domain.co.za/auth/callback**` and `http://localhost:3000/auth/callback**`

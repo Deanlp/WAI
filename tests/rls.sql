@@ -20,8 +20,8 @@ select 'MAI-20261202-1234', '22222222-2222-2222-2222-222222222222', id, 699, 'pa
 set local role anon;
 select set_config('request.jwt.claim.sub', '', true);
 do $$ begin
-  if (select count(*) from public.courses) <> 17 then raise exception 'anon cannot list courses'; end if;
-  if (select count(*) from public.lesson_outlines) <> 89 then raise exception 'anon cannot read outlines'; end if;
+  if (select count(*) from public.courses) <> 16 then raise exception 'anon cannot list courses'; end if;
+  if (select count(*) from public.lesson_outlines) <> 83 then raise exception 'anon cannot read outlines'; end if;
 end $$;
 do $$ begin
   perform 1 from public.lessons;

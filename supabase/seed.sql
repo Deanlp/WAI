@@ -476,365 +476,6 @@ on conflict (course_id, slug) do update set
   "order" = excluded."order", duration_minutes = excluded.duration_minutes;
 
 -- ---------------------------------------------------------------------
--- Course: Sell Websites & Hosting (R799)
--- ---------------------------------------------------------------------
-insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
-values ($mai$sell-websites-and-hosting$mai$, $mai$Sell Websites & Hosting$mai$, $mai$Build free, earn R500 p/m per client$mai$, $mai$Build a 1-page website for a local business for free with AI + Carrd, then pitch R500 p/m hosting. Scripts, agreement and pipeline included.$mai$, $mai$<div class="card">
-  <span class="badge">Course overview</span>
-  <h2>What you'll achieve</h2>
-  <p>By the end of this course you will have built a real 1-page website for a real local business, shown it to the owner, and know exactly how to turn that into R500 per month in hosting income – without being pushy and without writing a line of code.</p>
-  <ul class="checklist">
-    <li>Understand the "free website, paid hosting" model and the numbers behind it</li>
-    <li>Find and qualify one business that is losing enquiries</li>
-    <li>Build a 1-page website in about 60 minutes with AI + Carrd</li>
-    <li>Pitch it with a proven, no-pressure script and handle objections</li>
-    <li>Onboard the client with a simple hosting agreement and monthly billing</li>
-    <li>Build a template pack and pipeline so the next site takes 30 minutes</li>
-  </ul>
-</div>
-<div class="card">
-  <h3>Who it's for</h3>
-  <p>Course graduates, side-hustlers and freelancers who are comfortable on a phone or laptop and want a repeatable way to earn monthly income from local businesses.</p>
-  <h3>What you need</h3>
-  <ul>
-    <li>A laptop is easiest for building (a phone works, it's just slower)</li>
-    <li>Free accounts: Carrd.co, Tally.so, and a free AI tool (ChatGPT, Copilot, Gemini or Meta AI)</li>
-    <li>One local business in mind – a car wash, salon, plumber, tutor, caterer</li>
-  </ul>
-  <div class="note"><strong>Two ways to earn:</strong> host the sites yourself and keep the full R500 p/m, or use the MAI partner path – refer the client to our Website + Hosting service and earn R100 p/m for as long as they stay. Module 5 covers both.</div>
-</div>$mai$, $mai$Build and sell a 1-page website to a local business for free, then turn it into R500 p/m hosting income$mai$, $mai$2.5 – 3.5 hours$mai$, 799, false, 4)
-on conflict (slug) do update set
-  title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
-  overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
-  price_zar = excluded.price_zar, is_free = excluded.is_free, "order" = excluded."order";
-
--- Module 1: The model – free website, paid hosting  (optional video to record: SWH_M1_model.mp4)
-insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
-select c.id, $mai$the-model-free-website-paid-hosting$mai$, $mai$Module 1: The model – free website, paid hosting$mai$, $mai$Why free-build + R500 p/m hosting works, the numbers per client, and the tax, CPA and POPIA rules you play by.$mai$, $mai$<div class="card">
-  <h2>Module 1: The model – free website, paid hosting</h2>
-  <p><strong>Time:</strong> 10 – 15 minutes | <strong>Outcome:</strong> You understand the offer, the numbers and the rules before you approach anyone</p>
-  <h3>Why this works</h3>
-  <p>Most small businesses in South Africa run on WhatsApp and word of mouth. They know they "should have a website", but they've been quoted R5 000 – R15 000 by an agency and put it off. You remove the biggest objection – the upfront cost – by building a simple 1-page site <strong>for free</strong>, showing it to them already finished, and offering to keep it online, secure and updated for <strong>R500 per month</strong>.</p>
-  <p>You are not selling "a website". You're selling: <em>"Customers who Google you will find you, see your offer, and send you an enquiry straight to WhatsApp or email."</em></p>
-  <h3>The numbers (per client, per month)</h3>
-  <div class="table-wrap"><table>
-    <tr><th>Item</th><th>Typical cost</th><th>Notes</th></tr>
-    <tr><td>Carrd Pro (custom domain)</td><td>±R30 – R75</td><td>Billed yearly in US dollars; one Pro plan can host several sites – check current plan limits</td></tr>
-    <tr><td>.co.za domain</td><td>±R10 – R15</td><td>About R100 – R180 per year from a local registrar</td></tr>
-    <tr><td>Tally form</td><td>R0</td><td>Free plan is enough</td></tr>
-    <tr><td>Your time</td><td>15 min</td><td>Small updates + a monthly check</td></tr>
-    <tr><td><strong>You charge</strong></td><td><strong>R500</strong></td><td>Roughly R400+ gross margin per client</td></tr>
-  </table></div>
-  <p>Ten clients ≈ R5 000 per month of recurring income for a few hours of work. That's the goal of this course.</p>
-  <div class="note"><strong>Check the tool prices yourself before you quote.</strong> Carrd and domain prices change and the rand/dollar rate moves. Build in a buffer – if your costs rise, your R500 still has to cover them.</div>
-  <h3>The rules you play by</h3>
-  <ul>
-    <li><strong>Tax:</strong> This is income. Declare it to SARS (as a sole proprietor it goes on your personal return; if it grows, ask an accountant about provisional tax). Only charge VAT if you are VAT-registered.</li>
-    <li><strong>Consumer Protection Act:</strong> Month-to-month with 30 days' notice is fair and simple. Never lock a small business into a long contract with penalties.</li>
-    <li><strong>POPIA:</strong> The site's form collects the client's customers' details. You are the client's <em>operator</em> – you only process that info for them and keep it secure. Your agreement (Module 5) says so.</li>
-    <li><strong>Honesty:</strong> Only use real photos, real reviews and real prices from the business. No fake testimonials – that breaches the CPA.</li>
-  </ul>
-  <h3>Activity</h3>
-  <p>Write down three businesses you walk or drive past every week that you can't find properly on Google. You'll pick one in the next module.</p>
-  <ul class="checklist">
-    <li>I understand the free build + R500 p/m hosting offer</li>
-    <li>I know my rough costs per client</li>
-    <li>I've listed three possible businesses</li>
-  </ul>
-</div>$mai$, null, null, 1, 12
-from public.courses c where c.slug = $mai$sell-websites-and-hosting$mai$
-on conflict (course_id, slug) do update set
-  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
-  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
-
--- Module 2: Find the right business & pick their offer  (optional video to record: SWH_M2_find_qualify.mp4)
-insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
-select c.id, $mai$find-the-right-business-and-pick-their-offer$mai$, $mai$Module 2: Find the right business & pick their offer$mai$, $mai$Spot businesses that lose enquiries, qualify them with 5 questions, and pick one offer for their page. Includes the Business Qualification Worksheet.$mai$, $mai$<div class="card">
-  <h2>Module 2: Find the right business &amp; pick their offer</h2>
-  <p><strong>Time:</strong> 20 – 30 minutes | <strong>Outcome:</strong> One qualified business with one clear offer for their page</p>
-  <h3>What a good prospect looks like</h3>
-  <p>Look for businesses that rely on WhatsApp or word of mouth but don't show up online properly. The best ones:</p>
-  <ul>
-    <li>Already get enquiries (they're busy, but disorganised)</li>
-    <li>Have a phone number on a sign, a bakkie or a Facebook page – but no website</li>
-    <li>Have a Google Business Profile with no website link, or none at all</li>
-    <li>Sell a clear service: car wash, plumber, electrician, salon, tutor, caterer, garden service, appliance repair</li>
-  </ul>
-  <div class="note"><strong>Quick search:</strong> Google "[service] near [your suburb]". Open the map results. Any business without a "Website" button is a prospect.</div>
-  <h3>Qualification questions</h3>
-  <p>Ask (or work out) these before you build anything:</p>
-  <ol>
-    <li>Do they take enquiries by WhatsApp, phone or DM?</li>
-    <li>Do they lose leads – slow replies, missed calls, messages buried in chats?</li>
-    <li>Would a simple page that captures <strong>name + WhatsApp number + what they need</strong> help them?</li>
-    <li>Can they afford R500 p/m? (One extra job a month usually pays for it.)</li>
-    <li>Is the owner reachable – can you speak to the decision-maker?</li>
-  </ol>
-  <h3>Pick ONE offer</h3>
-  <p>A page that tries to say everything converts nobody. Pick the one thing the business most wants more of:</p>
-  <ul>
-    <li>"Book a R250 full wash – we come to you"</li>
-    <li>"Get a free quote for geyser replacement in 24 hours"</li>
-    <li>"Grade 10 – 12 maths tutoring, first lesson half price"</li>
-  </ul>
-  <h3>Use AI to find the offer</h3>
-  <div class="template">
-    <h4>Prompt – find the offer</h4>
-    <pre>I'm building a simple 1-page website for a [type of business] in [suburb, city], South Africa. From their Facebook page / signage, they offer: [list services and any prices you've seen].
-Suggest 3 possible "one offer" headlines for the page. Each must be specific, include a price or a free quote, and be something a local customer would act on today. Keep each under 12 words.</pre>
-  </div>
-  <h3>Business Qualification Worksheet</h3>
-  <div class="template">
-    <div class="table-wrap"><table>
-      <tr><th>Question</th><th>Answer</th></tr>
-      <tr><td>Business name</td><td></td></tr>
-      <tr><td>Owner / decision-maker</td><td></td></tr>
-      <tr><td>WhatsApp / phone</td><td></td></tr>
-      <tr><td>Where they get customers now</td><td></td></tr>
-      <tr><td>Has a website? Google profile?</td><td></td></tr>
-      <tr><td>Signs they lose leads</td><td></td></tr>
-      <tr><td>The ONE offer for the page</td><td></td></tr>
-      <tr><td>Photos/logo I can use (with permission)</td><td></td></tr>
-      <tr><td>Score: Good fit / Maybe / No</td><td></td></tr>
-    </table></div>
-    <p class="muted">Copy this into a note or Google Doc for every business you assess.</p>
-  </div>
-  <div class="warn"><strong>Don't copy their photos without asking.</strong> For the demo use free stock photos (Unsplash, Pexels) or none. Swap in their real photos once they say yes.</div>
-  <h3>Activity</h3>
-  <ul class="checklist">
-    <li>I've completed the worksheet for one business</li>
-    <li>I've chosen one specific offer for their page</li>
-  </ul>
-</div>$mai$, null, null, 2, 25
-from public.courses c where c.slug = $mai$sell-websites-and-hosting$mai$
-on conflict (course_id, slug) do update set
-  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
-  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
-
--- Module 3: Build a 1-page website in 60 minutes  (optional video to record: SWH_M3_build.mp4)
-insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
-select c.id, $mai$build-a-1-page-website-in-60-minutes$mai$, $mai$Module 3: Build a 1-page website in 60 minutes$mai$, $mai$Write the copy with AI, build a Tally enquiry form and a Carrd page, check it on mobile and publish a demo.$mai$, $mai$<div class="card">
-  <h2>Module 3: Build a 1-page website in 60 minutes</h2>
-  <p><strong>Time:</strong> 50 – 70 minutes | <strong>Outcome:</strong> A live demo site on a free Carrd link, with a working enquiry form</p>
-  <h3>Tool: Carrd.co</h3>
-  <p>Carrd builds simple, fast, mobile-friendly one-page sites. The free plan is enough to build and show a demo on a <code>yourname.carrd.co</code> link. You'll move it to their own domain later, once they agree to hosting.</p>
-  <h3>Step 1 – Write the copy with AI (10 min)</h3>
-  <div class="template">
-    <h4>Prompt – 1-page website copy</h4>
-    <pre>Write the copy for a 1-page website for [Business name], a [type of business] in [suburb, city], South Africa.
-Main offer: [your ONE offer].
-Sections:
-1. Hero: headline (max 10 words), one-line subheading, button text
-2. About: 2–3 short sentences, friendly and local
-3. How it works: 3 simple steps
-4. Services: up to 5 bullet points with prices if known: [list]
-5. FAQ: 4 common questions customers ask, with short answers
-6. Contact: one line inviting them to fill in the form
-Use simple South African English. No hype, no made-up awards or reviews. Keep every section short enough to read on a phone.</pre>
-  </div>
-  <div class="note"><strong>Check everything AI writes.</strong> Remove anything that isn't true for this business – prices, years in business, guarantees, areas served.</div>
-  <h3>Step 2 – Build the enquiry form in Tally (10 min)</h3>
-  <ol>
-    <li>At <a href="https://tally.so/" target="_blank" rel="noopener">tally.so</a>, create a form titled with the offer (e.g. "Book your R250 wash").</li>
-    <li>Fields: <strong>Full name</strong>, <strong>WhatsApp number</strong>, <strong>Suburb</strong>, <strong>What do you need?</strong></li>
-    <li>Add a line: "We only use your details to reply to your enquiry."</li>
-    <li>Settings → Notifications → send to <em>your</em> email for now (you'll switch it to theirs when they go live).</li>
-    <li>Publish and copy the link.</li>
-  </ol>
-  <h3>Step 3 – Build it in Carrd (30 min)</h3>
-  <ol>
-    <li>Sign up at <a href="https://carrd.co/" target="_blank" rel="noopener">carrd.co</a> → <strong>Choose a template</strong> → pick a simple "Landing" template.</li>
-    <li><strong>Hero:</strong> headline (the offer), subheading, a button "Get a quote" / "Book now" linking to your Tally form.</li>
-    <li><strong>About:</strong> 2–3 sentences from your AI copy.</li>
-    <li><strong>How it works:</strong> 3 steps.</li>
-    <li><strong>Services &amp; prices:</strong> short list.</li>
-    <li><strong>FAQ:</strong> 3–4 questions.</li>
-    <li><strong>Contact:</strong> button to the Tally form + a WhatsApp click-to-chat button: <code>https://wa.me/27XXXXXXXXX?text=Hi%2C%20I%27d%20like%20a%20quote</code> (drop the 0 from the cellphone number).</li>
-    <li><strong>Footer:</strong> business name, area served, "Privacy: we only use your details to respond to your enquiry."</li>
-  </ol>
-  <h3>Step 4 – Mobile check and go live (10 min)</h3>
-  <ul class="checklist">
-    <li>Preview on mobile: headline readable, button visible without scrolling</li>
-    <li>Photos small (under 300 KB each) so the page loads fast on data</li>
-    <li>Publish to a free Carrd subdomain, e.g. <code>sipho-carwash.carrd.co</code></li>
-    <li>Submit the form on your phone – the email arrives</li>
-    <li>Tap the WhatsApp button – it opens a chat to the right number</li>
-  </ul>
-  <h3>1-page website blueprint (keep this – reuse it every time)</h3>
-  <div class="template">
-    <pre>HERO      – Offer headline | 1-line subheading | [Book now / Get a quote] button
-ABOUT     – Who, where, why trust us (2–3 lines)
-HOW IT WORKS – 1. Fill in the form  2. We confirm on WhatsApp  3. We do the job
-SERVICES  – 3–5 items with prices or "from R…"
-FAQ       – 3–4 real questions
-CONTACT   – Tally form button + WhatsApp button + area served
-FOOTER    – Name | Privacy line | © year</pre>
-  </div>
-  <h3>Activity</h3>
-  <ul class="checklist">
-    <li>My demo site is published and works on mobile</li>
-    <li>The form and WhatsApp button both work</li>
-  </ul>
-</div>$mai$, null, null, 3, 60
-from public.courses c where c.slug = $mai$sell-websites-and-hosting$mai$
-on conflict (course_id, slug) do update set
-  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
-  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
-
--- Module 4: Sell it (without being pushy)  (optional video to record: SWH_M4_sell.mp4)
-insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
-select c.id, $mai$sell-it-without-being-pushy$mai$, $mai$Module 4: Sell it (without being pushy)$mai$, $mai$The exact pitch script, a follow-up message, answers to 5 common objections, and an AI role-play to practise.$mai$, $mai$<div class="card">
-  <h2>Module 4: Sell it (without being pushy)</h2>
-  <p><strong>Time:</strong> 25 – 35 minutes | <strong>Outcome:</strong> You can confidently pitch and handle the 5 common objections</p>
-  <h3>The mindset</h3>
-  <p>You're not selling a website. You're solving a problem: <em>"I'll help you capture more enquiries. It's free to build, then R500 p/m to host and keep it running."</em> You've already done the work, so the owner isn't taking a risk – they're looking at a finished thing with their name on it.</p>
-  <h3>The exact script (WhatsApp or in person)</h3>
-  <div class="template">
-    <h4>First message</h4>
-    <pre>Hi [Name], I noticed your business [Business name] and saw you take enquiries via WhatsApp. I built this quick 1-page website for you to show how you could capture those enquiries automatically: [Demo link]
-
-I'd be happy to give this to you for free as-is. If you'd like me to host it for you (so it's secure with SSL, backed up, and I handle any small updates), it's R500 p/m and you can cancel with 30 days' notice. No pressure at all – would you like to take a quick look?</pre>
-    <h4>Follow-up (2–3 days later, once only)</h4>
-    <pre>Hi [Name], just checking you saw the page I made for [Business name]: [Demo link]. Happy to tweak anything – prices, photos, wording. If it's not for you, no stress at all.</pre>
-  </div>
-  <div class="note"><strong>POPIA and cold messages:</strong> A once-off, personal message to a business number about their business is reasonable. Don't add them to broadcast lists, and if they say no or "stop", don't message again.</div>
-  <h3>Handling objections</h3>
-  <div class="table-wrap"><table>
-    <tr><th>They say</th><th>You say</th></tr>
-    <tr><td>"R500 is too much."</td><td>"Fair. It's month-to-month and you can cancel with 30 days' notice. If it brings in one extra job a month, it's paid for itself."</td></tr>
-    <tr><td>"I don't need a website."</td><td>"Totally get it. How many WhatsApps did you miss or reply to late last week? This page catches those while you're on a job."</td></tr>
-    <tr><td>"Can I do it myself?"</td><td>"Yes, and you can have this one free. The hosting just saves you the time – domain, security, backups and changes are handled."</td></tr>
-    <tr><td>"My nephew does websites."</td><td>"Great – then you're sorted. Feel free to keep this design if it helps him."</td></tr>
-    <tr><td>"Let me think about it."</td><td>"Of course. Can I check in on Friday? If you want changes in the meantime, just send them."</td></tr>
-  </table></div>
-  <h3>Use AI to rehearse</h3>
-  <div class="template">
-    <h4>Prompt – role-play</h4>
-    <pre>Role-play as the owner of a [type of business] in [city], South Africa. You're busy, a bit sceptical, and cost-conscious. I'm going to pitch a free 1-page website with R500 p/m hosting. Push back with realistic objections, one at a time. After 5 exchanges, give me feedback on what I did well and what to improve.</pre>
-  </div>
-  <h3>Activity</h3>
-  <ul class="checklist">
-    <li>I've practised the script out loud (or with the AI role-play)</li>
-    <li>I've sent my first message to the business I built for</li>
-  </ul>
-</div>$mai$, null, null, 4, 30
-from public.courses c where c.slug = $mai$sell-websites-and-hosting$mai$
-on conflict (course_id, slug) do update set
-  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
-  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
-
--- Module 5: Host it & get paid monthly  (optional video to record: SWH_M5_host.mp4)
-insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
-select c.id, $mai$host-it-and-get-paid-monthly$mai$, $mai$Module 5: Host it & get paid monthly$mai$, $mai$Host it yourself or use the R100 p/m partner path. Hosting agreement template, domain options and onboarding checklist.$mai$, $mai$<div class="card">
-  <h2>Module 5: Host it &amp; get paid monthly</h2>
-  <p><strong>Time:</strong> 20 – 30 minutes | <strong>Outcome:</strong> A signed agreement, a live domain and the first payment in</p>
-  <h3>Choose your path</h3>
-  <div class="two-col">
-    <div class="card"><h3>Path A – Host it yourself</h3><p>You keep the R500 p/m. You pay for Carrd Pro and the domain, handle updates and support, and bill the client monthly.</p></div>
-    <div class="card"><h3>Path B – MAI partner path</h3><p>Refer the client to MAI Academy's Website + Hosting (R500 p/m). We host and support it; you earn <strong>R100 p/m</strong> for as long as their hosting stays active. Contact us via the details in the site footer to register as a partner.</p></div>
-  </div>
-  <h3>Hosting agreement (Path A template)</h3>
-  <div class="template">
-    <h4>Website Hosting Agreement</h4>
-    <pre>Between: [Your name / business] ("Provider") and [Client business name] ("Client")
-Date: [date]
-
-1. Service: Hosting of the website at [domain] – R500 per month.
-2. Included: SSL certificate, backups of the site, uptime monitoring, small content updates (max 15 minutes per month), email/WhatsApp support (reply within 2 business days).
-3. Not included: New pages, redesigns, copywriting or photography – quoted separately.
-4. Payment: Monthly in advance by [Payfast / Yoco payment link / EFT], due on the [1st]. Service may be paused if payment is 14 days late, after a written reminder.
-5. Cancellation: Either party may cancel with 30 days' written notice. No cancellation fees.
-6. Domain: The domain [domain] is registered in the name of [Client]. On cancellation, the Provider will help transfer it and supply a copy of the site content.
-7. Content: The Client owns their content, logo and photos and confirms they have the right to use them.
-8. Personal information (POPIA): The Provider processes enquiry details submitted through the website only on the Client's behalf, keeps them secure, does not use them for any other purpose, and notifies the Client promptly of any data breach.
-9. Liability: The Provider will take reasonable care but is not liable for losses caused by third-party platform outages.
-
-Signed: ____________ (Provider)   ____________ (Client)</pre>
-    <p class="muted">Plain-language starter template, not legal advice. Have it checked if you're signing larger clients.</p>
-  </div>
-  <h3>Domain options</h3>
-  <ul>
-    <li><strong>Option 1 (simplest):</strong> You register the domain on the client's behalf, in the client's name, and include it in the R500.</li>
-    <li><strong>Option 2:</strong> They already own a domain or buy one; they give you access to point it to Carrd.</li>
-  </ul>
-  <div class="note"><strong>Always register the domain in the client's name.</strong> Holding a client's domain hostage is the fastest way to a bad reputation – and a dispute.</div>
-  <h3>Onboarding checklist</h3>
-  <ul class="checklist">
-    <li>Send the agreement and get it signed (a WhatsApp "I agree" + signed PDF is fine)</li>
-    <li>Collect: logo, 3–5 real photos, final prices, owner's WhatsApp and email</li>
-    <li>Register or connect the domain; upgrade the site to Carrd Pro and add the custom domain</li>
-    <li>Switch the Tally notification email to the client's address</li>
-    <li>Swap demo photos for their real ones; final check on mobile</li>
-    <li>Send the first-month payment link (Payfast or Yoco) and confirm receipt</li>
-    <li>Set up free uptime monitoring (e.g. UptimeRobot) on the domain</li>
-    <li>Send "You're live!" message with the link and how to request changes</li>
-  </ul>
-  <div class="template">
-    <h4>"You're live" message</h4>
-    <pre>Hi [Name], your website is live: [domain] 🎉
-Enquiries from the form go straight to [email]. To request a small change, just WhatsApp me. Your monthly invoice comes on the [1st]. Thanks for trusting me with this!</pre>
-  </div>
-  <h3>Activity</h3>
-  <ul class="checklist">
-    <li>I've chosen Path A or Path B</li>
-    <li>I've filled in the agreement template for my first client</li>
-  </ul>
-</div>$mai$, null, null, 5, 25
-from public.courses c where c.slug = $mai$sell-websites-and-hosting$mai$
-on conflict (course_id, slug) do update set
-  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
-  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
-
--- Module 6: Scale your website sales  (optional video to record: SWH_M6_scale.mp4)
-insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
-select c.id, $mai$scale-your-website-sales$mai$, $mai$Module 6: Scale your website sales$mai$, $mai$Build a template pack, ask for referrals, track your pipeline and run a 30-minute monthly client routine.$mai$, $mai$<div class="card">
-  <h2>Module 6: Scale your website sales</h2>
-  <p><strong>Time:</strong> 15 – 20 minutes | <strong>Outcome:</strong> A reusable template pack, a pipeline sheet and 5 prospects listed</p>
-  <h3>Build a template pack</h3>
-  <p>Don't rebuild from scratch each time. Keep:</p>
-  <ul>
-    <li>Your Carrd template (duplicate it in Carrd for each new client)</li>
-    <li>Your Tally form (duplicate and rename)</li>
-    <li>Your AI copy prompt from Module 3</li>
-    <li>Your pitch script, follow-up and "You're live" messages</li>
-    <li>Your hosting agreement</li>
-  </ul>
-  <p>With the pack, site number five takes 30 minutes, not 60.</p>
-  <h3>Get referrals</h3>
-  <div class="template">
-    <pre>Hi [Name], glad the site's working for you! Do you know another business owner who could use one? If they sign up for hosting, I'll give you R100 off your next invoice as a thank-you.</pre>
-  </div>
-  <h3>Track your pipeline</h3>
-  <p>Create a Google Sheet with these columns:</p>
-  <div class="table-wrap"><table>
-    <tr><th>Business</th><th>Contact</th><th>Offer</th><th>Status</th><th>Demo link</th><th>Hosting start</th><th>Next action</th></tr>
-    <tr><td>Sipho's Car Wash</td><td>082…</td><td>R250 wash</td><td>Sent demo</td><td>sipho.carrd.co</td><td></td><td>Follow up Fri</td></tr>
-  </table></div>
-  <p class="muted">Status options: Contacted → Sent demo → Agreed → Live → Cancelled.</p>
-  <h3>Your monthly routine (30 min per 10 clients)</h3>
-  <ul class="checklist">
-    <li>Check every site loads and every form submits</li>
-    <li>Do requested updates</li>
-    <li>Send invoices on the 1st; chase anything 7 days late politely</li>
-    <li>Add 5 new prospects to the pipeline</li>
-  </ul>
-  <h3>Activity</h3>
-  <ul class="checklist">
-    <li>I've created my pipeline sheet</li>
-    <li>I've listed 5 businesses to approach this month</li>
-  </ul>
-  <h3>Next steps</h3>
-  <div class="two-col">
-    <div class="card upsell"><h3>AI for Google Business Profile – R499</h3><p>Add a GBP setup as an extra service: weekly posts and review replies with AI.</p></div>
-    <div class="card upsell"><h3>AI for WhatsApp Business – R699</h3><p>Connect your clients' website enquiries to a Google Sheet and auto-replies.</p></div>
-  </div>
-</div>$mai$, null, null, 6, 18
-from public.courses c where c.slug = $mai$sell-websites-and-hosting$mai$
-on conflict (course_id, slug) do update set
-  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
-  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
-
--- ---------------------------------------------------------------------
 -- Course: AI for WhatsApp Business (R699)
 -- ---------------------------------------------------------------------
 insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
@@ -860,7 +501,7 @@ values ($mai$ai-for-whatsapp-business$mai$, $mai$AI for WhatsApp Business$mai$, 
     <li>Free accounts: Tally.so, Make.com, Google (Sheets + Gmail), and a free AI tool</li>
   </ul>
   <div class="note"><strong>Safe starting path:</strong> We build with email first – it's free, reliable and works for everyone. The optional WhatsApp Cloud API upgrade is explained in Module 4 so you can decide later.</div>
-</div>$mai$, $mai$Capture leads from WhatsApp, auto-reply with AI, and save every enquiry to a Google Sheet automatically$mai$, $mai$2 – 2.5 hours$mai$, 699, false, 5)
+</div>$mai$, $mai$Capture leads from WhatsApp, auto-reply with AI, and save every enquiry to a Google Sheet automatically$mai$, $mai$2 – 2.5 hours$mai$, 699, false, 4)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -1171,7 +812,7 @@ values ($mai$ai-for-quotes-and-proposals$mai$, $mai$AI for Quotes & Proposals$ma
     <li>Free accounts: Google (Docs, Sheets, Gmail), Tally.so, Make.com and a free AI tool</li>
     <li>Optional: an OpenAI API key (pay-as-you-go, usually cents per quote) for the AI-drafting automation</li>
   </ul>
-</div>$mai$, $mai$Generate accurate quotes with AI from your own price list, and receive a drafted quote automatically when someone fills in your form$mai$, $mai$2.5 – 3 hours$mai$, 799, false, 6)
+</div>$mai$, $mai$Generate accurate quotes with AI from your own price list, and receive a drafted quote automatically when someone fills in your form$mai$, $mai$2.5 – 3 hours$mai$, 799, false, 5)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -1480,7 +1121,7 @@ values ($mai$ai-for-google-business-profile$mai$, $mai$AI for Google Business Pr
   <p>Any business that serves customers in a local area – whether you have a shop or go to the customer.</p>
   <h3>What you need</h3>
   <ul><li>A Google account</li><li>Your business phone, hours and service area</li><li>5–10 real photos of your work, team or premises</li><li>A free AI tool</li></ul>
-</div>$mai$, $mai$A complete, active Google Business Profile with a month of posts, review replies and a weekly 15-minute routine$mai$, $mai$1.5 – 2 hours$mai$, 499, false, 7)
+</div>$mai$, $mai$A complete, active Google Business Profile with a month of posts, review replies and a weekly 15-minute routine$mai$, $mai$1.5 – 2 hours$mai$, 499, false, 6)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -1683,7 +1324,7 @@ values ($mai$ai-reviews-and-reputation$mai$, $mai$AI Reviews & Reputation$mai$, 
 <div class="card">
   <h3>What you need</h3>
   <ul><li>A verified Google Business Profile (see <em>AI for Google Business Profile</em>)</li><li>WhatsApp Business</li><li>Free accounts: Google Sheets, Make.com and a free AI tool</li></ul>
-</div>$mai$, $mai$An automated, POPIA-safe review request after every job and a calm process for replying to every review$mai$, $mai$1.5 – 2 hours$mai$, 499, false, 8)
+</div>$mai$, $mai$An automated, POPIA-safe review request after every job and a calm process for replying to every review$mai$, $mai$1.5 – 2 hours$mai$, 499, false, 7)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -1873,7 +1514,7 @@ values ($mai$ai-for-follow-ups-that-get-paid$mai$, $mai$AI for Follow-ups that G
   <h3>What you need</h3>
   <ul><li>Free accounts: Google Sheets, Gmail, Make.com and a free AI tool</li><li>A list of your open quotes and unpaid invoices</li></ul>
   <div class="note"><strong>Make free plan:</strong> The sequence uses a scheduled scenario that checks your sheet once a day – well inside the free plan's operations.</div>
-</div>$mai$, $mai$Automated 24h / 3-day / 7-day follow-up and payment reminder sequences that win back quiet quotes and get invoices paid$mai$, $mai$2 – 2.5 hours$mai$, 549, false, 9)
+</div>$mai$, $mai$Automated 24h / 3-day / 7-day follow-up and payment reminder sequences that win back quiet quotes and get invoices paid$mai$, $mai$2 – 2.5 hours$mai$, 549, false, 8)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -2106,7 +1747,7 @@ values ($mai$ai-for-salons-and-beauticians$mai$, $mai$AI for Salons & Beautician
   <p>Hair salons, barbers, nail techs, lash and brow artists, beauty therapists, mobile beauticians and home-based salons.</p>
   <h3>What you need</h3>
   <ul><li>WhatsApp Business</li><li>A free AI tool</li><li>Optional: a free booking app (e.g. Fresha, Booksy or SimplyBook.me) and Canva</li></ul>
-</div>$mai$, $mai$A salon booking system with AI quick replies, a deposit policy, a month of specials and rebooking messages$mai$, $mai$1.5 – 2 hours$mai$, 549, false, 10)
+</div>$mai$, $mai$A salon booking system with AI quick replies, a deposit policy, a month of specials and rebooking messages$mai$, $mai$1.5 – 2 hours$mai$, 549, false, 9)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -2321,7 +1962,7 @@ values ($mai$ai-for-plumbers-and-electricians$mai$, $mai$AI for Plumbers & Elect
   <p>Plumbers, electricians, gas installers, solar and backup-power installers, handymen and appliance repairers.</p>
   <h3>What you need</h3>
   <ul><li>WhatsApp Business</li><li>Your price list (call-out, hourly rate, common jobs)</li><li>Free accounts: Tally.so, Google Sheets, a free AI tool</li></ul>
-</div>$mai$, $mai$A trade-ready WhatsApp and quoting system: emergency triage, photo-based quotes, follow-ups and a job and warranty register$mai$, $mai$2 – 2.5 hours$mai$, 599, false, 11)
+</div>$mai$, $mai$A trade-ready WhatsApp and quoting system: emergency triage, photo-based quotes, follow-ups and a job and warranty register$mai$, $mai$2 – 2.5 hours$mai$, 599, false, 10)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -2544,7 +2185,7 @@ values ($mai$ai-for-tutors-and-education$mai$, $mai$AI for Tutors & Education$ma
   <p>Private tutors, teachers who tutor after hours, small tutoring centres, music and language teachers, aftercare and homework clubs.</p>
   <h3>What you need</h3>
   <ul><li>WhatsApp Business</li><li>Free accounts: Google (Calendar, Docs, Sheets), Tally.so and a free AI tool</li></ul>
-</div>$mai$, $mai$An organised tutoring practice: enquiry form, reminders, AI worksheets with memos and monthly progress reports$mai$, $mai$1.5 – 2 hours$mai$, 499, false, 12)
+</div>$mai$, $mai$An organised tutoring practice: enquiry form, reminders, AI worksheets with memos and monthly progress reports$mai$, $mai$1.5 – 2 hours$mai$, 499, false, 11)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -2749,7 +2390,7 @@ values ($mai$ai-on-a-data-budget$mai$, $mai$AI on a Data Budget$mai$, $mai$Use A
 <div class="card">
   <h3>What you need</h3>
   <p>Any smartphone with WhatsApp or a web browser. That's it.</p>
-</div>$mai$, $mai$Phone set up to save data, a prompt formula that works first time, and 10 low-data AI tasks you can do today$mai$, $mai$40 – 50 minutes$mai$, 0, true, 13)
+</div>$mai$, $mai$Phone set up to save data, a prompt formula that works first time, and 10 low-data AI tasks you can do today$mai$, $mai$40 – 50 minutes$mai$, 0, true, 12)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -2955,7 +2596,7 @@ values ($mai$ai-for-your-cv-and-job-hunt$mai$, $mai$AI for Your CV & Job Hunt$ma
   <p>School leavers, graduates, people returning to work, career changers, and anyone applying for jobs or learnerships.</p>
   <h3>What you need</h3>
   <ul><li>A free AI tool</li><li>Google Docs (free) or Word</li><li>Your work history, education and certificates</li></ul>
-</div>$mai$, $mai$A master CV, a 10-minute tailoring routine, cover letter templates, 5 STAR interview stories and a job-search tracker$mai$, $mai$2 – 2.5 hours$mai$, 449, false, 14)
+</div>$mai$, $mai$A master CV, a 10-minute tailoring routine, cover letter templates, 5 STAR interview stories and a job-search tracker$mai$, $mai$2 – 2.5 hours$mai$, 449, false, 13)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -3141,7 +2782,7 @@ select c.id, $mai$run-a-smart-scam-free-job-search$mai$, $mai$Module 5: Run a sm
   <h3>Next steps</h3>
   <div class="two-col">
     <div class="card upsell"><h3>AI on a Data Budget – Free</h3><p>Do your job search with AI while saving data.</p></div>
-    <div class="card upsell"><h3>Sell Websites &amp; Hosting – R799</h3><p>Prefer to earn on your own terms? Build websites for local businesses.</p></div>
+    <div class="card upsell"><h3>Create &amp; Sell Digital Products with AI – R699</h3><p>Earn on your own terms: turn what you know into checklists and guides you sell online.</p></div>
   </div>
 </div>$mai$, null, null, 5, 18
 from public.courses c where c.slug = $mai$ai-for-your-cv-and-job-hunt$mai$
@@ -3168,7 +2809,7 @@ values ($mai$create-and-sell-digital-products-with-ai$mai$, $mai$Create & Sell D
 <div class="card">
   <h3>What you need</h3>
   <ul><li>A free AI tool and a free Canva account</li><li>Free accounts: Tally.so, Google Drive</li><li>A payment option: Payfast, Yoco, or similar (some charge setup or per-transaction fees)</li></ul>
-</div>$mai$, $mai$A validated, designed digital product with a payment link, delivery process, lead magnet and 7-day launch plan$mai$, $mai$2.5 – 3 hours$mai$, 699, false, 15)
+</div>$mai$, $mai$A validated, designed digital product with a payment link, delivery process, lead magnet and 7-day launch plan$mai$, $mai$2.5 – 3 hours$mai$, 699, false, 14)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -3389,7 +3030,7 @@ values ($mai$ai-for-whatsapp-messages$mai$, $mai$AI for WhatsApp Messages (Every
   <p>Everyone who uses WhatsApp for work, family, school, church, stokvels, sports clubs or community groups.</p>
   <h3>What you need</h3>
   <p>A smartphone with WhatsApp and any free AI tool (ChatGPT, Copilot, Gemini, or Meta AI if your WhatsApp has it).</p>
-</div>$mai$, $mai$A 30-second AI routine for any message, prompts for difficult conversations, and your 10 most-sent messages ready in one tap$mai$, $mai$1.5 – 2 hours$mai$, 399, false, 16)
+</div>$mai$, $mai$A 30-second AI routine for any message, prompts for difficult conversations, and your 10 most-sent messages ready in one tap$mai$, $mai$1.5 – 2 hours$mai$, 399, false, 15)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -3625,7 +3266,7 @@ values ($mai$ai-for-spaza-shops-and-micro-businesses$mai$, $mai$AI for Spaza Sho
 <div class="card">
   <h3>What you need</h3>
   <p>A smartphone with WhatsApp (WhatsApp Business is free and better) and a free AI tool. All lessons are short and text-first to save data.</p>
-</div>$mai$, $mai$A WhatsApp price list, a flyer, an order process and simple stock, sales and credit records$mai$, $mai$40 – 50 minutes$mai$, 0, true, 17)
+</div>$mai$, $mai$A WhatsApp price list, a flyer, an order process and simple stock, sales and credit records$mai$, $mai$40 – 50 minutes$mai$, 0, true, 16)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
