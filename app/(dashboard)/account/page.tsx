@@ -26,7 +26,7 @@ export default async function AccountPage() {
 
   return (
     <div className="container max-w-3xl space-y-6 py-8 sm:py-12">
-      <h1 className="text-3xl font-bold tracking-tight">Account settings</h1>
+      <h1 className="text-3xl font-medium tracking-[-0.01em]">Account settings</h1>
 
       <Card>
         <CardHeader>

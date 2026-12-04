@@ -56,7 +56,7 @@ export default async function CourseOverviewPage({ params }: Props) {
     const target = first ? lessonHref(course.slug, first.slug) : `/courses/${course.slug}`;
     cta = { href: user ? target : `/signup?redirect=${encodeURIComponent(target)}`, label: "Start course – free" };
   } else {
-    cta = { href: `/checkout/${course.slug}`, label: `Buy now – ${formatZAR(course.price_zar)}` };
+    cta = { href: `/checkout/${course.slug}`, label: `Buy for ${formatZAR(course.price_zar)}` };
   }
 
   return (
@@ -77,12 +77,12 @@ export default async function CourseOverviewPage({ params }: Props) {
               {course.is_free ? <Badge variant="free">Free course</Badge> : <Badge variant="secondary">{formatZAR(course.price_zar)} once-off</Badge>}
               {access && !course.is_free && <Badge variant="success">Enrolled</Badge>}
             </div>
-            <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{course.title}</h1>
+            <h1 className="mt-3 text-3xl font-medium tracking-[-0.01em] sm:text-4xl">{course.title}</h1>
             {course.subtitle && <p className="mt-1 text-lg font-medium text-primary">{course.subtitle}</p>}
             <p className="mt-3 text-lg text-muted-foreground">{course.description}</p>
             {bestFor && (
-              <p className="mt-4 rounded-md bg-muted px-4 py-3">
-                <span className="font-semibold">Best for:</span> {bestFor}
+              <p className="mt-4 border-l-2 border-primary/40 pl-4 leading-relaxed">
+                <span className="font-medium">Best for:</span> <span className="text-muted-foreground">{bestFor}</span>
               </p>
             )}
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
@@ -109,7 +109,7 @@ export default async function CourseOverviewPage({ params }: Props) {
           {course.overview_html && <LessonContent html={course.overview_html} />}
 
           <section aria-labelledby="syllabus-heading">
-            <h2 id="syllabus-heading" className="text-2xl font-bold">
+            <h2 id="syllabus-heading" className="text-2xl font-medium">
               What&apos;s inside
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -157,7 +157,7 @@ export default async function CourseOverviewPage({ params }: Props) {
         <aside className="lg:sticky lg:top-24 lg:self-start" aria-label="Course actions">
           <Card>
             <CardHeader>
-              <p className="text-3xl font-bold">{formatZAR(course.price_zar)}</p>
+              <p className="text-3xl font-medium tabular">{formatZAR(course.price_zar)}</p>
               <p className="text-sm text-muted-foreground">
                 {course.is_free ? "Free forever. Just create an account to track your progress." : "Once-off payment. Lifetime access. Pay securely with Payfast."}
               </p>
