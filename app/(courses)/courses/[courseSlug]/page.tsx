@@ -19,6 +19,7 @@ import {
   lessonHref,
 } from "@/lib/courses/queries";
 import { getUser } from "@/lib/supabase/server";
+import { pathFor, placementFor } from "@/lib/courses/catalogue";
 import { formatZAR, minutesLabel } from "@/lib/utils";
 
 type Props = { params: Promise<{ courseSlug: string }> };
@@ -41,6 +42,8 @@ export default async function CourseOverviewPage({ params }: Props) {
   const first = outline[0];
   const totalMinutes = outline.reduce((sum, l) => sum + (l.duration_minutes ?? 0), 0);
   const unit = course.is_free ? "lesson" : "module";
+  const path = pathFor(course.slug);
+  const bestFor = placementFor(course.slug)?.bestFor;
 
   // Primary call to action depends on login + enrolment state.
   let cta: { href: string; label: string; variant?: "default" | "success" };
@@ -58,7 +61,14 @@ export default async function CourseOverviewPage({ params }: Props) {
 
   return (
     <div className="container py-8 sm:py-12">
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Courses", href: "/courses" }, { label: course.title }]} />
+      <Breadcrumb
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Courses", href: "/courses" },
+          ...(path ? [{ label: path.title, href: `/courses#${path.id}` }] : []),
+          { label: course.title },
+        ]}
+      />
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_360px]">
         <div className="min-w-0 space-y-8">
@@ -70,6 +80,11 @@ export default async function CourseOverviewPage({ params }: Props) {
             <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{course.title}</h1>
             {course.subtitle && <p className="mt-1 text-lg font-medium text-primary">{course.subtitle}</p>}
             <p className="mt-3 text-lg text-muted-foreground">{course.description}</p>
+            {bestFor && (
+              <p className="mt-4 rounded-md bg-muted px-4 py-3">
+                <span className="font-semibold">Best for:</span> {bestFor}
+              </p>
+            )}
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
               {course.duration_label && (
                 <li className="inline-flex items-center gap-1.5">

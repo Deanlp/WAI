@@ -8,7 +8,7 @@ import { appUrl } from "@/lib/env";
 
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl()),
-  title: { default: `${siteConfig.name} – AI for South African small businesses`, template: `%s | ${siteConfig.name}` },
+  title: { default: `${siteConfig.name} – AI courses for South African service businesses`, template: `%s | ${siteConfig.name}` },
   description: siteConfig.description,
   openGraph: { title: siteConfig.name, description: siteConfig.description, locale: "en_ZA", type: "website" },
 };

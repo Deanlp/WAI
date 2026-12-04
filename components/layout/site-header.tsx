@@ -7,7 +7,7 @@ import { MobileNav } from "./mobile-nav";
 
 export const NAV_LINKS = [
   { href: "/courses", label: "Courses" },
-  { href: "/courses/get-1-lead-this-week", label: "Free course" },
+  { href: "/courses/get-1-lead-this-week", label: "Start free" },
 ];
 
 export async function SiteHeader() {

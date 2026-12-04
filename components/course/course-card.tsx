@@ -5,9 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatZAR } from "@/lib/utils";
 import type { CourseSummary } from "@/lib/courses/queries";
+import { placementFor } from "@/lib/courses/catalogue";
 
 export function CourseCard({ course, enrolled = false }: { course: CourseSummary; enrolled?: boolean }) {
   const href = `/courses/${course.slug}`;
+  const bestFor = placementFor(course.slug)?.bestFor;
   return (
     <Card className="flex h-full flex-col">
       <CardHeader>
@@ -22,9 +24,19 @@ export function CourseCard({ course, enrolled = false }: { course: CourseSummary
             {course.title}
           </Link>
         </CardTitle>
-        <CardDescription className="text-base">{course.description}</CardDescription>
+        {course.outcome && (
+          <p className="text-base text-foreground">
+            <span className="font-semibold">You&apos;ll finish with:</span> {course.outcome}
+          </p>
+        )}
+        {!course.outcome && <CardDescription className="text-base">{course.description}</CardDescription>}
       </CardHeader>
-      <CardContent className="mt-auto">
+      <CardContent className="mt-auto space-y-3">
+        {bestFor && (
+          <p className="rounded-md bg-muted px-3 py-2 text-sm">
+            <span className="font-semibold">Best for:</span> {bestFor}
+          </p>
+        )}
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
           {course.duration_label && (
             <li className="inline-flex items-center gap-1.5">
