@@ -1,6 +1,6 @@
 # Product Marketing Context: MAI Academy
 
-**Document version:** v1
+**Document version:** v2
 **Last updated:** 2026-12-04
 
 ## Product Overview
@@ -8,7 +8,7 @@
 **StoryBrand one-liner:** We help South African service businesses that lose customers in busy WhatsApp inboxes use free AI to reply, quote and get paid faster, so they win more work without working later.
 **What it does:** Short, text-first, phone-friendly courses. Each one solves one business problem and ends with something working (a lead form, an auto-reply, a quote template, a follow-up sequence).
 **Product category:** Practical AI courses for small businesses (online learning).
-**Business model:** One free entry course, then once-off paid courses (R399 to R999). No subscription. Payfast. 7-day refund (confirm, see Gaps).
+**Business model:** One free entry course, then once-off paid courses (R399 to R999). No subscription. Payfast. No change-of-mind refunds (decided 2026-12-04); the free course is the risk reducer.
 
 ## Positioning Statement
 For owner-operated South African service businesses (plumbers, electricians, salons, car washes, tutors, repairers) who lose enquiries in WhatsApp while they're on the job,
@@ -45,7 +45,7 @@ Anti-persona: established businesses with a CRM and a marketing person; people w
 - Villain: the busy-day blind spot, messages that arrive while you're on a job.
 - External problem: missed enquiries, slow quotes, unpaid invoices. Internal: feeling permanently behind. Philosophical: you shouldn't need a marketing budget or an IT person to look professional.
 - Guide: empathy ("You're good at the work") + authority (working build in every course; real testimonials once available).
-- Plan: 1. Start free. 2. Pick the problem that costs you most. 3. Build it on your phone. Agreement: once-off, lifetime access, refund window.
+- Plan: 1. Start free. 2. Pick the problem that costs you most. 3. Build it on your phone. Agreement: once-off, lifetime access, no subscription, try the free course first.
 - Direct CTA: Start the free course. Transitional CTA: Find the right course for you.
 - Stakes: every missed message is a customer who booked whoever replied first.
 - Success: enquiry already answered and logged when you finish the job; reviews and payments arrive without chasing.
@@ -59,7 +59,7 @@ None yet. testimonials in lib/site-config.ts is empty by design (CPA s41: no fab
 
 ## Gaps and Risks
 - No social proof. The guide section relies on specificity only. Collect 3 written-permission testimonials from free-course finishers.
-- Refund window (7 days) is now advertised on the homepage; site-config flags it as "business decision – confirm".
+- No refunds offered, so the plan section has no money-back promise. The free course does that job; watch for checkout drop-off.
 - Renamed "AI for WhatsApp Messages (Everyday)" to "Write Better WhatsApp Messages with AI" (2026-12-04) so it no longer reads like the WhatsApp Business course. Slug unchanged.
 - Overlap: Get More Leads with AI and AI for WhatsApp Business cover similar ground. Either differentiate the descriptions harder or bundle them.
 - The personal-path courses dilute the business brand. Keep them on their own shelf, or move them to a separate sub-brand later.
@@ -70,6 +70,8 @@ None yet. testimonials in lib/site-config.ts is empty by design (CPA s41: no fab
 ## Learnings
 | Date | Learning | Evidence | Applies to | Status |
 |------|----------|----------|------------|--------|
+| 2026-12-04 | No change-of-mind refunds; never promise a money-back guarantee in copy | Owner decision | All copy, checkout, terms | active |
 
 ## Changelog
+- v2 (2026-12-04) — Dropped the refund promise (owner decision); renamed the everyday WhatsApp course.
 - v1 (2026-12-04) — Initial context. Repositioned catalogue from flat 16-course grid to problem-led paths; homepage rewritten on SB7.

@@ -20,9 +20,7 @@ export const siteConfig = {
   privacyEmail: "privacy@[your-domain].co.za",
   informationOfficer: "[Information Officer name]",
   communityUrl: "", // e.g. WhatsApp Community invite link – hidden when empty
-  /** Days after purchase within which a full refund is offered (business decision – confirm). */
-  refundWindowDays: 7,
-  legalLastUpdated: "2 December 2026",
+  legalLastUpdated: "4 December 2026",
 };
 
 /**

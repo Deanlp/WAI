@@ -154,8 +154,8 @@ export default async function HomePage() {
               How it works
             </h2>
             <p className="mt-4 max-w-md text-muted-foreground">
-              Paid courses are once-off{priceFrom ? `, from ${formatZAR(priceFrom)}` : ""}. No subscription, lifetime
-              access, and a full refund within {siteConfig.refundWindowDays} days if it&apos;s not for you.
+              Paid courses are once-off{priceFrom ? `, from ${formatZAR(priceFrom)}` : ""}, with lifetime access and no
+              subscription. Not sure yet? Do the free course first and see how we teach before you buy.
             </p>
             <Button asChild size="lg" className="mt-8">
               <Link href={FREE_COURSE}>

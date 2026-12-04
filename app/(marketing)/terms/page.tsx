@@ -35,12 +35,21 @@ export default function TermsPage() {
         an order number from us (see <Link href="/account">Account</Link>).
       </p>
 
-      <h2>4. Refunds</h2>
+      <h2>4. No change-of-mind refunds</h2>
       <p>
-        If you&apos;re not happy with a paid course, email us within <strong>{s.refundWindowDays} days</strong> of purchase
-        with your order number and we&apos;ll refund you in full. Once refunded, access to that course is removed. This
-        doesn&apos;t affect any rights you have under the Consumer Protection Act or the Electronic Communications and
-        Transactions Act.
+        Paid courses are digital and you get full access to all lessons and downloads as soon as your payment is
+        confirmed. Because of this, we don&apos;t offer refunds if you change your mind. The free course is there so you
+        can see how we teach before you buy.
+      </p>
+      <p>
+        When you pay, you ask us to give you access straight away. The seven-day cooling-off period in section 44 of the
+        Electronic Communications and Transactions Act therefore doesn&apos;t apply, because the service begins with your
+        consent before that period ends (section 42(2)).
+      </p>
+      <p>
+        This doesn&apos;t limit your rights under the Consumer Protection Act. If you paid but can&apos;t get into your
+        course, were charged twice, or the course is materially different from how we described it, email us with your
+        order number and we&apos;ll fix it, or refund you where the law requires it.
       </p>
 
       <h2>5. Using the content</h2>

@@ -106,7 +106,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ cours
             <Link href="/terms" className="underline">
               Terms
             </Link>
-            , including our {siteConfig.refundWindowDays}-day refund promise.
+            . You&apos;ll get access straight away, so change-of-mind refunds aren&apos;t available.
           </p>
         </CardFooter>
       </Card>
