@@ -20,7 +20,7 @@ A mobile-first, text-first and data-friendly AI learning platform for South Afri
 | AI on a Data Budget | `ai-on-a-data-budget` | Free | 5 |
 | AI for Your CV & Job Hunt | `ai-for-your-cv-and-job-hunt` | R449 | 5 |
 | Create & Sell Digital Products with AI | `create-and-sell-digital-products-with-ai` | R699 | 5 |
-| AI for WhatsApp Messages (Everyday) | `ai-for-whatsapp-messages` | R399 | 6 |
+| Write Better WhatsApp Messages with AI | `ai-for-whatsapp-messages` | R399 | 6 |
 | AI for Spaza Shops & Micro Businesses | `ai-for-spaza-shops-and-micro-businesses` | Free | 4 |
 
 ---

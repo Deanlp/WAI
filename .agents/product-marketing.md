@@ -30,7 +30,7 @@ Anti-persona: established businesses with a CRM and a marketing person; people w
 | Win the job and get paid ("Quotes go quiet and invoices go unpaid") | AI for Quotes & Proposals, AI for Follow-ups that Get Paid |
 | Get your evenings back ("I spend my evenings on admin") | Automate & Save Hours |
 | Made for your trade | Plumbers & Electricians, Salons & Beauticians, Tutors & Education, Spaza Shops (free) |
-| For you personally: Everyday AI and extra income | WhatsApp Messages (Everyday), AI on a Data Budget (free), CV & Job Hunt, Create & Sell Digital Products |
+| For you personally: Everyday AI and extra income | Write Better WhatsApp Messages with AI, AI on a Data Budget (free), CV & Job Hunt, Create & Sell Digital Products |
 
 ## Competitive Map
 | | MAI Academy | Udemy / Coursera | Digify Africa / Grow with Google | DIY (ChatGPT + YouTube) |
@@ -60,7 +60,7 @@ None yet. testimonials in lib/site-config.ts is empty by design (CPA s41: no fab
 ## Gaps and Risks
 - No social proof. The guide section relies on specificity only. Collect 3 written-permission testimonials from free-course finishers.
 - Refund window (7 days) is now advertised on the homepage; site-config flags it as "business decision – confirm".
-- "AI for WhatsApp Messages (Everyday)" vs "AI for WhatsApp Business" titles are easy to confuse. Consider renaming the everyday one (e.g. "Write Better WhatsApp Messages with AI") in supabase/seed.sql.
+- Renamed "AI for WhatsApp Messages (Everyday)" to "Write Better WhatsApp Messages with AI" (2026-12-04) so it no longer reads like the WhatsApp Business course. Slug unchanged.
 - Overlap: Get More Leads with AI and AI for WhatsApp Business cover similar ground. Either differentiate the descriptions harder or bundle them.
 - The personal-path courses dilute the business brand. Keep them on their own shelf, or move them to a separate sub-brand later.
 
