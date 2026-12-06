@@ -107,6 +107,30 @@ Three warnings:
 
 **Core message:** *Stop losing customers in your WhatsApp. Start free, learn live, then we set it up with you in a day.*
 
+## Competitive position: WhatsApp's built-in AI
+
+In June 2026 Meta announced its Business Agent for WhatsApp Business worldwide. It answers customer chats using past chats, a catalogue or a website. In practice it's being released to some businesses at a time, with a waitlist, and Meta has said it will sit inside paid WhatsApp Business plans. A South African launch date wasn't confirmed at the time of writing. Agencies and chatbot platforms (Wati, Respond.io, Clickatell and local resellers) sell "AI WhatsApp bots" on monthly fees aimed at bigger businesses.
+
+**Implication:** "AI that replies on your WhatsApp" is becoming free and built in. MAI must not compete on that. It competes on the full job system and on setting it up with the owner.
+
+| | Meta's AI / chatbot platforms | MAI setup day |
+|---|---|---|
+| **What you get** | A tool that replies to messages | A full system: catch the enquiry, get the details, quote, book, follow up, get paid, ask for a review |
+| **Who does the work** | The owner, alone | Set up with the owner, on their own phone, in one day |
+| **Made for** | Shops selling products (catalogue, orders, delivery) | Trades and services: call-outs, diagnoses, site visits, quotes |
+| **What the AI decides** | Whatever the owner lets it answer | Clear rules: AI collects details and confirms; the owner handles prices, diagnosis and warranty |
+| **Who owns the customer list** | It stays inside Meta's app | The owner's own list (form plus spreadsheet), kept if tools change |
+| **Cost** | Subscription or dollar fees | Free tools, light on data, prices in rand |
+| **POPIA** | Left to the owner | Privacy notice, consent and only collecting what's needed, done on the day |
+| **Missed enquiries** | Replies if the AI can answer | Every enquiry is logged and the owner is notified while on a job |
+
+**Positioning line:** *"WhatsApp now has AI built in. We make it actually win you jobs, and we set it up with you in a day."*
+
+**Expected objection:** "Why pay R1,950 when WhatsApp's AI is free?"
+**Answer:** The AI is free, but missed jobs, half-finished setups and an AI quoting the wrong price cost money. One recovered repair job usually covers the day. Back this with before-and-after numbers from the founding group.
+
+**Done:** the free course now has **Lesson 5: Should you switch on WhatsApp's AI?** It covers what the AI is, how to check whether you have it, what it may and must never answer, an AI Rules card to copy and paste, a five-message test (including a gas-leak safety check and a reply in Afrikaans or isiXhosa), and a "switch on or not yet" decision. The old Lesson 5 is now Lesson 6. The same AI Rules card becomes a setup-day activity.
+
 ## What changes on the website
 
 - [ ] Homepage: keep the hero, and replace the 16-course grid with the three-step ladder above
