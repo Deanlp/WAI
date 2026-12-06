@@ -6,8 +6,9 @@ import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
 
 export const NAV_LINKS = [
-  { href: "/courses", label: "Courses" },
   { href: "/courses/get-1-lead-this-week", label: "Free course" },
+  { href: "/workshop", label: "Free workshop" },
+  { href: "/setup-day", label: "Setup Day" },
 ];
 
 export async function SiteHeader() {

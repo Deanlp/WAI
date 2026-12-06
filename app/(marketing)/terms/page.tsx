@@ -43,6 +43,20 @@ export default function TermsPage() {
         Transactions Act.
       </p>
 
+      <h3 className="mt-6 font-semibold text-foreground">Live workshops and Setup Days</h3>
+      <ul>
+        <li>The live online workshop is free. We may change or cancel a date; if we do, we&apos;ll offer you another one.</li>
+        <li>
+          <strong>Setup Day:</strong> your seat is confirmed once your payment is received. You can cancel up to{" "}
+          <strong>7 days before the day</strong> for a full refund. After that, we&apos;ll move you to a later Setup Day at no
+          cost (once). If we cancel or move a Setup Day, you can choose a full refund or another date.
+        </li>
+        <li>
+          The one-page website built on the day is included in the price. Your domain is registered in your name and you own
+          your content. Hosting after the first free month is optional and covered by separate Lead System Care terms.
+        </li>
+      </ul>
+
       <h2>5. Using the content</h2>
       <ul>
         <li>You may use the templates, prompts and blueprints in your own business.</li>

@@ -22,7 +22,7 @@ export const siteConfig = {
   communityUrl: "", // e.g. WhatsApp Community invite link – hidden when empty
   /** Days after purchase within which a full refund is offered (business decision – confirm). */
   refundWindowDays: 7,
-  legalLastUpdated: "2 December 2026",
+  legalLastUpdated: "6 December 2026",
 };
 
 /**

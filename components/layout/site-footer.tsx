@@ -12,6 +12,16 @@ export function SiteFooter() {
         <nav aria-label="Footer">
           <ul className="space-y-2 text-sm">
             <li>
+              <Link className="hover:underline" href="/workshop">
+                Free workshop
+              </Link>
+            </li>
+            <li>
+              <Link className="hover:underline" href="/setup-day">
+                Setup Day
+              </Link>
+            </li>
+            <li>
               <Link className="hover:underline" href="/courses">
                 Courses
               </Link>
