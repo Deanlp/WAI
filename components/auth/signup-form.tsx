@@ -41,7 +41,7 @@ export function SignupForm({ redirectTo }: { redirectTo: string }) {
     }
     if (data.session) {
       // Email confirmation disabled in Supabase → logged in immediately.
-      toast.success("Account created – let's get you your first lead!");
+      toast.success("Your account is ready. Let's get you your first lead.");
       router.replace(redirectTo);
       router.refresh();
     } else {

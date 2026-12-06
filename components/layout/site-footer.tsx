@@ -7,7 +7,7 @@ export function SiteFooter() {
       <div className="container grid gap-8 py-10 sm:grid-cols-3">
         <div>
           <p className="font-bold">{siteConfig.name}</p>
-          <p className="mt-2 text-sm text-muted-foreground">{siteConfig.tagline}. Text-first, mobile-friendly and data-friendly.</p>
+          <p className="mt-2 text-sm text-muted-foreground">{siteConfig.tagline}.</p>
         </div>
         <nav aria-label="Footer">
           <ul className="space-y-2 text-sm">

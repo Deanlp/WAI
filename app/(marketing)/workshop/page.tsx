@@ -5,19 +5,19 @@ import { EventRegistrationForm } from "@/components/events/event-registration-fo
 import { formatEventDate, upcoming, workshop } from "@/lib/events";
 
 export const metadata: Metadata = {
-  title: "Free live workshop: Catch Every WhatsApp Lead",
+  title: "Free live workshop: follow-ups, quotes and reviews",
   description:
-    "A free 75-minute live online workshop for South African service businesses. Build your WhatsApp follow-ups, quotes and review requests with us – on your phone.",
+    "A free 75-minute online workshop for small service businesses. We set up your follow-up messages, quoting from a photo and Google review requests, and you can ask about your own business.",
 };
 
 // Dates come from lib/events.ts; re-render so past dates drop off.
 export const revalidate = 3600;
 
 const youllBuild = [
-  { title: "Follow-ups that book the job", text: "Ready-to-send messages for 24 hours, 3 days and 7 days after an enquiry." },
-  { title: "Quotes from a photo", text: "Ask for a photo and model number, then let AI draft your quote – you check it before it goes." },
-  { title: "Google reviews on autopilot", text: "Your review link and a message that goes out when a job is done." },
-  { title: "Your AI Rules", text: "What WhatsApp's built-in AI may answer – and what it must never answer." },
+  { title: "Following up", text: "Messages for the day after a quote, three days after, and a week after. Plenty of customers only reply to the second or third one." },
+  { title: "Quoting from a photo", text: "Ask the customer for a photo and the model number, then have AI draft the quote. You check it before it goes out." },
+  { title: "Google reviews", text: "Find your review link and write a short message to send when a job's done." },
+  { title: "WhatsApp's AI", text: "If you've got it, we'll go through what it should answer for you and what it shouldn't." },
 ];
 
 export default function WorkshopPage() {
@@ -29,12 +29,14 @@ export default function WorkshopPage() {
       <section className="bg-gradient-to-br from-[#0b63bf] to-[#084b91] text-white">
         <div className="container py-12 sm:py-16">
           <p className="inline-flex rounded-full bg-white/15 px-3 py-1 text-sm font-semibold">
-            Free · Live online · {workshop.durationMinutes} minutes
+            Free · on {workshop.platform} · {workshop.durationMinutes} minutes
           </p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">{workshop.title}</h1>
+          <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+            Turn more WhatsApp enquiries into booked jobs
+          </h1>
           <p className="mt-4 max-w-2xl text-lg text-white/90 sm:text-xl">
-            Turn WhatsApp enquiries into booked jobs. We build your follow-ups, quotes and review requests together, live – and
-            you can ask about <em>your</em> business.
+            A free live workshop. We set up your follow-up messages, a way to quote from a photo and your Google review
+            request, and you can ask about your own business as we go.
           </p>
         </div>
       </section>
@@ -43,7 +45,7 @@ export default function WorkshopPage() {
         <div className="space-y-10">
           <section aria-labelledby="build-h">
             <h2 id="build-h" className="text-2xl font-bold">
-              What you&apos;ll build
+              What we&apos;ll cover
             </h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
               {youllBuild.map((b) => (
@@ -57,52 +59,53 @@ export default function WorkshopPage() {
 
           <section aria-labelledby="who-h">
             <h2 id="who-h" className="text-2xl font-bold">
-              Who it&apos;s for
+              Who should come
             </h2>
             <p className="mt-3 text-muted-foreground">
-              Owner-run service businesses that get bookings on WhatsApp: plumbers, electricians, appliance repairers, salons,
-              mobile car washes, gardeners and tutors. No tech skills needed.
+              Anyone who gets bookings on WhatsApp: plumbers, electricians, repairers, hairdressers, car washes, gardeners,
+              tutors. You don&apos;t need any tech experience.
             </p>
             <p className="mt-3 text-muted-foreground">
-              Haven&apos;t done the free course yet? That&apos;s fine – but{" "}
+              If you haven&apos;t done the free course, you&apos;re still welcome. It helps to do{" "}
               <Link href="/courses/get-1-lead-this-week" className="font-medium text-primary underline">
                 Get 1 Lead This Week
               </Link>{" "}
-              (under an hour) gets you more out of the workshop.
+              first if you can, though. It takes less than an hour.
             </p>
           </section>
 
           <section aria-labelledby="how-h">
             <h2 id="how-h" className="text-2xl font-bold">
-              How it works
+              What to expect
             </h2>
             <ul className="mt-6 space-y-4 text-muted-foreground">
               <li className="flex gap-3">
                 <Video className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
                 <span>
-                Live on {workshop.platform}. We WhatsApp and email you the link after you register, plus a reminder on the day.
+                It&apos;s on {workshop.platform}. Once you register, I&apos;ll send you the link on WhatsApp and email, and a
+                reminder on the day.
                 </span>
               </li>
               <li className="flex gap-3">
                 <Smartphone className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
                 <span>
-                Join on your phone. Camera optional – keep it off to save data.
+                You can join from your phone. Leave your camera off if you&apos;re watching your data.
                 </span>
               </li>
               <li className="flex gap-3">
                 <Clock className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
                 <span>
-                {workshop.durationMinutes} minutes, including time for your questions.
+                It runs for {workshop.durationMinutes} minutes, with time for questions.
                 </span>
               </li>
               <li className="flex gap-3">
                 <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
                 <span>
-                At the end, we&apos;ll tell you about our in-person{" "}
+                At the end I&apos;ll tell you about the in-person{" "}
                 <Link href="/setup-day" className="font-medium text-primary underline">
                   Setup Day
                 </Link>
-                . No pressure – the workshop is useful on its own.
+                , for anyone who wants help setting everything up. You don&apos;t have to book it.
                 </span>
               </li>
             </ul>
@@ -112,22 +115,22 @@ export default function WorkshopPage() {
         <aside aria-labelledby="register-h" className="h-fit rounded-xl border bg-white p-6 shadow-sm lg:sticky lg:top-24">
           <h2 id="register-h" className="flex items-center gap-2 text-xl font-bold">
             <CalendarDays className="h-5 w-5 text-primary" aria-hidden="true" />
-            {dates.length > 0 ? "Book your free seat" : "Next dates coming soon"}
+            {dates.length > 0 ? "Book a seat" : "No dates yet"}
           </h2>
           <p className="mb-5 mt-1 text-sm text-muted-foreground">
             {dates.length > 0
-              ? "Pick a date – it takes 30 seconds."
-              : "Leave your details and we'll WhatsApp you as soon as the next date is set."}
+              ? "Choose a date and fill in your details."
+              : "Leave your details and I'll WhatsApp you when the next date is set."}
           </p>
           <EventRegistrationForm
             eventType="workshop"
             dateOptions={options}
-            submitLabel={dates.length > 0 ? "Book my free seat" : "Tell me the next date"}
-            successTitle={dates.length > 0 ? "You're booked!" : "You're on the list"}
+            submitLabel={dates.length > 0 ? "Book my seat" : "Let me know"}
+            successTitle={dates.length > 0 ? "You're booked" : "Thanks, I'll be in touch"}
             successText={
               dates.length > 0
-                ? "We'll WhatsApp and email you the joining link, plus a reminder on the day. See you there."
-                : "We'll WhatsApp you as soon as the next workshop date is set."
+                ? "I'll send you the link on WhatsApp and email, and a reminder on the day."
+                : "I'll WhatsApp you as soon as there's a date."
             }
           />
         </aside>

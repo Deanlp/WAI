@@ -22,25 +22,25 @@ const FREE_COURSE = "/courses/get-1-lead-this-week";
 export const revalidate = 3600;
 
 const pain = [
-  "Enquiries come in while you're on a job – and by the time you reply, they've booked someone else.",
-  "You send a quote, hear nothing, and never follow up.",
-  "Happy customers never leave a Google review because you forget to ask.",
+  "A customer messages at 10am. You see it at 4pm. By then they've booked someone else.",
+  "You send a quote and hear nothing back. You mean to follow up, but the week gets away from you.",
+  "The job went well and the customer was happy. Nobody asked for a review, so nobody else knows.",
 ];
 
 const comparison = [
-  { label: "Replies to messages", ai: true, us: true },
-  { label: "Every enquiry captured and sent to you – even mid-job", ai: false, us: true },
-  { label: "Follow-ups that turn quotes into booked jobs", ai: false, us: true },
-  { label: "Rules so the AI never quotes the wrong price", ai: false, us: true },
-  { label: "A one-page website on your own .co.za", ai: false, us: true },
-  { label: "Set up with you, on your phone, in one day", ai: false, us: true },
+  { label: "Answers customer messages", ai: true, us: true },
+  { label: "Every enquiry lands on your phone, even when you're busy", ai: false, us: true },
+  { label: "Follow-up messages after you send a quote", ai: false, us: true },
+  { label: "Limits on what the AI may say about prices", ai: false, us: true },
+  { label: "A one-page website on your own .co.za address", ai: false, us: true },
+  { label: "Someone to set it all up with you", ai: false, us: true },
 ];
 
 const builtForSA = [
-  { icon: Smartphone, title: "Phone-first", text: "Everything works on your phone. No laptop needed." },
-  { icon: Wifi, title: "Data-conscious", text: "Text-first lessons, no autoplay videos. Camera optional in the workshop." },
-  { icon: MessageCircle, title: "WhatsApp-first", text: "Built around how South African customers actually book: WhatsApp and voice notes." },
-  { icon: ShieldCheck, title: "POPIA-aware", text: "Collect only what you need, with the right privacy wording – done for you." },
+  { icon: Smartphone, title: "Works on your phone", text: "You don't need a laptop for any of it." },
+  { icon: Wifi, title: "Easy on data", text: "The lessons are mostly text. Videos are optional, and you can keep your camera off in the live session." },
+  { icon: MessageCircle, title: "WhatsApp first", text: "That's where your customers already are, voice notes and all." },
+  { icon: ShieldCheck, title: "POPIA sorted", text: "We show you how to ask only for the details you need, and give you the privacy wording to use." },
 ];
 
 export default function HomePage() {
@@ -51,20 +51,20 @@ export default function HomePage() {
     {
       step: "1",
       icon: PlayCircle,
-      badge: "Free · Online · Under an hour",
+      badge: "Free · online · under an hour",
       title: "Get 1 Lead This Week",
-      text: "A short online course. Build a free lead form, an AI reply and an instant alert – so you never miss an enquiry again.",
-      cta: { href: FREE_COURSE, label: "Start the free course" },
+      text: "Make a simple enquiry form, a reply that goes out on its own, and an alert on your phone when someone gets in touch. Do it in your own time.",
+      cta: { href: FREE_COURSE, label: "Start the course" },
       variant: "outline" as const,
     },
     {
       step: "2",
       icon: CalendarDays,
-      badge: `Free · Live online · ${workshop.durationMinutes} min`,
+      badge: `Free · on ${workshop.platform} · ${workshop.durationMinutes} minutes`,
       title: workshop.title,
-      text: "Join us live and build your follow-ups, quotes from a photo and Google review requests – and ask about your business.",
-      meta: nextWorkshop ? `Next: ${formatEventDate(nextWorkshop.start)}` : "Next date coming soon",
-      cta: { href: "/workshop", label: "Book a free seat" },
+      text: "We go through follow-up messages, quoting from a photo and asking for reviews. Bring your phone and your questions about your own business.",
+      meta: nextWorkshop ? `Next one: ${formatEventDate(nextWorkshop.start)}` : "Next date to be announced",
+      cta: { href: "/workshop", label: "Book a seat" },
       variant: "default" as const,
       featured: true,
     },
@@ -73,9 +73,9 @@ export default function HomePage() {
       icon: MapPin,
       badge: `In person · ${setupDay.venueArea}`,
       title: "Setup Day",
-      text: "One day, max 10 people. We set up your full WhatsApp lead system on your phone and build your one-page website – live before you leave.",
-      meta: `${formatRand(setupDay.priceZar)}, website included${nextSetupDay ? ` · Next: ${formatEventDate(nextSetupDay.start)}` : ""}`,
-      cta: { href: "/setup-day", label: "See the Setup Day" },
+      text: "Ten people, one day. By the time you leave, it's all working on your phone and you've got a one-page website on your own .co.za address.",
+      meta: `${formatRand(setupDay.priceZar)}, website included${nextSetupDay ? `. Next one: ${formatEventDate(nextSetupDay.start)}` : ""}`,
+      cta: { href: "/setup-day", label: "Find out more" },
       variant: "outline" as const,
     },
   ];
@@ -86,13 +86,15 @@ export default function HomePage() {
       <section className="bg-gradient-to-br from-[#0b63bf] to-[#084b91] text-white">
         <div className="container py-14 sm:py-20">
           <p className="inline-flex rounded-full bg-white/15 px-3 py-1 text-sm font-semibold">
-            For South African service businesses that get bookings on WhatsApp
+            For tradespeople and small service businesses in South Africa
           </p>
           <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-            Stop losing customers in your WhatsApp.
+            Stop losing jobs in your WhatsApp.
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-white/90 sm:text-xl">
-            Start free, learn live, then we set it up with you in a day – website included.
+            I run an appliance repair business in Cape Town. Customers used to message me while I was halfway through a
+            repair, and by the time I answered they&apos;d found someone else. This is the simple setup I use now so that
+            doesn&apos;t happen. You can learn it for free, or I&apos;ll set it up with you.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="bg-white text-[#084b91] hover:bg-white/90">
@@ -106,7 +108,7 @@ export default function HomePage() {
               variant="outline"
               className="border-white/70 bg-transparent text-white hover:bg-white/10 hover:text-white"
             >
-              <Link href="/workshop">Book the free live workshop</Link>
+              <Link href="/workshop">Join a free live workshop</Link>
             </Button>
           </div>
         </div>
@@ -115,7 +117,7 @@ export default function HomePage() {
       {/* The problem */}
       <section className="container py-14" aria-labelledby="pain-heading">
         <h2 id="pain-heading" className="text-2xl font-bold sm:text-3xl">
-          Sound familiar?
+          Where the jobs go
         </h2>
         <ul className="mt-6 grid gap-4 md:grid-cols-3">
           {pain.map((p) => (
@@ -125,7 +127,7 @@ export default function HomePage() {
           ))}
         </ul>
         <p className="mt-6 max-w-2xl text-lg">
-          Every missed message is a missed job. We fix that – in three simple steps.
+          None of this needs expensive software. It needs a few things set up properly on your phone.
         </p>
       </section>
 
@@ -133,10 +135,11 @@ export default function HomePage() {
       <section className="bg-muted/60 py-14" aria-labelledby="path-heading">
         <div className="container">
           <h2 id="path-heading" className="text-2xl font-bold sm:text-3xl">
-            Three steps. Start free.
+            How it works
           </h2>
           <p className="mt-2 max-w-2xl text-muted-foreground">
-            Do as much yourself as you like, then let us set the rest up with you.
+            Start with the free course. If you&apos;d like some help, come to a live workshop. If you&apos;d rather I set it
+            up with you, book a Setup Day.
           </p>
           <ol className="mt-8 grid gap-6 lg:grid-cols-3">
             {steps.map((s) => (
@@ -163,9 +166,9 @@ export default function HomePage() {
             ))}
           </ol>
           <p className="mt-6 text-sm text-muted-foreground">
-            After your Setup Day: <strong className="text-foreground">Lead System Care</strong> keeps your website running, with
-            a 20-minute check-in every month – first month free, then {formatRand(setupDay.careMonthlyZar)}/month. Optional,
-            cancel any time.
+            After the Setup Day, I can host your website for {formatRand(setupDay.careMonthlyZar)} a month. That includes a
+            20-minute call each month to look at how many enquiries came in. The first month is free and you can stop
+            whenever you like.
           </p>
         </div>
       </section>
@@ -173,24 +176,25 @@ export default function HomePage() {
       {/* vs WhatsApp's AI */}
       <section className="container py-14" aria-labelledby="ai-heading">
         <h2 id="ai-heading" className="text-2xl font-bold sm:text-3xl">
-          WhatsApp has AI built in now. Why do I need this?
+          Doesn&apos;t WhatsApp do this now?
         </h2>
         <p className="mt-2 max-w-2xl text-muted-foreground">
-          WhatsApp&apos;s AI can reply to customers. Replying isn&apos;t the same as winning the job.
+          WhatsApp is adding an AI that can answer customers for you. It&apos;s useful, and we&apos;ll help you set it up.
+          But answering a message isn&apos;t the same as getting the job.
         </p>
         <div className="mt-8 overflow-x-auto rounded-xl border">
           <table className="w-full text-left text-sm sm:text-base">
-            <caption className="sr-only">WhatsApp&apos;s built-in AI compared with the MAI lead system</caption>
+            <caption className="sr-only">WhatsApp&apos;s AI on its own compared with our setup</caption>
             <thead className="bg-muted/60 text-xs sm:text-sm">
               <tr>
                 <th scope="col" className="p-3 font-semibold sm:p-4">
                   What you get
                 </th>
                 <th scope="col" className="w-20 p-3 text-center font-semibold sm:w-36 sm:p-4">
-                  WhatsApp AI alone
+                  WhatsApp&apos;s AI on its own
                 </th>
                 <th scope="col" className="w-20 p-3 text-center font-semibold text-primary sm:w-36 sm:p-4">
-                  With MAI
+                  With our setup
                 </th>
               </tr>
             </thead>
@@ -221,11 +225,12 @@ export default function HomePage() {
         <div className="container">
           <h2 id="proof-heading" className="flex items-center gap-2 text-2xl font-bold sm:text-3xl">
             <Users className="hidden h-7 w-7 shrink-0 text-primary sm:block" aria-hidden="true" />
-            Made for the businesses that keep South Africa running
+            Who this is for
           </h2>
           <p className="mt-2 max-w-2xl text-muted-foreground">
-            Plumbers, electricians, appliance repairers, salons, mobile car washes, gardeners and tutors – if customers
-            WhatsApp you to book, this is for you.
+            If customers WhatsApp you to book a job, this is for you. Plumbers, electricians, appliance repairers,
+            hairdressers, car washes, gardeners, tutors. You don&apos;t need to be good with technology. If you can use
+            WhatsApp, you can do this.
           </p>
           {testimonials.length > 0 && (
             <ul className="mt-8 grid gap-4 md:grid-cols-3">
@@ -248,7 +253,7 @@ export default function HomePage() {
       <section className="border-t bg-[#f5f9ff] py-14" aria-labelledby="sa-heading">
         <div className="container">
           <h2 id="sa-heading" className="text-2xl font-bold sm:text-3xl">
-            Built for South Africa 🇿🇦
+            A few things we kept in mind
           </h2>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {builtForSA.map((f) => (
@@ -265,12 +270,12 @@ export default function HomePage() {
       {/* Final CTA */}
       <section className="container py-14 text-center" aria-labelledby="cta-heading">
         <h2 id="cta-heading" className="text-2xl font-bold sm:text-3xl">
-          Catch your next lead this week.
+          Start with the free course
         </h2>
-        <p className="mx-auto mt-2 max-w-xl text-muted-foreground">Free, under an hour, on your phone.</p>
+        <p className="mx-auto mt-2 max-w-xl text-muted-foreground">It takes less than an hour and doesn&apos;t cost anything.</p>
         <Button asChild size="lg" className="mt-6">
           <Link href={FREE_COURSE}>
-            Start the free course <ArrowRight aria-hidden="true" />
+            Start the course <ArrowRight aria-hidden="true" />
           </Link>
         </Button>
       </section>

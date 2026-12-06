@@ -90,7 +90,7 @@ export function EventRegistrationForm({ eventType, dateOptions, submitLabel, suc
         inputMode="tel"
         autoComplete="tel"
         placeholder="082 123 4567"
-        hint={eventType === "workshop" ? "We'll WhatsApp you the link and a reminder." : "We'll WhatsApp you the payment link."}
+        hint={eventType === "workshop" ? "I'll send you the link and a reminder here." : "I'll send you the payment link here."}
         error={errors.whatsapp?.message}
         {...register("whatsapp")}
       />
@@ -106,7 +106,7 @@ export function EventRegistrationForm({ eventType, dateOptions, submitLabel, suc
       <FormField
         id="businessType"
         label="What kind of business?"
-        placeholder="e.g. plumber, salon, mobile car wash"
+        placeholder="e.g. plumber, hairdresser, car wash"
         error={errors.businessType?.message}
         {...register("businessType")}
       />
@@ -143,8 +143,8 @@ export function EventRegistrationForm({ eventType, dateOptions, submitLabel, suc
               {...register("privacyAck")}
             />
             <label htmlFor="privacyAck" className="text-sm text-muted-foreground">
-              We use these details only to run this {eventType === "workshop" ? "workshop" : "Setup Day"} and contact you about
-              it. See our{" "}
+              I understand my details will only be used for this {eventType === "workshop" ? "workshop" : "Setup Day"} and to
+              contact me about it. See the{" "}
               <Link href="/privacy-policy" className="font-medium text-primary underline" target="_blank">
                 Privacy Policy
               </Link>
@@ -165,8 +165,8 @@ export function EventRegistrationForm({ eventType, dateOptions, submitLabel, suc
             {...register("marketingOptIn")}
           />
           <label htmlFor="marketingOptIn" className="text-sm text-muted-foreground">
-            <strong className="text-foreground">Optional:</strong> send me tips and future dates by WhatsApp or email. I can
-            unsubscribe any time.
+            <strong className="text-foreground">Optional:</strong> send me the occasional tip and future dates on WhatsApp or
+            email. I can unsubscribe at any time.
           </label>
         </div>
       </div>

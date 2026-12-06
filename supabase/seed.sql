@@ -210,16 +210,16 @@ select c.id, $mai$should-you-switch-on-whatsapps-ai$mai$, $mai$Lesson 5: Should 
   <p>Meta (the company behind WhatsApp) is adding an AI assistant to the <strong>WhatsApp Business app</strong>. It can learn from your past chats, your catalogue or your website, and reply to customers for you, even while you're on a job.</p>
   <p>It's being switched on for businesses a few at a time, so you may not have it yet. To check, open the WhatsApp Business app, go to <strong>Tools</strong> (sometimes called <em>Business tools</em>) and look for an AI or "business agent" option. If it's not there, update the app and check again next month. Meta has said some features may become part of a paid WhatsApp Business plan, so check what it costs before you rely on it.</p>
 
-  <h3>The AI answers. Your system catches.</h3>
-  <p>WhatsApp's AI is good at replying fast. It doesn't replace what you built in Lessons 2 – 4:</p>
+  <h3>Why you still need your form</h3>
+  <p>WhatsApp's AI is quick at replying. It doesn't replace what you built in Lessons 2 to 4:</p>
   <ul>
     <li><strong>Your form</strong> collects the same details from every customer, so you can quote without ten back-and-forth messages.</li>
     <li><strong>Your notification</strong> makes sure you see every enquiry, even if the AI got the answer wrong or the customer gave up.</li>
     <li><strong>Your list of leads is yours.</strong> If you change phones, tools or numbers, you don't lose your customers.</li>
   </ul>
-  <p>The best setup uses both. The AI replies instantly and sends the customer your form link. Your form and notification make sure the job doesn't slip away.</p>
+  <p>So use both. The AI replies straight away and sends the customer your form link, and your form and alert make sure you actually see the job.</p>
 
-  <h3>What the AI may answer and what it must never answer</h3>
+  <h3>What the AI should and shouldn't answer</h3>
   <div class="two-col">
     <div class="template">
       <h4>✅ Safe for AI to answer</h4>
@@ -311,18 +311,14 @@ select c.id, $mai$test-share-and-your-next-step$mai$, $mai$Lesson 6: Test, share
   </div>
   <ul class="checklist"><li>I've shared my form in at least one place today.</li></ul>
 
-  <h3>Your next step: the free live workshop</h3>
-  <p>You've built the first part of your lead system. In the <strong>free live workshop</strong> (75 minutes, online), we build the next parts together: follow-ups that turn enquiries into booked jobs, quotes from a photo, and asking happy customers for Google reviews. Bring your phone and your questions.</p>
-  <ul>
-    <li>Live and online, every second week. No recording, so you can ask about <em>your</em> business.</li>
-    <li>Free. Join on your phone, data-light (camera optional).</li>
-    <li>Leave with your follow-up messages written and ready to use.</li>
-  </ul>
-  <p><a class="btn" href="/workshop">Book my free workshop seat</a></p>
+  <h3>What next?</h3>
+  <p>Getting the enquiry is half of it. The other half is following up, quoting and getting the review once the job's done. That's what we cover in the <strong>free live workshop</strong>. It's 75 minutes on Google Meet, every second week, and you can ask about your own business as we go.</p>
+  <p>You can join from your phone and keep your camera off. You'll leave with your follow-up messages written and ready to send.</p>
+  <p><a class="btn" href="/workshop">Book a seat at the workshop</a></p>
 
-  <div class="note"><strong>Want it all set up with you, in person?</strong> At the end of the workshop, we'll tell you about our Cape Town <strong>Setup Day</strong>. In one day we set up your full WhatsApp lead system on your phone and build your one-page lead website, live before you leave.</div>
+  <div class="note"><strong>Rather have someone set it up with you?</strong> We also run an in-person <a href="/setup-day">Setup Day</a> in Cape Town. You bring your phone, we set everything up together, and you go home with a one-page website as well.</div>
 
-  <p><strong>Well done!</strong> You've built a working lead system. When your first lead comes in, tell us about it at the workshop.</p>
+  <p><strong>Well done.</strong> Your form is live. When the first enquiry comes in, come and tell us about it at the workshop.</p>
 </div>$mai$, null, null, 6, 4
 from public.courses c where c.slug = $mai$get-1-lead-this-week$mai$
 on conflict (course_id, slug) do update set

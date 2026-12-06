@@ -6,28 +6,29 @@ import { EventRegistrationForm } from "@/components/events/event-registration-fo
 import { formatEventDate, formatRand, setupDay, upcoming } from "@/lib/events";
 
 export const metadata: Metadata = {
-  title: "WhatsApp Lead System Setup Day – Cape Town",
+  title: "Setup Day in Cape Town",
   description:
-    "One in-person day in Cape Town: we set up your full WhatsApp lead system on your phone and build your one-page lead website, live before you leave.",
+    "Spend a day with us in Cape Town and leave with your WhatsApp enquiries, follow-ups and reviews set up on your phone, plus a one-page website.",
 };
 
 export const revalidate = 3600;
 
 const included = [
-  "Your full WhatsApp lead system, set up on your own phone: lead form, AI confirmation message and instant notifications",
-  "Follow-up messages that turn enquiries into booked jobs",
-  "Quotes from a photo, and automatic Google review requests",
-  "Your AI Rules card for WhatsApp's built-in AI",
-  "A one-page lead website – live before you leave, on your own .co.za domain",
-  "Workbook and templates, plus our online courses as a bonus",
-  "A 30-day check-in call to see how many leads came in",
+  "An enquiry form, an automatic reply, and an alert on your phone when someone gets in touch",
+  "Follow-up messages ready to send after every quote",
+  "A way to quote from a customer's photo",
+  "A message that asks happy customers for a Google review",
+  "Clear rules for what WhatsApp's AI may say on your behalf",
+  "A one-page website on your own .co.za address, live before you go home",
+  "The workbook, the templates and all our online courses",
+  "A call 30 days later to see how many enquiries came in",
 ];
 
 export default function SetupDayPage() {
   const dates = upcoming(setupDay.dates);
   const options = dates.map((d) => ({
     value: d.start,
-    label: `${formatEventDate(d.start)}${d.seatsLeft === 0 ? " – full" : d.seatsLeft !== undefined ? ` – ${d.seatsLeft} seats left` : ""}`,
+    label: `${formatEventDate(d.start)}${d.seatsLeft === 0 ? " (full)" : d.seatsLeft !== undefined ? ` (${d.seatsLeft} seats left)` : ""}`,
     disabled: d.seatsLeft === 0,
   }));
   const anyOpen = options.some((o) => !o.disabled);
@@ -37,14 +38,14 @@ export default function SetupDayPage() {
       <section className="bg-gradient-to-br from-[#0b63bf] to-[#084b91] text-white">
         <div className="container py-12 sm:py-16">
           <p className="inline-flex rounded-full bg-white/15 px-3 py-1 text-sm font-semibold">
-            In person · {setupDay.venueArea} · Max {setupDay.maxSeats} people
+            In person · {setupDay.venueArea} · {setupDay.maxSeats} people at most
           </p>
           <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-            One day. Your WhatsApp lead system and website – done.
+            Spend one day with us and leave with it all working
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-white/90 sm:text-xl">
-            Bring your phone. We set it all up with you, step by step, and you walk out with it working – no notes to figure
-            out later.
+            Bring your phone. We set everything up together in the room, including a one-page website. You don&apos;t go
+            home with homework.
           </p>
         </div>
       </section>
@@ -53,7 +54,7 @@ export default function SetupDayPage() {
         <div className="space-y-10">
           <section aria-labelledby="inc-h">
             <h2 id="inc-h" className="text-2xl font-bold">
-              What you leave with
+              What you&apos;ll leave with
             </h2>
             <ul className="mt-6 space-y-3">
               {included.map((i) => (
@@ -72,37 +73,37 @@ export default function SetupDayPage() {
             <div className="rounded-xl border p-5">
               <MapPin className="h-6 w-6 text-primary" aria-hidden="true" />
               <h3 className="mt-3 font-semibold">Where</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{setupDay.venueArea}. Exact venue in your confirmation.</p>
+              <p className="mt-1 text-sm text-muted-foreground">{setupDay.venueArea}. I&apos;ll send the address when you book.</p>
             </div>
             <div className="rounded-xl border p-5">
               <Users className="h-6 w-6 text-primary" aria-hidden="true" />
-              <h3 className="mt-3 font-semibold">Small group</h3>
+              <h3 className="mt-3 font-semibold">How many</h3>
               <p className="mt-1 text-sm text-muted-foreground">
-                Max {setupDay.maxSeats} people, {setupDay.hours}. Tea and lunch included.
+                {setupDay.maxSeats} people at most, {setupDay.hours}. Tea and lunch are included.
               </p>
             </div>
             <div className="rounded-xl border p-5">
               <Globe className="h-6 w-6 text-primary" aria-hidden="true" />
               <h3 className="mt-3 font-semibold">Your website</h3>
               <p className="mt-1 text-sm text-muted-foreground">
-                Built in the afternoon. We send a short form a week before to collect your photos and details.
+                We build it in the afternoon. A week before, I&apos;ll send you a short form for your photos and details.
               </p>
             </div>
           </section>
 
           <section aria-labelledby="care-h" className="rounded-xl border bg-[#f5f9ff] p-6">
             <h2 id="care-h" className="text-xl font-bold">
-              After the day: Lead System Care (optional)
+              After the day: hosting and a monthly check-in (optional)
             </h2>
             <p className="mt-2 text-muted-foreground">
-              Your first month is free. After that, {formatRand(setupDay.careMonthlyZar)}/month keeps your website hosted, secure
-              and backed up, renews your domain, includes 2 small edits a month and a 20-minute check-in every month on how
-              your leads are doing. Month-to-month – cancel any time.
+              Your first month of hosting is free. After that it&apos;s {formatRand(setupDay.careMonthlyZar)} a month. That covers
+              hosting, security, backups, your domain renewal, two small changes a month, and a 20-minute call each month to
+              look at how your enquiries are going. There&apos;s no contract, so you can cancel when you like.
             </p>
             <p className="mt-2 text-sm text-muted-foreground">
-              <strong className="text-foreground">You own your domain and content.</strong> If you don&apos;t continue, we hand
-              over your website files and domain details. The site goes offline at the end of your free month unless you host
-              it elsewhere.
+              <strong className="text-foreground">Your domain and your website belong to you.</strong> If you stop, I&apos;ll
+              send you the files and the domain details. The site goes offline at the end of your free month unless you move
+              it somewhere else.
             </p>
           </section>
 
@@ -112,32 +113,32 @@ export default function SetupDayPage() {
             </h2>
             <Accordion type="single" collapsible className="mt-4">
               <AccordionItem value="ai">
-                <AccordionTrigger>WhatsApp has free AI now. Why pay for this?</AccordionTrigger>
+                <AccordionTrigger>WhatsApp has free AI now. Why would I pay for this?</AccordionTrigger>
                 <AccordionContent>
-                  The AI only replies. We set up the whole system around it – every enquiry captured, follow-ups, quotes, reviews
-                  and a website – and we set rules so the AI never quotes the wrong price. One or two recovered jobs usually
-                  cover the day.
+                  The AI answers messages. It doesn&apos;t follow up on quotes, ask for reviews or build you a website, and left
+                  on its own it might tell a customer the wrong price. We set it up with limits and put everything else around
+                  it. If it gets you one or two extra jobs, it&apos;s paid for itself.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="bring">
-                <AccordionTrigger>What do I need to bring?</AccordionTrigger>
+                <AccordionTrigger>What should I bring?</AccordionTrigger>
                 <AccordionContent>
-                  Your phone (charged, with WhatsApp Business installed), your charger, and a laptop if you have one. Not
-                  essential – everything works on a phone.
+                  Your phone, charged, with WhatsApp Business on it, and your charger. Bring a laptop if you have one, but you
+                  don&apos;t need it.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="pay">
                 <AccordionTrigger>How do I pay?</AccordionTrigger>
                 <AccordionContent>
-                  Reserve your seat with the form. Within one working day we WhatsApp you a secure Payfast payment link (card,
-                  Instant EFT and more). Your seat is confirmed once payment is received.
+                  Fill in the form to hold your seat. Within one working day I&apos;ll WhatsApp you a Payfast link, where you
+                  can pay by card or Instant EFT. Your seat is confirmed when the payment comes through.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="cancel">
                 <AccordionTrigger>What if I can&apos;t make it?</AccordionTrigger>
                 <AccordionContent>
-                  Cancel up to 7 days before the day for a full refund. After that, we&apos;ll move you to a later date at no
-                  cost. See our{" "}
+                  Let me know at least 7 days before and I&apos;ll refund you in full. After that, I&apos;ll move you to a later
+                  date at no extra cost. The details are in our{" "}
                   <Link href="/terms" className="font-medium text-primary underline">
                     Terms
                   </Link>
@@ -145,13 +146,13 @@ export default function SetupDayPage() {
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="not-sure">
-                <AccordionTrigger>Not sure it&apos;s for me?</AccordionTrigger>
+                <AccordionTrigger>I&apos;m not sure it&apos;s for me.</AccordionTrigger>
                 <AccordionContent>
-                  Join the{" "}
+                  Come to a{" "}
                   <Link href="/workshop" className="font-medium text-primary underline">
                     free live workshop
                   </Link>{" "}
-                  first. You&apos;ll build part of the system and see how we work.
+                  first. You&apos;ll see how it works, and you&apos;ll leave with something useful either way.
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
@@ -160,7 +161,7 @@ export default function SetupDayPage() {
 
         <aside aria-labelledby="reserve-h" className="h-fit rounded-xl border bg-white p-6 shadow-sm lg:sticky lg:top-24">
           <h2 id="reserve-h" className="text-xl font-bold">
-            {anyOpen ? "Reserve your seat" : "Next dates coming soon"}
+            {anyOpen ? "Hold your seat" : "No dates yet"}
           </h2>
           <p className="mt-2">
             <span className="text-3xl font-bold">{formatRand(setupDay.priceZar)}</span>
@@ -169,17 +170,17 @@ export default function SetupDayPage() {
             )}
           </p>
           <p className="mb-5 mt-1 text-sm text-muted-foreground">
-            {setupDay.priceNote} Website included. Pay securely with Payfast.
+            {setupDay.priceNote} The website is included. Pay by card or Instant EFT through Payfast.
           </p>
           <EventRegistrationForm
             eventType="setup_day"
             dateOptions={anyOpen ? options : []}
-            submitLabel={anyOpen ? "Reserve my seat" : "Tell me the next date"}
-            successTitle={anyOpen ? "Seat reserved – payment link on its way" : "You're on the list"}
+            submitLabel={anyOpen ? "Hold my seat" : "Let me know"}
+            successTitle={anyOpen ? "Your seat is held" : "Thanks, I'll be in touch"}
             successText={
               anyOpen
-                ? "We'll WhatsApp you a secure Payfast payment link within one working day. Your seat is confirmed once payment is received."
-                : "We'll WhatsApp you as soon as the next Setup Day date is set."
+                ? "I'll WhatsApp you a Payfast payment link within one working day. Your seat is confirmed once you've paid."
+                : "I'll WhatsApp you as soon as there's a date."
             }
           />
         </aside>
