@@ -35,15 +35,15 @@ export default function SetupDayPage() {
 
   return (
     <>
-      <section className="bg-gradient-to-br from-[#0b63bf] to-[#084b91] text-white">
-        <div className="container py-12 sm:py-16">
-          <p className="inline-flex rounded-full bg-white/15 px-3 py-1 text-sm font-semibold">
+      <section>
+        <div className="container pb-4 pt-12 sm:pt-16">
+          <p className="text-sm text-muted-foreground">
             In person · {setupDay.venueArea} · {setupDay.maxSeats} people at most
           </p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+          <h1 className="mt-4 max-w-3xl text-[40px] font-medium leading-[1.05] tracking-[-0.02em] sm:text-6xl sm:tracking-[-0.03em]">
             Spend one day with us and leave with it all working
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-white/90 sm:text-xl">
+          <p className="mt-6 max-w-[38rem] text-lg leading-relaxed text-muted-foreground sm:text-xl">
             Bring your phone. We set everything up together in the room, including a one-page website. You don&apos;t go
             home with homework.
           </p>
@@ -53,7 +53,7 @@ export default function SetupDayPage() {
       <div className="container grid gap-12 py-12 lg:grid-cols-[1fr_420px]">
         <div className="space-y-10">
           <section aria-labelledby="inc-h">
-            <h2 id="inc-h" className="text-2xl font-bold">
+            <h2 id="inc-h" className="text-2xl font-medium tracking-[-0.01em] sm:text-[28px]">
               What you&apos;ll leave with
             </h2>
             <ul className="mt-6 space-y-3">
@@ -70,29 +70,29 @@ export default function SetupDayPage() {
             <h2 id="day-h" className="sr-only">
               The day
             </h2>
-            <div className="rounded-xl border p-5">
+            <div className="rounded-xl border bg-card p-5">
               <MapPin className="h-6 w-6 text-primary" aria-hidden="true" />
-              <h3 className="mt-3 font-semibold">Where</h3>
+              <h3 className="mt-3 font-medium">Where</h3>
               <p className="mt-1 text-sm text-muted-foreground">{setupDay.venueArea}. I&apos;ll send the address when you book.</p>
             </div>
-            <div className="rounded-xl border p-5">
+            <div className="rounded-xl border bg-card p-5">
               <Users className="h-6 w-6 text-primary" aria-hidden="true" />
-              <h3 className="mt-3 font-semibold">How many</h3>
+              <h3 className="mt-3 font-medium">How many</h3>
               <p className="mt-1 text-sm text-muted-foreground">
                 {setupDay.maxSeats} people at most, {setupDay.hours}. Tea and lunch are included.
               </p>
             </div>
-            <div className="rounded-xl border p-5">
+            <div className="rounded-xl border bg-card p-5">
               <Globe className="h-6 w-6 text-primary" aria-hidden="true" />
-              <h3 className="mt-3 font-semibold">Your website</h3>
+              <h3 className="mt-3 font-medium">Your website</h3>
               <p className="mt-1 text-sm text-muted-foreground">
                 We build it in the afternoon. A week before, I&apos;ll send you a short form for your photos and details.
               </p>
             </div>
           </section>
 
-          <section aria-labelledby="care-h" className="rounded-xl border bg-[#f5f9ff] p-6">
-            <h2 id="care-h" className="text-xl font-bold">
+          <section aria-labelledby="care-h" className="rounded-xl border bg-secondary/50 p-6">
+            <h2 id="care-h" className="text-xl font-medium">
               After the day: hosting and a monthly check-in (optional)
             </h2>
             <p className="mt-2 text-muted-foreground">
@@ -108,7 +108,7 @@ export default function SetupDayPage() {
           </section>
 
           <section aria-labelledby="faq-h">
-            <h2 id="faq-h" className="text-2xl font-bold">
+            <h2 id="faq-h" className="text-2xl font-medium tracking-[-0.01em] sm:text-[28px]">
               Questions
             </h2>
             <Accordion type="single" collapsible className="mt-4">
@@ -159,12 +159,12 @@ export default function SetupDayPage() {
           </section>
         </div>
 
-        <aside aria-labelledby="reserve-h" className="h-fit rounded-xl border bg-white p-6 shadow-sm lg:sticky lg:top-24">
-          <h2 id="reserve-h" className="text-xl font-bold">
+        <aside aria-labelledby="reserve-h" className="h-fit rounded-xl border bg-card p-6 shadow-[0_8px_24px_rgba(31,27,22,0.06)] lg:sticky lg:top-24">
+          <h2 id="reserve-h" className="text-xl font-medium">
             {anyOpen ? "Hold your seat" : "No dates yet"}
           </h2>
           <p className="mt-2">
-            <span className="text-3xl font-bold">{formatRand(setupDay.priceZar)}</span>
+            <span className="text-3xl font-medium tabular">{formatRand(setupDay.priceZar)}</span>
             {setupDay.regularPriceZar && setupDay.regularPriceZar > setupDay.priceZar && (
               <span className="ml-2 text-muted-foreground line-through">{formatRand(setupDay.regularPriceZar)}</span>
             )}

@@ -2653,7 +2653,7 @@ select c.id, $mai$10-everyday-tasks-for-less-data$mai$, $mai$Lesson 5: 10 everyd
   <h3>Next steps</h3>
   <div class="two-col">
     <div class="card upsell"><h3>Get 1 Lead This Week – Free</h3><p>Build a free lead form and get your first lead with AI.</p></div>
-    <div class="card upsell"><h3>AI for WhatsApp Messages (Everyday) – R399</h3><p>Polite, quick replies for every situation – and save hours a week.</p></div>
+    <div class="card upsell"><h3>Write Better WhatsApp Messages with AI – R399</h3><p>Polite, quick replies for every situation – and save hours a week.</p></div>
   </div>
 </div>$mai$, null, null, 5, 12
 from public.courses c where c.slug = $mai$ai-on-a-data-budget$mai$
@@ -3095,10 +3095,10 @@ on conflict (course_id, slug) do update set
   "order" = excluded."order", duration_minutes = excluded.duration_minutes;
 
 -- ---------------------------------------------------------------------
--- Course: AI for WhatsApp Messages (Everyday) (R399)
+-- Course: Write Better WhatsApp Messages with AI (R399)
 -- ---------------------------------------------------------------------
 insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
-values ($mai$ai-for-whatsapp-messages$mai$, $mai$AI for WhatsApp Messages (Everyday)$mai$, $mai$The right words, in seconds$mai$, $mai$Use AI to write polite replies, refusals, reminders, group announcements and translations on WhatsApp – and save hours every week.$mai$, $mai$<div class="card">
+values ($mai$ai-for-whatsapp-messages$mai$, $mai$Write Better WhatsApp Messages with AI$mai$, $mai$The right words, in seconds$mai$, $mai$Use AI to write polite replies, refusals, reminders, group announcements and translations on WhatsApp – and save hours every week.$mai$, $mai$<div class="card">
   <span class="badge">Course overview</span>
   <h2>What you'll achieve</h2>
   <p>How many WhatsApps do you type a day? This course shows you how to use AI to write the tricky ones – polite no's, payment reminders, apologies, group announcements, messages in another language – in seconds, so you sound calm and professional even on a hectic day.</p>
@@ -3501,7 +3501,7 @@ select c.id, $mai$simple-records-and-next-steps$mai$, $mai$Lesson 4: Simple reco
   <h3>Next steps</h3>
   <div class="two-col">
     <div class="card upsell"><h3>AI on a Data Budget – Free</h3><p>Use AI every day without wasting data.</p></div>
-    <div class="card upsell"><h3>AI for WhatsApp Messages (Everyday) – R399</h3><p>Polite replies, reminders and announcements in seconds.</p></div>
+    <div class="card upsell"><h3>Write Better WhatsApp Messages with AI – R399</h3><p>Polite replies, reminders and announcements in seconds.</p></div>
   </div>
 </div>$mai$, null, null, 4, 12
 from public.courses c where c.slug = $mai$ai-for-spaza-shops-and-micro-businesses$mai$

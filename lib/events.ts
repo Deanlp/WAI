@@ -18,7 +18,7 @@ export type EventDate = {
 };
 
 export const workshop = {
-  title: "Free live workshop",
+  title: "Catch Every WhatsApp Lead",
   durationMinutes: 75,
   /** e.g. "Google Meet" or "Zoom". The link is sent after registration. */
   platform: "Google Meet",
@@ -33,7 +33,7 @@ export const setupDay = {
   priceZar: 1950,
   /** Shown struck-through next to the price while the founding price applies. Set null to hide. */
   regularPriceZar: 3450 as number | null,
-  priceNote: "Introductory price for our first groups. In return, we'd ask you for an honest review afterwards.",
+  priceNote: "Founding-group price, in exchange for an honest testimonial after the day.",
   hours: "09:00 – 16:00",
   maxSeats: 10,
   /** Suburb only until booked; the exact address goes in the confirmation. */

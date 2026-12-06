@@ -131,13 +131,13 @@ export function EventRegistrationForm({ eventType, dateOptions, submitLabel, suc
         <input id="website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
       </div>
 
-      <div className="space-y-3 rounded-lg border bg-muted/40 p-4">
+      <div className="space-y-3 rounded-lg border bg-secondary/50 p-4">
         <div className="space-y-1.5">
           <div className="flex items-start gap-3">
             <input
               id="privacyAck"
               type="checkbox"
-              className="mt-1 h-5 w-5 shrink-0 rounded border-input accent-[#0b63bf]"
+              className="mt-1 h-5 w-5 shrink-0 rounded border-input accent-primary"
               aria-invalid={errors.privacyAck ? true : undefined}
               aria-describedby={errors.privacyAck ? "privacyAck-error" : undefined}
               {...register("privacyAck")}
@@ -161,7 +161,7 @@ export function EventRegistrationForm({ eventType, dateOptions, submitLabel, suc
           <input
             id="marketingOptIn"
             type="checkbox"
-            className="mt-1 h-5 w-5 shrink-0 rounded border-input accent-[#0b63bf]"
+            className="mt-1 h-5 w-5 shrink-0 rounded border-input accent-primary"
             {...register("marketingOptIn")}
           />
           <label htmlFor="marketingOptIn" className="text-sm text-muted-foreground">

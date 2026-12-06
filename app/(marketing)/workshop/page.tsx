@@ -26,15 +26,15 @@ export default function WorkshopPage() {
 
   return (
     <>
-      <section className="bg-gradient-to-br from-[#0b63bf] to-[#084b91] text-white">
-        <div className="container py-12 sm:py-16">
-          <p className="inline-flex rounded-full bg-white/15 px-3 py-1 text-sm font-semibold">
+      <section>
+        <div className="container pb-4 pt-12 sm:pt-16">
+          <p className="text-sm text-muted-foreground">
             Free · on {workshop.platform} · {workshop.durationMinutes} minutes
           </p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+          <h1 className="mt-4 max-w-3xl text-[40px] font-medium leading-[1.05] tracking-[-0.02em] sm:text-6xl sm:tracking-[-0.03em]">
             Turn more WhatsApp enquiries into booked jobs
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-white/90 sm:text-xl">
+          <p className="mt-6 max-w-[38rem] text-lg leading-relaxed text-muted-foreground sm:text-xl">
             A free live workshop. We set up your follow-up messages, a way to quote from a photo and your Google review
             request, and you can ask about your own business as we go.
           </p>
@@ -44,13 +44,13 @@ export default function WorkshopPage() {
       <div className="container grid gap-12 py-12 lg:grid-cols-[1fr_420px]">
         <div className="space-y-10">
           <section aria-labelledby="build-h">
-            <h2 id="build-h" className="text-2xl font-bold">
+            <h2 id="build-h" className="text-2xl font-medium tracking-[-0.01em] sm:text-[28px]">
               What we&apos;ll cover
             </h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
               {youllBuild.map((b) => (
-                <li key={b.title} className="rounded-xl border p-5">
-                  <h3 className="font-semibold">{b.title}</h3>
+                <li key={b.title} className="rounded-xl border bg-card p-5">
+                  <h3 className="font-medium">{b.title}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{b.text}</p>
                 </li>
               ))}
@@ -58,7 +58,7 @@ export default function WorkshopPage() {
           </section>
 
           <section aria-labelledby="who-h">
-            <h2 id="who-h" className="text-2xl font-bold">
+            <h2 id="who-h" className="text-2xl font-medium tracking-[-0.01em] sm:text-[28px]">
               Who should come
             </h2>
             <p className="mt-3 text-muted-foreground">
@@ -75,7 +75,7 @@ export default function WorkshopPage() {
           </section>
 
           <section aria-labelledby="how-h">
-            <h2 id="how-h" className="text-2xl font-bold">
+            <h2 id="how-h" className="text-2xl font-medium tracking-[-0.01em] sm:text-[28px]">
               What to expect
             </h2>
             <ul className="mt-6 space-y-4 text-muted-foreground">
@@ -112,8 +112,8 @@ export default function WorkshopPage() {
           </section>
         </div>
 
-        <aside aria-labelledby="register-h" className="h-fit rounded-xl border bg-white p-6 shadow-sm lg:sticky lg:top-24">
-          <h2 id="register-h" className="flex items-center gap-2 text-xl font-bold">
+        <aside aria-labelledby="register-h" className="h-fit rounded-xl border bg-card p-6 shadow-[0_8px_24px_rgba(31,27,22,0.06)] lg:sticky lg:top-24">
+          <h2 id="register-h" className="flex items-center gap-2 text-xl font-medium">
             <CalendarDays className="h-5 w-5 text-primary" aria-hidden="true" />
             {dates.length > 0 ? "Book a seat" : "No dates yet"}
           </h2>
