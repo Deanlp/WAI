@@ -298,9 +298,9 @@ on conflict (course_id, slug) do update set
 
 -- Lesson 6: Test, share & your next step  (optional video to record: L6_test_share_next.mp4)
 insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
-select c.id, $mai$test-share-and-your-next-step$mai$, $mai$Lesson 6: Test, share & your next step$mai$, $mai$Do a final live test, share your form with a ready-to-paste caption, and choose your next step.$mai$, $mai$<div class="card" id="lesson-6">
+select c.id, $mai$test-share-and-your-next-step$mai$, $mai$Lesson 6: Test, share & your next step$mai$, $mai$Do a final live test, share your form with a ready-to-paste caption, and book your seat at the free live workshop.$mai$, $mai$<div class="card" id="lesson-6">
   <h2>Lesson 6: Test, share &amp; your next step</h2>
-  <p><strong>Time:</strong> 2.5 – 4 minutes | <strong>Outcome:</strong> Shared form + clear next steps</p>
+  <p><strong>Time:</strong> 3 – 4 minutes | <strong>Outcome:</strong> Shared form + your seat at the free live workshop</p>
   <h3>Test live</h3>
   <ul class="checklist"><li>Submit your form on your phone with real details.</li><li>Confirm you receive the email notification.</li></ul>
   <h3>Share your form</h3>
@@ -310,26 +310,19 @@ select c.id, $mai$test-share-and-your-next-step$mai$, $mai$Lesson 6: Test, share
     <p>Share in: WhatsApp Status, Facebook Group, Google Business Profile, or send to a past customer.</p>
   </div>
   <ul class="checklist"><li>I've shared my form in at least one place today.</li></ul>
-  <h3>Your next steps</h3>
-  <div class="two-col">
-    <div class="card upsell">
-      <h3>Website + Hosting – R500 p/m</h3>
-      <p>Host your lead page (or full website) properly. Includes SSL, backups, updates and peace of mind – perfect if you don't want to worry about tech.</p>
-    </div>
-    <div class="card upsell">
-      <h3>Custom Automation – R2 500 – R7 500</h3>
-      <p>Want to add leads to Google Sheets, send an automatic WhatsApp reply or connect to your quote system? We'll build it for you.</p>
-    </div>
-    <div class="card upsell">
-      <h3>Extended Digital Course – R799 once-off</h3>
-      <p>Learn to build more automations yourself (quotes, bookings, follow-ups, more Make scenarios).</p>
-    </div>
-    <div class="card upsell">
-      <h3>Free Community</h3>
-      <p>Share your win, ask questions, get feedback and celebrate your first lead with others on the same journey.</p>
-    </div>
-  </div>
-  <p><strong>Well done!</strong> You've built a working lead system. Head to the community and let us know when you get your first lead.</p>
+
+  <h3>Your next step: the free live workshop</h3>
+  <p>You've built the first part of your lead system. In the <strong>free live workshop</strong> (75 minutes, online), we build the next parts together: follow-ups that turn enquiries into booked jobs, quotes from a photo, and asking happy customers for Google reviews. Bring your phone and your questions.</p>
+  <ul>
+    <li>Live and online, every second week. No recording, so you can ask about <em>your</em> business.</li>
+    <li>Free. Join on your phone, data-light (camera optional).</li>
+    <li>Leave with your follow-up messages written and ready to use.</li>
+  </ul>
+  <p><a class="btn" href="/workshop">Book my free workshop seat</a></p>
+
+  <div class="note"><strong>Want it all set up with you, in person?</strong> At the end of the workshop, we'll tell you about our Cape Town <strong>Setup Day</strong>. In one day we set up your full WhatsApp lead system on your phone and build your one-page lead website, live before you leave.</div>
+
+  <p><strong>Well done!</strong> You've built a working lead system. When your first lead comes in, tell us about it at the workshop.</p>
 </div>$mai$, null, null, 6, 4
 from public.courses c where c.slug = $mai$get-1-lead-this-week$mai$
 on conflict (course_id, slug) do update set
