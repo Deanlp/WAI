@@ -2,172 +2,154 @@
 type: research
 area: MAI Academy / website
 source: kaggle.com (Learn, course, lesson, competitions and home pages)
+compared_against: main @ c36af84 ("Merge main into the new-offer branch")
 date: 2026-12-08
 status: proposal
 ---
 
 # MAI Academy: improvements based on Kaggle
 
+> **Baseline:** this review is against `main` as of commit `c36af84`. That version has the new offer (free course → free workshop → Setup Day), the first-person homepage and the course catalogue grouped by problem (`lib/courses/catalogue.ts`). An earlier draft of this file reviewed an older branch. Every recommendation below has been checked against `main`.
+
 ## What was compared
 
-| Kaggle page | MAI equivalent |
+| Kaggle page | MAI equivalent on `main` |
 |---|---|
-| `/learn` (catalogue of guides and courses) | `/courses` and the course grid on `/` |
+| `/learn` (catalogue) | `/courses` (grouped by problem path) |
 | `/learn/python` (course overview) | `/courses/[courseSlug]` |
 | `/code/colinmorris/hello-python` (lesson) | `/courses/[courseSlug]/lessons/[lessonSlug]` |
-| `/competitions` (category tiles + sections) | No equivalent yet (catalogue grouping) |
-| `/` (home hero, "Kaggle is for…") | `/` hero |
+| `/competitions` (category tiles, dated items) | `/courses` path nav, `/workshop`, `/setup-day` |
+| `/` (home) | `/` |
 
-Kaggle is useful mostly for **how it organises a growing catalogue and moves a learner through a sequence**. Its look (left sidebar, grey/yellow palette, large illustrations) suits a multi-product data science platform. Copying it would hurt MAI's data-light, phone-first positioning. Adopt the patterns, not the styling.
+Kaggle is useful as a reference for **how it moves a learner through a sequence and how it presents dated events**. Its look (left sidebar, large illustrations) suits a big multi-product platform. It doesn't fit MAI's phone-first, data-light positioning.
+
+## Already done on `main` (no action needed)
+
+| Kaggle pattern | Where `main` already has it |
+|---|---|
+| Category grouping of the catalogue | `coursePaths` in `lib/courses/catalogue.ts`, with "For your business" and "For you personally" shelves |
+| Short "who it's for" line on each item | `bestFor` on cards and the course page |
+| Category in the breadcrumb | Course page breadcrumb includes the path |
+| Home page that doesn't list the whole catalogue | The home page now shows the three-step offer, not 16 cards |
+| A clear next step after the entry course | Lesson 6 of the free course points to `/workshop` and `/setup-day` |
 
 ## Priority summary
 
-| # | Change | Why it matters | Effort | Priority |
-|---|---|---|---|---|
-| 1 | Group the catalogue into categories with filter chips | 16 courses in one flat grid is too much on a phone | M | **High** |
-| 2 | Show 3–6 featured courses on the home page, not all 16 | The home page is currently a very long scroll on mobile | S | **High** |
-| 3 | "Builds on / Next course" learning paths | Turns the free course into a route to paid courses | S–M | **High** |
-| 4 | Compact syllabus rows and a "time to go" progress header | The syllabus is hidden below notices, and every lesson sits in its own card | S | **High** |
-| 5 | In-lesson table of contents and a "Course step X of Y" switcher | Long text lessons are hard to navigate on a phone | M | Medium |
-| 6 | Certificate of completion | Strong motivation to finish and easy to share on WhatsApp or LinkedIn | M | Medium |
-| 7 | "MAI is for…" rotating hero linked to trade courses | Lets each trade see itself on the page and go to its course | S | Medium |
-| 8 | Per-course icon tile (SVG) on cards | Visual scanning without heavy images | S | Medium |
-| 9 | Progress bars on catalogue cards when logged in | Kaggle shows progress everywhere. MAI only shows "Continue". | S | Medium |
-| 10 | Per-course discussion / community link | Kaggle has a Discussions tab on every course | S (link) – L (forum) | Low |
-| 11 | Course search | Only needed once the catalogue passes about 25 courses. Chips come first. | M | Low |
+The strategy on `main` (`docs/strategy/council-review-2026-12.md`) says the free course feeds the free workshop, and the workshop feeds the Setup Day. Recommendations are ranked by how much they help **that** path. Paid online courses come second.
 
-S = under half a day, M = 1–2 days, L = a week or more.
+| # | Change | Why it matters for the new offer | Effort | Priority |
+|---|---|---|---|---|
+| 1 | End-of-course card that offers the workshop / Setup Day (not just "Course complete 🎉") | The finish moment is your best chance to convert, and right now it's only a toast and a link back to the course page | S | **High** |
+| 2 | Dashboard: replace "Take it further" (a list of every paid course with Buy buttons) with the next workshop date and the Setup Day | The dashboard currently pushes the 13 paid courses the strategy has moved away from | S | **High** |
+| 3 | Course page: compact syllabus near the top, "time to go", fact column | The free course is the funnel entry. Its overview page should get people into lesson 1 quickly. | S | **High** |
+| 4 | Lesson page: "On this page" contents, a "Lesson 2 of 6 ▾" switcher on mobile, a standard "Your turn" block | Keeps people moving through text lessons on a phone | M | Medium |
+| 5 | Event cards like Kaggle's competition cards: status chip, seats left, add to calendar | Workshop attendance is the weak link in the funnel numbers | S–M | Medium |
+| 6 | Per-lesson "Ask this at the workshop" question box | Kaggle's Discussions tab, but feeding the workshop instead of a forum | M | Medium |
+| 7 | Course cards: fix duplicate buttons, add progress bars, drop the "Once-off" badge | Small fixes that are still on `main` | S | Medium |
+| 8 | `/courses`: path tiles with an icon and the problem quote, instead of a plain row of text links | Makes the paths easy to scan, like Kaggle's category tiles | S | Low |
+| 9 | Named owner (name + photo) on course, workshop and Setup Day pages | The home page now says "I run an appliance repair business" but never gives a name | S | Low (but cheap) |
+
+S = under half a day, M = 1–2 days.
 
 ---
 
-## 1. Catalogue categories and filter chips (High)
+## 1. End-of-course next step (High)
 
-**Kaggle:** `/competitions` opens with a row of category tiles: title, one-line description and icon ("Getting Started – Approachable ML fundamentals", "Featured – Premier challenges"). Below them are sections that each show four items and a **See all** link. `/learn` splits content into *Guides* and *Courses*, with a list/grid toggle.
+**Kaggle:** every course page lists **"Preparation for: …"**, so finishing a course always points somewhere.
 
-**MAI today:** `app/(courses)/courses/page.tsx` renders all 16 courses in one grid, ordered by `order`. You can't tell at a glance which course is for a salon owner and which is for someone looking for a job.
+**`main` today:** when the last lesson is marked complete, `components/lesson/mark-complete-button.tsx` shows a "Course complete – well done! 🎉" toast and a link back to the course page. The workshop invitation exists only inside the lesson 6 HTML, so a learner who scrolls straight to *Mark as complete* misses it.
 
-**Proposal:** add a `category` column to `courses` and group the courses as below:
+**Proposal:** when `nextHref` is null, have `MarkCompleteButton` (or the lesson page) render a completion card:
+- **Free course:** "Your form is live. Next: the free workshop on *{next date from `lib/events.ts`}*." Add a **Book a seat** button and a secondary link to the Setup Day.
+- **Paid course:** "Next in *{path title}*: *{next course in the same path}*". The path order already exists in `coursePlacement`, so no schema change is needed.
 
-| Category | Courses |
-|---|---|
-| Start free | Get 1 Lead This Week, AI on a Data Budget, AI for Spaza Shops |
-| Get more customers | Get More Leads, Google Business Profile, Reviews & Reputation, WhatsApp Business |
-| Save time & get paid | Automate & Save Hours, Quotes & Proposals, Follow-ups that Get Paid |
-| By trade | Salons, Plumbers & Electricians, Tutors, Spaza Shops |
-| Personal & side income | CV & Job Hunt, Digital Products, WhatsApp Messages (Everyday) |
+## 2. Dashboard follows the funnel (High)
 
-- Put a horizontally scrollable chip row at the top of `/courses` and keep the selected chip in the URL (`?c=by-trade`) so a filtered link can be shared on WhatsApp.
-- Without a filter, show one section per category with up to 3 cards and a "See all" link.
-- A course can sit in more than one group (Spaza Shops is both free and by trade). Use a `text[]` column or a join table instead of a single value.
+**`main` today:** `app/(dashboard)/dashboard/page.tsx` → "Take it further" lists every paid course the learner doesn't own, each with **Buy for R…**. The home page and the header no longer promote paid courses, so the dashboard is now the one place that does, and it does it the most.
 
-**Files:** new migration, `supabase/seed.sql`, `lib/courses/queries.ts` (`CourseSummary`), `app/(courses)/courses/page.tsx`, a new `components/course/category-chips.tsx` (client component, URL state only).
+**Proposal:** replace that section with:
+1. **Next free workshop:** date, "Book a seat" (or "You're booked" if the email matches an `event_registrations` row).
+2. **Setup Day:** next date and seats left, plus a link.
+3. Optionally, **one** paid course: the next one in the path of the course the learner just finished, not all 13.
 
-## 2. Slim down the home page catalogue (High)
+## 3. Course overview page (High)
 
-`app/(marketing)/page.tsx` renders **every** course under "Courses". On a 390 px phone that is 16 tall cards with two buttons each, before the visitor reaches social proof or "Built for SA". Kaggle's home and Learn pages show a few items and link to the rest.
+**Kaggle** (`/learn/python`): title, one-line promise, **Begin Course**, a progress bar with **"5 hours to go"**, then a compact numbered lesson table. A short fact column on the right shows *Hours*, *Cost* and *Instructor*.
 
-**Proposal:** show the free course plus 2–5 featured paid courses (add `is_featured` or reuse `order`), then a "Browse all 16 courses →" link. It's quicker to do this right after #1, but it can ship on its own.
-
-## 3. Learning paths: "Builds on" / "Next step" (High)
-
-**Kaggle:** the course page sidebar lists **Builds on: Intro to Programming** and **Preparation for: Intro to ML, Pandas, SQL…**. Each course points to the next one.
-
-**MAI today:** a learner who finishes *Get 1 Lead This Week* sees `MarkCompleteButton` and is sent back to the course page. Nothing suggests the paid next step. The dashboard's "Take it further" list is unordered.
+**`main` today** (`app/(courses)/courses/[courseSlug]/page.tsx`): the header with "Best for" is good. After it come `DataFriendlyNotice`, then the full `overview_html`, and only then "What's inside", with each lesson in its own `Card`. On a phone the syllabus is several screens down.
 
 **Proposal:**
-- Add `prerequisite_slugs text[]` and `next_slugs text[]` to `courses`, or a `course_links` table.
-- Course page sidebar: "Builds on" and "Good next step" links.
-- **Last lesson of a course:** replace the plain completion state with a card that recommends the next course, with price and "Buy now". This is the most valuable sales moment on the site, and right now it shows nothing.
-- Dashboard: order "Take it further" by the recommended path of the courses the learner has completed.
+- Move "What's inside" above `overview_html`, or collapse the overview into an "About this course" accordion.
+- Show lessons as numbered rows with dividers (number, title, summary, minutes, tick or lock).
+- Under the CTA, show **"About 40 min to go"**, calculated from the `duration_minutes` of lessons not yet done.
+- Sidebar facts: *Time*, *Cost*, *You'll finish with* (`outcome`), *Made by* (see #9), *Works on* ("Any phone with WhatsApp").
 
-Suggested paths: *Get 1 Lead* → *Get More Leads* → *Follow-ups that Get Paid* → *Automate & Save Hours*. *AI on a Data Budget* → *WhatsApp Messages (Everyday)* → *WhatsApp Business*.
+## 4. Lesson page navigation (Medium)
 
-## 4. Course overview page (High)
-
-**Kaggle** (`/learn/python`): title, one-line promise, **Begin Course** button, a progress bar with **"5 hours to go"**, then a compact numbered lesson table. On the right is a short fact column: *Hours to earn certificate*, *Cost*, *Instructor*.
-
-**MAI today** (`app/(courses)/courses/[courseSlug]/page.tsx`): the header is good, but before the syllabus comes the `DataFriendlyNotice`, then the full `overview_html`, and only then "What's inside". Each lesson is a separate `Card`, which looks heavy and pushes the syllabus off the first screen on mobile.
+**Kaggle lesson:** a header card shows **"Course step 1 of 7 ▾"** (a dropdown to jump to any lesson). A sticky **Table of Contents** on the right highlights the current heading. Each lesson ends with **"Your Turn"**.
 
 **Proposal:**
-- Move the syllabus above `overview_html`, or collapse the overview into an accordion ("About this course").
-- Render lessons as numbered rows with dividers (number, title, summary, minutes, tick or lock) instead of a card per lesson.
-- Under the CTA, show **"About 1 h 40 min to go"**, calculated from incomplete `duration_minutes`. This makes "finish it this week" feel doable.
-- Add a fact list to the sidebar card: *Time*, *Cost* ("R699 once-off, lifetime access"), *You'll walk away with* (`outcome`), *Made by* (a named person with a photo builds trust, see risks below), *Works on* ("Any phone with WhatsApp").
+- Build an "On this page" list from the `<h2>`/`<h3>` elements in `content_html` on the server. Show it sticky at `xl` and collapsible on mobile.
+- On mobile, replace the `MobileLessonList` accordion with a compact **"Lesson 2 of 6 ▾"** bar that opens the existing `Sheet` component.
+- The lessons already use `ul.checklist`. Style the last checklist as a visible **"Your turn"** block so the action steps stand out from the reading.
 
-## 5. Lesson page navigation (Medium)
+## 5. Event presentation (Medium)
 
-**Kaggle lesson:** a header card shows **"Learn Tutorial · Python"** and **"Course step 1 of 7 ▾"** (a dropdown to jump to any lesson). The right column has a **Table of Contents** that highlights the current heading as you scroll. Each lesson ends with **"Your Turn"**, which leads to a hands-on exercise.
+**Kaggle `/competitions`:** every item shows its status at a glance ("16h ago", "15d to go", number of teams).
 
-**MAI today:** desktop has a good sidebar. On mobile, `MobileLessonList` is an accordion above the content. Text-first lessons have no in-page navigation.
+**`main` today:** the home page shows "Next one: {date}". `/workshop` and `/setup-day` have a date dropdown in the registration form.
 
 **Proposal:**
-- Generate a ToC from the `<h2>` elements in `content_html` on the server (add `id`s while sanitising). Show it sticky on the right at `xl`, and as a collapsible "On this page" on mobile.
-- On mobile, replace the accordion with a compact **"Lesson 2 of 6 ▾"** bar that opens the `Sheet` component (already in `components/ui/sheet.tsx`).
-- Standardise a **"Your turn"** block at the end of every lesson, with a concrete task ("Send this message to 3 past customers today"). If you want stronger completion data, link it to the *Mark complete* button with a check-off ("I did it").
+- Above each form, list the upcoming dates as small cards with a status chip ("This Tuesday", "In 9 days") and, for the Setup Day, **"{n} of 10 seats left"** (`seatsLeft` already exists in `lib/events.ts`).
+- After registering, offer **Add to calendar**. An `.ics` download is enough, with no Google API. Calendar reminders help with the 35–50% attendance rate the council review flags.
 
-## 6. Certificate of completion (Medium)
+## 6. Questions that feed the workshop (Medium)
 
-Kaggle shows "Hours to earn certificate" on every course. Certificates are a proven reason to finish, and a learner who posts one on WhatsApp Status or LinkedIn gives MAI free marketing.
+**Kaggle:** every course has a **Discussions** tab.
 
-**Proposal:** a server-generated PDF or a shareable `/certificates/[id]` page, issued when `percent === 100`, with name, course, date and a verification ID.
+A forum is too much for MAI right now, and a WhatsApp group shares members' phone numbers with each other (POPIA). A better fit: add an **"Ask this at the next workshop"** box at the end of each free-course lesson. It saves the question against the user (a new table, or a column on `event_registrations`), and the answer is "bring it to the workshop". This gives people a reason to register, and you know the questions in advance.
 
-> ⚠️ **Compliance:** call it a *Certificate of Completion*, not a qualification. MAI courses are not SAQA/NQF-accredited. Wording such as "certified" or "accredited" risks a misleading-representation complaint under the Consumer Protection Act, s41. Use the name from `profiles.full_name` only with the learner's consent to show it publicly (POPIA s11).
+> ⚠️ Mention in the privacy policy that questions may be discussed (without names) in the live workshop.
 
-## 7. "MAI is for…" hero (Medium)
+## 7. Course card fixes (Medium)
 
-**Kaggle's** home hero rotates its audience: *"Kaggle is for Solution Seekers / Benchmark Climbers / AI Practitioners…"*.
+Still present in `components/course/course-card.tsx` on `main`:
+- For free courses, **"View course" and "Start free" link to the same URL.** Point "Start free" at lesson 1, or at signup with a redirect, as the course page already does.
+- **"Once-off" badge** on every paid card repeats the price. Replace it with the path name, or remove it.
+- **No progress shown.** `/courses` already loads enrolments. Also load `user_progress` and show a thin bar with "3 of 6 done".
+- **"lessons" vs "modules"**: free courses say lessons and paid courses say modules. Pick one.
 
-The MAI hero speaks to everyone with one message ("Stop losing leads in your WhatsApp DMs"), and the trade-specific courses aren't visible from it. A light, CSS-only rotation such as *"MAI is for **plumbers** / **salons** / **tutors** / **spaza shops**"*, with each word linking to its trade course, would:
-- let each visitor see their own trade in the first line,
-- give the trade courses a route from the home page,
-- cost almost no data (no JavaScript, no images). Respect `prefers-reduced-motion` and show a static list in that case.
+## 8. Path tiles on `/courses` (Low)
 
-Keep the free-course button as the main CTA. Don't add a "Trusted by" logo strip like Kaggle's until you have real, permissioned client logos (the same rule as `testimonials` in `lib/site-config.ts`).
+**Kaggle:** category tiles show a title, a one-line description and an icon.
 
-## 8. Per-course icon tiles (Medium)
+**`main` today:** the path nav is a row of small underlined text links. Turn them into a horizontally scrollable row of tiles that show the `problem` quote ("Messages get missed when I'm on a job") and a lucide icon. The customer's own words are the strongest copy on the page, and right now they only appear inside each section.
 
-Kaggle's Learn cards each have a small soft-coloured square with a line icon (rocket, robot, globe), so the grid is easy to scan without photos. MAI cards are text only, and `cover_image_url` is unused.
+## 9. Name the person (Low, but cheap)
 
-**Proposal:** add an `icon` field (a lucide icon name) and a tint per category. Render a 40 px tile at the top right of `CourseCard`. This uses no image bytes and keeps the "no heavy images" promise on the home page.
-
-## 9. Progress on catalogue cards (Medium)
-
-When logged in, show a thin progress bar and "3 of 6 done" on `CourseCard` (the `/courses` page already fetches enrolments, so also fetch `user_progress`). This replaces the current all-or-nothing "Continue" button.
-
-Also fix this on the card: for free courses, **"View course" and "Start free" both link to the same URL**. Keep one button, or point "Start free" straight at lesson 1 (or at signup with a redirect, as the course page already does).
-
-## 10. Discussion / community per course (Low)
-
-Kaggle has a **Discussions** tab on every course. The quick version for MAI is to use `siteConfig.communityUrl` (currently empty and hidden) and add an optional per-course `community_url`, shown as "Ask a question in the WhatsApp group" on the lesson page and the course page.
-
-> ⚠️ A WhatsApp Community exposes members' phone numbers to each other. Say so before people join (POPIA openness, s18) and set group rules. A moderated on-site Q&A avoids this but is much more work. Leave it until volume justifies it.
-
-## 11. Search (Low)
-
-Kaggle has global search because it has millions of items. MAI has 16 courses, so category chips (#1) solve the findability problem. Revisit when the catalogue passes about 25 courses. A client-side filter over the course list is enough at that size, with no search service needed.
+Kaggle names the instructor on every course and lesson. The `main` home page is now written in the first person ("I run an appliance repair business in Cape Town…") but never says **who** "I" is. A name and a small photo on the course sidebar, `/workshop` and `/setup-day` is the cheapest trust signal available to a brand with no testimonials yet.
 
 ---
 
 ## Kaggle features not to copy
 
-- **Left sidebar navigation.** Kaggle has 7+ product areas. MAI has two nav links, and a sidebar would take ~250 px of desktop width and add a drawer on mobile for no gain.
-- **Large hero illustrations and image-led cards.** These conflict with the data-friendly promise on every page.
-- **Cookie banner.** Only needed if you add non-essential cookies (analytics, ad pixels). If you add them, POPIA and the Information Regulator's guidance expect consent and a clear notice. Don't add a banner just to look like Kaggle.
-- **Notebooks / runnable code, versions, runtime.** Not relevant to MAI's audience.
+- **Certificates.** I suggested these in the earlier draft. Dropped: the positioning on `main` is explicitly *"a working system on your phone, not a certificate"*.
+- **Left sidebar navigation.** MAI has three nav items.
+- **Large illustrations and image-led cards.** These conflict with the data-friendly promise.
+- **Global search.** 16 courses in 6 paths don't need it.
+- **Cookie banner.** Only needed if you add non-essential cookies (analytics or ad pixels), and then POPIA consent applies.
 
-## Gaps found while comparing (not Kaggle-specific)
+## Still open on `main` (not Kaggle-specific)
 
-- **ECTA s43 details are still placeholders** in `lib/site-config.ts` (legal entity, registration number, address, emails, Information Officer). This has to be fixed before taking real payments, and it affects every page footer and the legal pages.
-- **"lessons" vs "modules" wording:** free courses say *lessons* and paid courses say *modules*. Learners will read this as different content types. Pick one.
-- **"Once-off" badge on every paid card** says nothing that the price line doesn't already say. Use the slot for the category or a "Most popular" tag (only if that's true).
-- **No named instructor anywhere.** Kaggle names the instructor on every course and lesson. For a paid course from a new brand, a real name and face is one of the cheapest trust signals you can add.
+- **ECTA s43 details are still placeholders** in `lib/site-config.ts` (legal entity, registration number, address, emails, Information Officer). These must be filled in before taking real payments or Setup Day bookings.
+- **`/courses` is reachable only from the footer.** That fits the strategy, but check that paid-course buyers who arrive from old links or ads still find "My courses" via the dashboard.
 
 ## Suggested build order
 
-1. #2 + #9 card fix + #4 syllabus reorder (quick wins, one PR)
-2. #1 categories (migration + seed + chips)
-3. #3 learning paths and the end-of-course upsell card
-4. #5 lesson ToC and mobile step switcher
-5. #6 certificate, #7 hero, #8 icon tiles
+1. #1 completion card + #2 dashboard (one PR, both use `lib/events.ts`)
+2. #3 course page reorder + #7 card fixes
+3. #5 event cards and calendar file
+4. #4 lesson navigation, #6 question box
+5. #8, #9
 
-**Method note:** I used the clone-website skill's observation step (desktop and mobile full-page screenshots of the Kaggle pages above) for reference only. No Kaggle code, assets, text or branding were copied into the project.
+**Method note:** I used the clone-website skill's observation step (desktop and mobile full-page screenshots of the Kaggle pages above) for reference only. No Kaggle code, assets, text or branding were copied.
