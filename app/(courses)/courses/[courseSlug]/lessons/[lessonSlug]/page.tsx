@@ -5,15 +5,18 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { CourseProgress } from "@/components/course/course-progress";
+import { CourseFinish } from "@/components/course/course-finish";
 import { LessonContent } from "@/components/lesson/lesson-content";
-import { LessonNavList } from "@/components/lesson/lesson-nav-list";
+import { LessonStepSwitcher } from "@/components/lesson/lesson-step-switcher";
 import { MarkCompleteButton } from "@/components/lesson/mark-complete-button";
-import { MobileLessonList } from "@/components/lesson/mobile-lesson-list";
+import { TableOfContents } from "@/components/lesson/table-of-contents";
 import { VideoEmbed } from "@/components/lesson/video-embed";
+import { withHeadingIds } from "@/lib/courses/toc";
 import {
   courseProgress,
   getCompletedLessonIds,
   getCourseBySlug,
+  getCourses,
   getLessonOutline,
   hasCourseAccess,
   lessonHref,
@@ -73,10 +76,11 @@ export default async function LessonPage(props: Props) {
   }
 
   // 4. Fetch lesson content (RLS enforces access a second time).
-  const [{ data: lesson }, outline, completed] = await Promise.all([
+  const [{ data: lesson }, outline, completed, courses] = await Promise.all([
     supabase.from("lessons").select("*").eq("course_id", course.id).eq("slug", params.lessonSlug).maybeSingle(),
     getLessonOutline(course.id),
     getCompletedLessonIds(course.id),
+    getCourses(),
   ]);
   if (!lesson) notFound();
 
@@ -87,51 +91,53 @@ export default async function LessonPage(props: Props) {
   const video = await resolveVideo(lesson.video_url, lesson.video_type, lesson.title);
   const courseHref = `/courses/${course.slug}`;
   const completedIds = Array.from(completed);
-  const unit = course.is_free ? "Lesson" : "Module";
-
-  const lessonList = (
-    <LessonNavList courseSlug={course.slug} lessons={outline} completedIds={completedIds} currentLessonId={lesson.id} />
-  );
+  const { html: contentHtml, toc } = withHeadingIds(lesson.content_html);
+  const title = lesson.title.replace(/^(Lesson|Module)\s+\d+:\s*/i, "");
 
   return (
     <div className="container py-6 sm:py-10">
       <Breadcrumb
         items={[
-          { label: "Courses", href: "/courses" },
+          { label: "Learn", href: "/courses" },
           { label: course.title, href: courseHref },
-          { label: `${unit} ${index + 1}` },
+          { label: `Lesson ${index + 1}` },
         ]}
       />
 
-      <div className="mt-5 grid gap-8 lg:grid-cols-[280px_1fr]">
-        {/* Desktop sidebar */}
-        <aside className="hidden lg:block" aria-label="Course lessons">
-          <div className="sticky top-24 space-y-4">
-            <Link href={courseHref} className="block text-sm font-semibold hover:underline">
-              {course.title}
-            </Link>
-            <CourseProgress {...progress} label="Progress" />
-            <nav aria-label="Lessons">{lessonList}</nav>
-          </div>
-        </aside>
+      <div className="mt-5 grid gap-10 lg:grid-cols-[minmax(0,1fr)_260px] xl:gap-14">
+        <article className="min-w-0 max-w-[46rem] space-y-6">
+          <LessonStepSwitcher
+            courseSlug={course.slug}
+            courseTitle={course.title}
+            lessons={outline}
+            completedIds={completedIds}
+            currentLessonId={lesson.id}
+          />
 
-        <article className="min-w-0 space-y-6">
-          <div className="space-y-4 lg:hidden">
-            <CourseProgress {...progress} label="Progress" />
-            <MobileLessonList label={`All ${unit.toLowerCase()}s (${progress.done}/${progress.total} done)`}>{lessonList}</MobileLessonList>
-          </div>
-
-          <header>
-            <p className="text-sm font-medium text-primary">
-              {unit} {index + 1} of {outline.length}
+          <header className="pt-2">
+            <p className="text-sm text-subtle tabular">
+              Lesson {index + 1} of {outline.length}
               {lesson.duration_minutes ? ` · ${minutesLabel(lesson.duration_minutes)}` : ""}
             </p>
-            <h1 className="mt-1 text-2xl font-medium tracking-[-0.01em] sm:text-3xl">{lesson.title}</h1>
+            <h1 className="mt-1 text-3xl font-medium leading-tight tracking-[-0.02em] sm:text-4xl">{title}</h1>
           </header>
+
+          {/* Small screens: progress and "on this page" above the lesson */}
+          <div className="space-y-4 lg:hidden">
+            <CourseProgress {...progress} label="Progress" />
+            {toc.length > 1 && (
+              <details className="rounded-xl border bg-card px-4 py-3">
+                <summary className="cursor-pointer text-sm font-medium">On this page</summary>
+                <div className="mt-3">
+                  <TableOfContents items={toc} />
+                </div>
+              </details>
+            )}
+          </div>
 
           {video && <VideoEmbed {...video} />}
 
-          <LessonContent html={lesson.content_html} isLesson />
+          <LessonContent html={contentHtml} isLesson />
 
           <MarkCompleteButton
             key={lesson.id}
@@ -141,6 +147,8 @@ export default async function LessonPage(props: Props) {
             nextTitle={next?.title ?? null}
             courseHref={courseHref}
           />
+
+          {!next && <CourseFinish course={course} courses={courses} />}
 
           <nav aria-label="Lesson navigation" className="flex flex-col gap-3 border-t pt-6 sm:flex-row sm:justify-between">
             {prev ? (
@@ -169,6 +177,17 @@ export default async function LessonPage(props: Props) {
             )}
           </nav>
         </article>
+
+        {/* Right column: progress and "on this page", like Kaggle's lesson sidebar */}
+        <aside className="hidden lg:block" aria-label="Lesson details">
+          <div className="sticky top-24 space-y-8">
+            <CourseProgress {...progress} label="Progress" />
+            <TableOfContents items={toc} />
+            <Link href={courseHref} className="block text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">
+              Course overview
+            </Link>
+          </div>
+        </aside>
       </div>
     </div>
   );

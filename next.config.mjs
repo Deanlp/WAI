@@ -27,6 +27,13 @@ const nextConfig = {
   // No Next.js image optimisation on Workers without an Images binding; the site
   // is text-first and ships no large images anyway.
   images: { unoptimized: true },
+  async redirects() {
+    return [
+      // "AI on a Data Budget" was folded into the free "How AI Works" course (Dec 2026).
+      { source: "/courses/ai-on-a-data-budget/:path*", destination: "/courses/how-ai-works", permanent: true },
+      { source: "/courses/ai-on-a-data-budget", destination: "/courses/how-ai-works", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

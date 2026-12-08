@@ -304,3 +304,8 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Lesson section headings get ids for "On this page"; keep them clear of the sticky header. */
+.lesson-content h3[id] {
+  scroll-margin-top: 6rem;
+}

@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { ArrowRight, Check, MessageCircle, ShieldCheck, Smartphone, Wifi, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CourseIcon } from "@/components/course/course-icon";
+import { FormatTiles } from "@/components/learn/format-tiles";
 import { LeadPhone } from "@/components/marketing/lead-phone";
-import { FREE_START_SLUG } from "@/lib/courses/catalogue";
+import catalog from "@/content/catalog.json";
+import { FREE_COURSE_SLUGS, FREE_START_SLUG } from "@/lib/courses/catalogue";
+import { formatMeta } from "@/lib/courses/format-meta";
 import { testimonials } from "@/lib/site-config";
-import { formatEventDate, formatRand, setupDay, upcoming, workshop } from "@/lib/events";
+import { formatRand, setupDay } from "@/lib/events";
 
 const FREE_COURSE = `/courses/${FREE_START_SLUG}`;
 
@@ -35,35 +39,16 @@ const keptInMind = [
   { icon: ShieldCheck, title: "POPIA sorted", text: "We show you how to ask only for the details you need, and give you the privacy wording to use." },
 ];
 
-export default function HomePage() {
-  const nextWorkshop = upcoming(workshop.dates)[0];
-  const nextSetupDay = upcoming(setupDay.dates).find((d) => d.seatsLeft !== 0);
+const freeBlurb: Record<string, string> = {
+  "get-1-lead-this-week": "Make a simple enquiry form, a reply that goes out on its own, and an alert on your phone when someone gets in touch.",
+  "how-ai-works": "New to AI? Learn what it is, which free tool to use, how to ask so you get a good answer, and when not to trust it.",
+};
 
-  const steps = [
-    {
-      badge: "Free · online · under an hour",
-      title: "Get 1 Lead This Week",
-      text: "Make a simple enquiry form, a reply that goes out on its own, and an alert on your phone when someone gets in touch. Do it in your own time.",
-      cta: { href: FREE_COURSE, label: "Start the course" },
-      featured: false,
-    },
-    {
-      badge: `Free · on ${workshop.platform} · ${workshop.durationMinutes} minutes`,
-      title: workshop.title,
-      text: "We go through follow-up messages, quoting from a photo and asking for reviews. Bring your phone and your questions about your own business.",
-      meta: nextWorkshop ? `Next one: ${formatEventDate(nextWorkshop.start)}` : "Next date to be announced",
-      cta: { href: "/workshop", label: "Book a seat" },
-      featured: true,
-    },
-    {
-      badge: `In person · ${setupDay.venueArea}`,
-      title: "Setup Day",
-      text: "Ten people, one day. By the time you leave, it's all working on your phone and you've got a one-page website on your own .co.za address.",
-      meta: `${formatRand(setupDay.priceZar)}, website included${nextSetupDay ? `. Next one: ${formatEventDate(nextSetupDay.start)}` : ""}`,
-      cta: { href: "/setup-day", label: "Find out more" },
-      featured: false,
-    },
-  ];
+export default function HomePage() {
+  // Static page: free-course details come from the content catalogue, not the database.
+  const freeCourses = FREE_COURSE_SLUGS.map((slug) => catalog.courses.find((c) => c.slug === slug)).filter(
+    (c): c is (typeof catalog.courses)[number] => Boolean(c)
+  );
 
   return (
     <>
@@ -77,7 +62,7 @@ export default function HomePage() {
           <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted-foreground sm:text-xl">
             I run an appliance repair business in Cape Town. Customers used to message me while I was halfway through a
             repair, and by the time I answered they&apos;d found someone else. This is the simple setup I use now so that
-            doesn&apos;t happen. You can learn it for free, or I&apos;ll set it up with you.
+            doesn&apos;t happen. Start with a free course, then learn the rest at your own pace, live online or in person.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg">
@@ -86,7 +71,7 @@ export default function HomePage() {
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="/workshop">Join a free live workshop</Link>
+              <Link href="#ways">See the ways to learn</Link>
             </Button>
           </div>
           <p className="mt-4 text-sm text-subtle">The free course takes less than an hour. No software to buy.</p>
@@ -118,39 +103,45 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="border-t bg-secondary/50" aria-labelledby="path-heading">
+      {/* How it works: start free, then choose how to learn */}
+      <section id="ways" className="scroll-mt-20 border-t bg-secondary/50" aria-labelledby="path-heading">
         <div className="container py-20 sm:py-24">
           <h2 id="path-heading" className={h2}>
             How it works
           </h2>
           <p className="mt-4 max-w-2xl text-muted-foreground">
-            Start with the free course. If you&apos;d like some help, come to a live workshop. If you&apos;d rather I set it
-            up with you, book a Setup Day.
+            Start with one of the two free courses. When you&apos;re ready for more, choose how you want to learn.
           </p>
-          <ol className="mt-10 grid gap-6 lg:grid-cols-3">
-            {steps.map((s, i) => (
-              <li
-                key={s.title}
-                className={`flex flex-col rounded-xl border bg-card p-6 ${s.featured ? "border-primary/40 shadow-[0_8px_24px_rgba(31,27,22,0.08)]" : ""}`}
-              >
-                <span className="font-mono text-sm text-subtle tabular" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <span className="mt-3 text-sm text-muted-foreground">{s.badge}</span>
-                <h3 className="mt-1 text-xl font-medium leading-snug">{s.title}</h3>
-                <p className="mt-2 flex-1 text-muted-foreground">{s.text}</p>
-                {s.meta && <p className="mt-4 text-sm text-subtle">{s.meta}</p>}
-                <Button asChild variant={s.featured ? "default" : "outline"} className="mt-5 w-full">
-                  <Link href={s.cta.href}>
-                    {s.cta.label} <ArrowRight aria-hidden="true" />
-                  </Link>
-                </Button>
+
+          <h3 className="mt-12 text-sm font-medium text-subtle">1. Start free</h3>
+          <ul className="mt-4 grid gap-5 md:grid-cols-2">
+            {freeCourses.map((c) => (
+              <li key={c.slug}>
+                <Link
+                  href={`/courses/${c.slug}`}
+                  className="group flex h-full flex-col rounded-xl border bg-card p-6 transition-colors hover:border-foreground/25"
+                >
+                  <span className="flex items-start justify-between gap-4">
+                    <span>
+                      <span className="text-sm text-[hsl(142_72%_24%)]">Free · {c.duration_label} · {c.lessons.length} lessons</span>
+                      <span className="mt-1 block text-xl font-medium leading-snug">{c.title}</span>
+                    </span>
+                    <CourseIcon slug={c.slug} />
+                  </span>
+                  <span className="mt-2 flex-1 text-muted-foreground">{freeBlurb[c.slug] ?? c.description}</span>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+                    Start the course <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </span>
+                </Link>
               </li>
             ))}
-          </ol>
+          </ul>
+
+          <h3 className="mt-12 text-sm font-medium text-subtle">2. Then learn the way that suits you</h3>
+          <FormatTiles meta={formatMeta(catalog.courses)} className="mt-4" />
+
           <p className="mt-8 max-w-3xl text-muted-foreground">
-            After the Setup Day, I can host your website for {formatRand(setupDay.careMonthlyZar)} a month. That includes a
+            After an in-person day, I can host your website for {formatRand(setupDay.careMonthlyZar)} a month. That includes a
             20-minute call each month to look at how many enquiries came in. The first month is free and you can stop
             whenever you like.
           </p>
@@ -263,7 +254,13 @@ export default function HomePage() {
           <h2 id="cta-heading" className={h2}>
             Start with the free course
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">It takes less than an hour and doesn&apos;t cost anything.</p>
+          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+            It takes less than an hour and doesn&apos;t cost anything. New to AI?{" "}
+            <Link href="/courses/how-ai-works" className="text-foreground underline underline-offset-4">
+              Start with How AI Works
+            </Link>
+            .
+          </p>
           <Button asChild size="lg" className="mt-8">
             <Link href={FREE_COURSE}>
               Start the course <ArrowRight aria-hidden="true" />

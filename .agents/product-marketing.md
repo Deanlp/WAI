@@ -8,7 +8,7 @@
 **StoryBrand one-liner:** We help South African service businesses that lose customers in busy WhatsApp inboxes use free AI to reply, quote and get paid faster, so they win more work without working later.
 **What it does:** Short, text-first, phone-friendly courses. Each one solves one business problem and ends with something working (a lead form, an auto-reply, a quote template, a follow-up sequence).
 **Product category:** Practical AI courses for small businesses (online learning).
-**Business model (v3, 2026-12-06):** Free online course → free live online workshop (75 min, fortnightly) → paid in-person Setup Day in Cape Town (R1,950 founding groups, then R3,450 / R3,950; one-page lead website included) → optional Lead System Care hosting (R449/month incl. 20-min monthly check-in, first month free). Paid online courses stay available but are no longer promoted on the homepage. No change-of-mind refunds on online courses; Setup Day seats can be cancelled up to 7 days before (CPA s17). Strategy: docs/strategy/council-review-2026-12.md.
+**Business model (v3, 2026-12-06):** Free online course → free live online workshop (75 min, fortnightly) → paid in-person Setup Day in Cape Town (R1,950 founding groups, then R3,450 / R3,950; one-page lead website included) → optional Lead System Care hosting (R449/month incl. 20-min monthly check-in, first month free). Site structure (2026-12-08): two free courses (Get 1 Lead This Week, How AI Works), then three ways to learn: learn at your own pace (paid online courses), live online training (/workshop) and in-person training (/setup-day). No change-of-mind refunds on online courses; Setup Day seats can be cancelled up to 7 days before (CPA s17). Strategy: docs/strategy/council-review-2026-12.md.
 **Voice:** first person, from the owner (an appliance repairer in Cape Town). Plain, short sentences, concrete examples, few dashes, no slogans.
 
 ## Positioning Statement
@@ -30,8 +30,9 @@ Anti-persona: established businesses with a CRM and a marketing person; people w
 | Get found locally ("People nearby can't find me") | AI for Google Business Profile, AI Reviews & Reputation |
 | Win the job and get paid ("Quotes go quiet and invoices go unpaid") | AI for Quotes & Proposals, AI for Follow-ups that Get Paid |
 | Get your evenings back ("I spend my evenings on admin") | Automate & Save Hours |
-| Made for your trade | Plumbers & Electricians, Salons & Beauticians, Tutors & Education, Spaza Shops (free) |
-| For you personally: Everyday AI and extra income | Write Better WhatsApp Messages with AI, AI on a Data Budget (free), CV & Job Hunt, Create & Sell Digital Products |
+| Made for your trade | Plumbers & Electricians, Salons & Beauticians, Tutors & Education, Spaza Shops (R399) |
+| For you personally: Everyday AI and extra income | Write Better WhatsApp Messages with AI, CV & Job Hunt, Create & Sell Digital Products |
+| Free courses (both open to any logged-in user) | Get 1 Lead This Week, How AI Works (absorbed AI on a Data Budget, Dec 2026) |
 
 ## Competitive Map
 | | MAI Academy | Udemy / Coursera | Digify Africa / Grow with Google | DIY (ChatGPT + YouTube) |

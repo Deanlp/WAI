@@ -38,7 +38,10 @@ export default function SetupDayPage() {
       <section>
         <div className="container pb-4 pt-12 sm:pt-16">
           <p className="text-sm text-muted-foreground">
-            In person · {setupDay.venueArea} · {setupDay.maxSeats} people at most
+            <Link href="/courses" className="underline-offset-4 hover:underline">
+              Learn
+            </Link>{" "}
+            / In-person training · {setupDay.venueArea} · {setupDay.maxSeats} people at most
           </p>
           <h1 className="mt-4 max-w-3xl text-[40px] font-medium leading-[1.05] tracking-[-0.02em] sm:text-6xl sm:tracking-[-0.03em]">
             Spend one day with us and leave with it all working

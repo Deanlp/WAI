@@ -90,3 +90,22 @@ export function courseProgress(outline: LessonOutlineRow[], completed: Set<strin
 export function lessonHref(courseSlug: string, lessonSlug: string) {
   return `/courses/${courseSlug}/lessons/${lessonSlug}`;
 }
+
+/**
+ * The current user's enrolments and lessons done per course, for catalogue
+ * cards and the dashboard. Empty for logged-out visitors.
+ */
+export const getMyLearning = cache(async () => {
+  const user = await getUser();
+  const enrolledIds = new Set<string>();
+  const doneByCourse = new Map<string, number>();
+  if (!user) return { user, enrolledIds, doneByCourse };
+  const supabase = await createClient();
+  const [{ data: enrollments }, { data: progress }] = await Promise.all([
+    supabase.from("enrollments").select("course_id").eq("user_id", user.id).eq("status", "active"),
+    supabase.from("user_progress").select("course_id").eq("user_id", user.id),
+  ]);
+  (enrollments ?? []).forEach((e) => enrolledIds.add(e.course_id));
+  (progress ?? []).forEach((p) => doneByCourse.set(p.course_id, (doneByCourse.get(p.course_id) ?? 0) + 1));
+  return { user, enrolledIds, doneByCourse };
+});

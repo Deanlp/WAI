@@ -29,7 +29,10 @@ export default function WorkshopPage() {
       <section>
         <div className="container pb-4 pt-12 sm:pt-16">
           <p className="text-sm text-muted-foreground">
-            Free · on {workshop.platform} · {workshop.durationMinutes} minutes
+            <Link href="/courses" className="underline-offset-4 hover:underline">
+              Learn
+            </Link>{" "}
+            / Live online training · Free · on {workshop.platform} · {workshop.durationMinutes} minutes
           </p>
           <h1 className="mt-4 max-w-3xl text-[40px] font-medium leading-[1.05] tracking-[-0.02em] sm:text-6xl sm:tracking-[-0.03em]">
             Turn more WhatsApp enquiries into booked jobs

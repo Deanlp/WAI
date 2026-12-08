@@ -20,7 +20,7 @@ export function MobileNav({ isLoggedIn, links, signOutAction }: Props) {
     ...links,
     ...(isLoggedIn
       ? [
-          { href: "/dashboard", label: "Dashboard" },
+          { href: "/dashboard", label: "My learning" },
           { href: "/account", label: "Account" },
         ]
       : []),
@@ -29,7 +29,7 @@ export function MobileNav({ isLoggedIn, links, signOutAction }: Props) {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="outline" size="icon" className="md:hidden" aria-label="Open menu">
+        <Button variant="outline" size="icon" className="lg:hidden" aria-label="Open menu">
           <Menu className="h-5 w-5" aria-hidden="true" />
         </Button>
       </SheetTrigger>

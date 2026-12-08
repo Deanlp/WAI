@@ -326,6 +326,256 @@ on conflict (course_id, slug) do update set
   "order" = excluded."order", duration_minutes = excluded.duration_minutes;
 
 -- ---------------------------------------------------------------------
+-- Course: How AI Works (free)
+-- ---------------------------------------------------------------------
+insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
+values ($mai$how-ai-works$mai$, $mai$How AI Works$mai$, $mai$What it is, what it's good for, and how to use it safely$mai$, $mai$Free: what AI actually is in plain language, which free tools to use, how to ask so you get a good answer the first time, when not to trust it, and how to use it without burning data.$mai$, $mai$<div class="card">
+  <span class="badge">Free course</span>
+  <h2>What you'll achieve</h2>
+  <p>Everyone is talking about AI, but nobody explains it in plain language. This free course does. You'll learn what AI actually is, which free tools are worth using, how to ask so you get a good answer the first time, and when not to trust it. It's all done on your phone, using as little data as possible.</p>
+  <ul class="checklist">
+    <li>Understand what AI is, in plain words, and what it can't do</li>
+    <li>Pick one free AI tool and set it up on your phone</li>
+    <li>Write prompts that get a good answer the first time</li>
+    <li>Spot when AI is wrong, and know what you must never paste into it</li>
+    <li>Use AI every day without burning through your data</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>What you need</h3>
+  <p>Any smartphone with WhatsApp or a web browser. No laptop, no paid apps, no tech experience.</p>
+</div>$mai$, $mai$One free AI tool set up on your phone, a prompt formula that works the first time, a 3-question check for AI answers and 10 everyday prompts$mai$, $mai$45 – 60 minutes$mai$, 0, true, 2)
+on conflict (slug) do update set
+  title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
+  overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
+  price_zar = excluded.price_zar, is_free = excluded.is_free, "order" = excluded."order";
+
+-- Lesson 1: What AI actually is (and isn't)  (optional video to record: HAW_L1_what_ai_is.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$what-ai-actually-is$mai$, $mai$Lesson 1: What AI actually is (and isn't)$mai$, $mai$AI in one sentence: very good autocomplete. What it's brilliant at, what it can't do, and why it only knows what you tell it.$mai$, $mai$<div class="card">
+  <h2>Lesson 1: What AI actually is (and isn't)</h2>
+  <p><strong>Time:</strong> 6 – 8 minutes | <strong>Outcome:</strong> You can explain AI to someone else in one sentence</p>
+  <h3>The one-sentence version</h3>
+  <p>The AI chat tools you hear about (ChatGPT, Copilot, Gemini, Meta AI) have read a huge amount of text, and they write by <strong>predicting the most likely next words</strong> for what you asked. That's it. It's very good autocomplete, trained on a large part of the internet.</p>
+  <h3>Why that matters to you</h3>
+  <ul>
+    <li><strong>It's brilliant with words.</strong> Writing messages, rewording, summarising, translating, explaining, making lists and plans.</li>
+    <li><strong>It doesn't "know" things the way a person does.</strong> It produces text that sounds right. Most of the time that is right, but not always.</li>
+    <li><strong>It only knows what you tell it about you.</strong> It doesn't know your prices, your area or your customers until you say so.</li>
+    <li><strong>It isn't a search engine.</strong> Some tools can look things up online, but don't assume it has today's prices, laws or news.</li>
+  </ul>
+  <h3>What AI is good at, and what it isn't</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Use it for</th><th>Don't rely on it for</th></tr>
+    <tr><td>Writing and rewording messages, posts and letters</td><td>Exact prices, rates or stock levels</td></tr>
+    <tr><td>Explaining something in simpler words</td><td>Legal, medical or tax decisions</td></tr>
+    <tr><td>Translating into another language</td><td>Facts you can't check yourself</td></tr>
+    <tr><td>Turning messy notes into a neat list or plan</td><td>Anything where a mistake costs you money</td></tr>
+    <tr><td>Giving you 5 ideas when you're stuck</td><td>Making the final call. That's still you.</td></tr>
+  </table></div>
+  <div class="note"><strong>Think of it like this:</strong> AI is a fast, keen assistant on their first day. Give clear instructions, then check the work before it goes to a customer.</div>
+  <ul class="checklist">
+    <li>I can explain AI as "very good autocomplete"</li>
+    <li>I've thought of one task in my week that's mostly writing</li>
+  </ul>
+</div>$mai$, null, null, 1, 7
+from public.courses c where c.slug = $mai$how-ai-works$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Lesson 2: Pick your free AI tool  (optional video to record: HAW_L2_pick_a_tool.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$pick-your-free-ai-tool$mai$, $mai$Lesson 2: Pick your free AI tool$mai$, $mai$Meta AI, ChatGPT, Copilot or Gemini: which free tool suits you, how to set it up on your phone and your first test prompt.$mai$, $mai$<div class="card">
+  <h2>Lesson 2: Pick your free AI tool</h2>
+  <p><strong>Time:</strong> 7 – 10 minutes | <strong>Outcome:</strong> One free AI tool set up on your phone and tested</p>
+  <h3>You only need one</h3>
+  <p>All the big tools have a free version that is good enough for everything in this course. Pick one and stick with it for a month. Switching between tools wastes time and data.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Tool</th><th>Good if…</th><th>How to get it</th></tr>
+    <tr><td><strong>Meta AI</strong></td><td>You live in WhatsApp and don't want another app</td><td>Look for the Meta AI button or chat in WhatsApp. Not available on every phone or account yet.</td></tr>
+    <tr><td><strong>ChatGPT</strong></td><td>You want the best-known tool with lots of free how-to videos</td><td>Free app from the Play Store or App Store, or chatgpt.com</td></tr>
+    <tr><td><strong>Microsoft Copilot</strong></td><td>You already have a Microsoft or Outlook account</td><td>Free app, or copilot.microsoft.com</td></tr>
+    <tr><td><strong>Google Gemini</strong></td><td>You use Gmail and an Android phone</td><td>Free app, or gemini.google.com. It's often already on newer Android phones.</td></tr>
+  </table></div>
+  <p class="muted">Free plans and limits change often. If a tool starts asking you to pay for something basic, try another one on the list.</p>
+  <h3>Set it up (on Wi-Fi if you can)</h3>
+  <ol>
+    <li>Install the app on Wi-Fi. The download is the biggest data cost you'll have.</li>
+    <li>Sign in with an email account you already use.</li>
+    <li>Pin the app to your home screen so it's one tap away.</li>
+  </ol>
+  <h3>Your first test</h3>
+  <div class="template">
+    <h4>Copy and paste this</h4>
+    <pre>Explain what you are and what you can help me with, in 5 short bullet points. I run a small business in South Africa.</pre>
+  </div>
+  <ul class="checklist">
+    <li>I've picked one tool and installed or opened it</li>
+    <li>I've sent my first test message</li>
+  </ul>
+</div>$mai$, null, null, 2, 8
+from public.courses c where c.slug = $mai$how-ai-works$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Lesson 3: Prompts that work the first time  (optional video to record: HAW_L3_prompts.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$prompts-that-work-the-first-time$mai$, $mai$Lesson 3: Prompts that work the first time$mai$, $mai$The R.T.F. formula (role, task, format) and add-ons that get shorter, better answers with less back-and-forth.$mai$, $mai$<div class="card">
+  <h2>Lesson 3: Prompts that work the first time</h2>
+  <p><strong>Time:</strong> 8 – 10 minutes | <strong>Outcome:</strong> A prompt formula that saves you time and data</p>
+  <h3>Every extra question costs data and time</h3>
+  <p>A vague question gets a vague answer, then you ask again, and again. Give the AI what it needs in one go.</p>
+  <h3>The R.T.F. formula</h3>
+  <ul>
+    <li><strong>R – Role/Context:</strong> who you are and the situation</li>
+    <li><strong>T – Task:</strong> exactly what you want</li>
+    <li><strong>F – Format:</strong> how long, what style, what language</li>
+  </ul>
+  <div class="two-col">
+    <div class="card"><h3>❌ Vague</h3><pre>write a message for my customers</pre></div>
+    <div class="card"><h3>✅ R.T.F.</h3><pre>I sell vetkoek in Khayelitsha. Write a WhatsApp Status telling customers I'm open on Saturday 7am–12pm with a R10 special. Max 30 words, friendly, 1 emoji.</pre></div>
+  </div>
+  <h3>Data-saving add-ons</h3>
+  <ul>
+    <li>"<strong>Short answer, max 5 bullet points.</strong>" – shorter answers load faster and are easier to read.</li>
+    <li>"<strong>No images.</strong>" – some tools add pictures if you don't say.</li>
+    <li>"<strong>Give me 3 options in one answer.</strong>" – instead of asking three times.</li>
+  </ul>
+  <h3>Save your best prompts</h3>
+  <p>Keep your favourite prompts in WhatsApp's "Message yourself" chat or a phone note. Copy, change the details, paste – no retyping.</p>
+  <ul class="checklist">
+    <li>I've written one prompt using R.T.F.</li>
+    <li>I've saved 3 prompts in a note or "Message yourself"</li>
+  </ul>
+</div>$mai$, null, null, 3, 10
+from public.courses c where c.slug = $mai$how-ai-works$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Lesson 4: When AI gets it wrong, and what never to share  (optional video to record: HAW_L4_when_wrong.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$when-ai-gets-it-wrong$mai$, $mai$Lesson 4: When AI gets it wrong, and what never to share$mai$, $mai$Why AI can be confidently wrong, a 3-question check before you use an answer, and what personal information to keep out (POPIA).$mai$, $mai$<div class="card">
+  <h2>Lesson 4: When AI gets it wrong, and what never to share</h2>
+  <p><strong>Time:</strong> 6 – 8 minutes | <strong>Outcome:</strong> A 3-question check you run before you use any AI answer</p>
+  <h3>AI can be confidently wrong</h3>
+  <p>Because AI predicts likely words, it sometimes makes things up: a price, a law, a phone number, a "fact". It says it in the same confident tone as when it's right. This is normal. You just need a habit for checking.</p>
+  <h3>The 3-question check</h3>
+  <ol>
+    <li><strong>Is there a number, name, date or law in it?</strong> Check it yourself before you use it.</li>
+    <li><strong>Would I be embarrassed if a customer saw a mistake?</strong> Read it once, out loud, before you send it.</li>
+    <li><strong>Does it sound like me?</strong> If not, ask: "Make it sound more casual and shorter."</li>
+  </ol>
+  <h3>Ask it to show its doubts</h3>
+  <div class="template">
+    <h4>Add this to the end of a prompt</h4>
+    <pre>If you're not sure about something, say so, and tell me what I should double-check.</pre>
+  </div>
+  <h3>What never to paste into AI</h3>
+  <div class="warn"><strong>Keep these out:</strong> ID numbers, bank details, card numbers, PINs, passwords, medical details, and your customers' personal information (names with phone numbers or addresses). Replace them with [brackets] before you paste.</div>
+  <p>This protects you, and it's also the law. Under POPIA you're responsible for your customers' personal information, so don't hand it to a tool you don't control.</p>
+  <div class="two-col">
+    <div class="card"><h3>❌ Don't paste</h3><pre>Write a reminder to Thandi Mokoena, 082 555 1234, 14 Main Rd Parow, she owes R850.</pre></div>
+    <div class="card"><h3>✅ Do paste</h3><pre>Write a friendly payment reminder to [customer] who owes [amount] for a repair done last week. Max 40 words.</pre></div>
+  </div>
+  <ul class="checklist">
+    <li>I know the 3-question check</li>
+    <li>I'll replace personal details with [brackets] before pasting</li>
+  </ul>
+</div>$mai$, null, null, 4, 7
+from public.courses c where c.slug = $mai$how-ai-works$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Lesson 5: Use AI on a data budget  (optional video to record: HAW_L5_data_budget.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$use-ai-on-a-data-budget$mai$, $mai$Lesson 5: Use AI on a data budget$mai$, $mai$What uses data and what doesn't, three phone settings that save the most, free Wi-Fi and buying data smarter.$mai$, $mai$<div class="card">
+  <h2>Lesson 5: Use AI on a data budget</h2>
+  <p><strong>Time:</strong> 8 – 10 minutes | <strong>Outcome:</strong> Your phone set up to save data, and a plan for heavy tasks</p>
+  <h3>Text is tiny</h3>
+  <p>A long AI answer is only a few kilobytes of text, which is smaller than one photo. What uses data is everything <em>around</em> the text: loading the app or website, images, voice and video.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Activity</th><th>Data use (rough guide)</th></tr>
+    <tr><td>Typing a question and reading the answer</td><td>Very low</td></tr>
+    <tr><td>Opening an AI website for the first time</td><td>Medium. A few MB to load the page.</td></tr>
+    <tr><td>Using an installed app</td><td>Low after install</td></tr>
+    <tr><td>Uploading a photo to AI</td><td>Medium. Depends on photo size.</td></tr>
+    <tr><td>Voice chat / talking to AI</td><td>High</td></tr>
+    <tr><td>Making AI images or video</td><td>High</td></tr>
+  </table></div>
+  <p class="muted">Exact amounts vary by app, phone and network. Your phone's data usage screen shows your real numbers.</p>
+  <h3>Three settings that save the most</h3>
+  <ol>
+    <li><strong>WhatsApp → Settings → Storage and data → Media auto-download:</strong> for <em>When using mobile data</em>, untick photos, audio, video and documents.</li>
+    <li><strong>Android: Settings → Network → Data Saver → On.</strong> <strong>iPhone: Settings → Mobile Data → Mobile Data Options → Low Data Mode → On.</strong></li>
+    <li><strong>App updates on Wi-Fi only</strong> (Play Store or App Store settings).</li>
+  </ol>
+  <h3>Do heavy tasks on free Wi-Fi</h3>
+  <p>Save app installs, updates, backups and videos for free Wi-Fi: public libraries, municipal hotspots, shopping centres, community centres and Thusong Service Centres.</p>
+  <div class="warn"><strong>Public Wi-Fi safety:</strong> don't do banking or type passwords on open public Wi-Fi. Use your own data for that. It's worth the few MB.</div>
+  <h3>Buy data smarter</h3>
+  <ul>
+    <li><strong>Block out-of-bundle data.</strong> It's the most expensive way to pay. Ask your network to switch it off.</li>
+    <li><strong>Bigger bundles are usually cheaper per GB</strong>, and night bundles are good for big downloads.</li>
+    <li><strong>Check your network's app</strong> for personal deals. They're often cheaper than the standard price.</li>
+  </ul>
+  <ul class="checklist">
+    <li>WhatsApp media auto-download off on mobile data</li>
+    <li>Data Saver or Low Data Mode on</li>
+    <li>Out-of-bundle data blocked</li>
+  </ul>
+</div>$mai$, null, null, 5, 9
+from public.courses c where c.slug = $mai$how-ai-works$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Lesson 6: 10 everyday tasks & your next step  (optional video to record: HAW_L6_tasks_next.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$10-everyday-tasks-and-your-next-step$mai$, $mai$Lesson 6: 10 everyday tasks & your next step$mai$, $mai$10 copy-and-paste prompts for business and life, all text-only, and where to go next.$mai$, $mai$<div class="card">
+  <h2>Lesson 6: 10 everyday tasks &amp; your next step</h2>
+  <p><strong>Time:</strong> 10 – 12 minutes | <strong>Outcome:</strong> 10 copy-and-paste prompts you can use today, and your next step</p>
+  <p>Each of these is pure text, so it uses very little data. Copy, fill in the [brackets], paste.</p>
+  <div class="template">
+    <h4>1. Reply to a customer</h4>
+    <pre>Write a polite WhatsApp reply to a customer who asked "[message]". I sell [product/service]. Max 40 words.</pre>
+    <h4>2. WhatsApp Status for your business</h4>
+    <pre>Write 3 short WhatsApp Status messages for my [business] in [area]. Special: [special]. Max 25 words each.</pre>
+    <h4>3. Price list</h4>
+    <pre>Turn this into a neat WhatsApp price list with emojis: [items and prices].</pre>
+    <h4>4. Budget</h4>
+    <pre>My monthly income is R[x]. My costs: [list]. Make a simple budget and show where I could save R500.</pre>
+    <h4>5. Explain a letter or document</h4>
+    <pre>Explain this in simple English and tell me what I need to do and by when: [paste the text – remove ID numbers and account numbers first].</pre>
+    <h4>6. CV summary</h4>
+    <pre>Write a 3-line CV summary for me: [your experience and skills]. I'm applying for [job].</pre>
+    <h4>7. Translate</h4>
+    <pre>Translate this message into [isiXhosa/isiZulu/Afrikaans/English], keep it simple: [message].</pre>
+    <h4>8. Homework help (without cheating)</h4>
+    <pre>Explain how to solve this step by step, but let me try each step myself first: [question].</pre>
+    <h4>9. Complaint or request letter</h4>
+    <pre>Write a short, polite complaint to [company] about [problem]. I want [outcome]. Reference number: [ref].</pre>
+    <h4>10. Plan your week</h4>
+    <pre>Here's what I need to do this week: [list]. Make a simple daily plan, most important first.</pre>
+  </div>
+  <div class="warn"><strong>Protect yourself:</strong> Never paste ID numbers, bank details, PINs or passwords into any AI tool. Remove them first.</div>
+  <h3>Your next step</h3>
+  <p>You now know more about AI than most people. The next step is to use it where it earns you money.</p>
+  <div class="two-col">
+    <div class="card upsell"><h3>Get 1 Lead This Week (free)</h3><p>Our other free course. Build a lead form, a reply that goes out on its own, and an alert on your phone, in under an hour.</p><p><a class="btn" href="/courses/get-1-lead-this-week">Start the free course</a></p></div>
+    <div class="card upsell"><h3>Learn at your own pace</h3><p>Short paid courses that each fix one problem, from quotes and follow-ups to Google reviews. Pay once, keep them for life.</p><p><a class="btn secondary" href="/courses#own-pace">See the courses</a></p></div>
+  </div>
+  <div class="note"><strong>Prefer learning with people?</strong> Join a <a href="/workshop">live online session</a>, or come to an <a href="/setup-day">in-person training day</a> in Cape Town.</div>
+</div>$mai$, null, null, 6, 10
+from public.courses c where c.slug = $mai$how-ai-works$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- ---------------------------------------------------------------------
 -- Course: Get More Leads with AI (R699)
 -- ---------------------------------------------------------------------
 insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
@@ -340,7 +590,7 @@ values ($mai$get-more-leads-with-ai$mai$, $mai$Get More Leads with AI$mai$, $mai
     <li>Automate notifications with Make.com</li>
     <li>Share your form and get your first lead</li>
   </ul>
-</div>$mai$, $mai$A complete, working lead system with follow-ups (Tally + Make) you can share today$mai$, $mai$2 – 3 hours$mai$, 699, false, 2)
+</div>$mai$, $mai$A complete, working lead system with follow-ups (Tally + Make) you can share today$mai$, $mai$2 – 3 hours$mai$, 699, false, 3)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -496,7 +746,7 @@ on conflict (course_id, slug) do update set
 -- Course: Automate & Save Hours (R999)
 -- ---------------------------------------------------------------------
 insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
-values ($mai$automate-and-save-hours$mai$, $mai$Automate & Save Hours$mai$, $mai$Build 3 working automations in Make.com$mai$, $mai$Build 3 working automations in Make.com: Leads → Google Sheet, Quote request → Instant confirmation, and Follow-up after 24 hours.$mai$, $mai$<div class="card"><span class="badge">Outcome</span><ul class="checklist"><li>Automation 1: Leads → Google Sheet</li><li>Automation 2: Quote request → Instant confirmation</li><li>Automation 3: Follow-up after 24 hours</li></ul></div>$mai$, $mai$Build 3 working automations in Make.com (Leads → Sheet, Quote confirmation, Follow-up after 24 hours)$mai$, $mai$3 – 4 hours$mai$, 999, false, 3)
+values ($mai$automate-and-save-hours$mai$, $mai$Automate & Save Hours$mai$, $mai$Build 3 working automations in Make.com$mai$, $mai$Build 3 working automations in Make.com: Leads → Google Sheet, Quote request → Instant confirmation, and Follow-up after 24 hours.$mai$, $mai$<div class="card"><span class="badge">Outcome</span><ul class="checklist"><li>Automation 1: Leads → Google Sheet</li><li>Automation 2: Quote request → Instant confirmation</li><li>Automation 3: Follow-up after 24 hours</li></ul></div>$mai$, $mai$Build 3 working automations in Make.com (Leads → Sheet, Quote confirmation, Follow-up after 24 hours)$mai$, $mai$3 – 4 hours$mai$, 999, false, 4)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -587,7 +837,7 @@ values ($mai$ai-for-whatsapp-business$mai$, $mai$AI for WhatsApp Business$mai$, 
     <li>Free accounts: Tally.so, Make.com, Google (Sheets + Gmail), and a free AI tool</li>
   </ul>
   <div class="note"><strong>Safe starting path:</strong> We build with email first – it's free, reliable and works for everyone. The optional WhatsApp Cloud API upgrade is explained in Module 4 so you can decide later.</div>
-</div>$mai$, $mai$Capture leads from WhatsApp, auto-reply with AI, and save every enquiry to a Google Sheet automatically$mai$, $mai$2 – 2.5 hours$mai$, 699, false, 4)
+</div>$mai$, $mai$Capture leads from WhatsApp, auto-reply with AI, and save every enquiry to a Google Sheet automatically$mai$, $mai$2 – 2.5 hours$mai$, 699, false, 5)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -898,7 +1148,7 @@ values ($mai$ai-for-quotes-and-proposals$mai$, $mai$AI for Quotes & Proposals$ma
     <li>Free accounts: Google (Docs, Sheets, Gmail), Tally.so, Make.com and a free AI tool</li>
     <li>Optional: an OpenAI API key (pay-as-you-go, usually cents per quote) for the AI-drafting automation</li>
   </ul>
-</div>$mai$, $mai$Generate accurate quotes with AI from your own price list, and receive a drafted quote automatically when someone fills in your form$mai$, $mai$2.5 – 3 hours$mai$, 799, false, 5)
+</div>$mai$, $mai$Generate accurate quotes with AI from your own price list, and receive a drafted quote automatically when someone fills in your form$mai$, $mai$2.5 – 3 hours$mai$, 799, false, 6)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -1207,7 +1457,7 @@ values ($mai$ai-for-google-business-profile$mai$, $mai$AI for Google Business Pr
   <p>Any business that serves customers in a local area – whether you have a shop or go to the customer.</p>
   <h3>What you need</h3>
   <ul><li>A Google account</li><li>Your business phone, hours and service area</li><li>5–10 real photos of your work, team or premises</li><li>A free AI tool</li></ul>
-</div>$mai$, $mai$A complete, active Google Business Profile with a month of posts, review replies and a weekly 15-minute routine$mai$, $mai$1.5 – 2 hours$mai$, 499, false, 6)
+</div>$mai$, $mai$A complete, active Google Business Profile with a month of posts, review replies and a weekly 15-minute routine$mai$, $mai$1.5 – 2 hours$mai$, 499, false, 7)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -1410,7 +1660,7 @@ values ($mai$ai-reviews-and-reputation$mai$, $mai$AI Reviews & Reputation$mai$, 
 <div class="card">
   <h3>What you need</h3>
   <ul><li>A verified Google Business Profile (see <em>AI for Google Business Profile</em>)</li><li>WhatsApp Business</li><li>Free accounts: Google Sheets, Make.com and a free AI tool</li></ul>
-</div>$mai$, $mai$An automated, POPIA-safe review request after every job and a calm process for replying to every review$mai$, $mai$1.5 – 2 hours$mai$, 499, false, 7)
+</div>$mai$, $mai$An automated, POPIA-safe review request after every job and a calm process for replying to every review$mai$, $mai$1.5 – 2 hours$mai$, 499, false, 8)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -1600,7 +1850,7 @@ values ($mai$ai-for-follow-ups-that-get-paid$mai$, $mai$AI for Follow-ups that G
   <h3>What you need</h3>
   <ul><li>Free accounts: Google Sheets, Gmail, Make.com and a free AI tool</li><li>A list of your open quotes and unpaid invoices</li></ul>
   <div class="note"><strong>Make free plan:</strong> The sequence uses a scheduled scenario that checks your sheet once a day – well inside the free plan's operations.</div>
-</div>$mai$, $mai$Automated 24h / 3-day / 7-day follow-up and payment reminder sequences that win back quiet quotes and get invoices paid$mai$, $mai$2 – 2.5 hours$mai$, 549, false, 8)
+</div>$mai$, $mai$Automated 24h / 3-day / 7-day follow-up and payment reminder sequences that win back quiet quotes and get invoices paid$mai$, $mai$2 – 2.5 hours$mai$, 549, false, 9)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -1833,7 +2083,7 @@ values ($mai$ai-for-salons-and-beauticians$mai$, $mai$AI for Salons & Beautician
   <p>Hair salons, barbers, nail techs, lash and brow artists, beauty therapists, mobile beauticians and home-based salons.</p>
   <h3>What you need</h3>
   <ul><li>WhatsApp Business</li><li>A free AI tool</li><li>Optional: a free booking app (e.g. Fresha, Booksy or SimplyBook.me) and Canva</li></ul>
-</div>$mai$, $mai$A salon booking system with AI quick replies, a deposit policy, a month of specials and rebooking messages$mai$, $mai$1.5 – 2 hours$mai$, 549, false, 9)
+</div>$mai$, $mai$A salon booking system with AI quick replies, a deposit policy, a month of specials and rebooking messages$mai$, $mai$1.5 – 2 hours$mai$, 549, false, 10)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -2048,7 +2298,7 @@ values ($mai$ai-for-plumbers-and-electricians$mai$, $mai$AI for Plumbers & Elect
   <p>Plumbers, electricians, gas installers, solar and backup-power installers, handymen and appliance repairers.</p>
   <h3>What you need</h3>
   <ul><li>WhatsApp Business</li><li>Your price list (call-out, hourly rate, common jobs)</li><li>Free accounts: Tally.so, Google Sheets, a free AI tool</li></ul>
-</div>$mai$, $mai$A trade-ready WhatsApp and quoting system: emergency triage, photo-based quotes, follow-ups and a job and warranty register$mai$, $mai$2 – 2.5 hours$mai$, 599, false, 10)
+</div>$mai$, $mai$A trade-ready WhatsApp and quoting system: emergency triage, photo-based quotes, follow-ups and a job and warranty register$mai$, $mai$2 – 2.5 hours$mai$, 599, false, 11)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -2271,7 +2521,7 @@ values ($mai$ai-for-tutors-and-education$mai$, $mai$AI for Tutors & Education$ma
   <p>Private tutors, teachers who tutor after hours, small tutoring centres, music and language teachers, aftercare and homework clubs.</p>
   <h3>What you need</h3>
   <ul><li>WhatsApp Business</li><li>Free accounts: Google (Calendar, Docs, Sheets), Tally.so and a free AI tool</li></ul>
-</div>$mai$, $mai$An organised tutoring practice: enquiry form, reminders, AI worksheets with memos and monthly progress reports$mai$, $mai$1.5 – 2 hours$mai$, 499, false, 11)
+</div>$mai$, $mai$An organised tutoring practice: enquiry form, reminders, AI worksheets with memos and monthly progress reports$mai$, $mai$1.5 – 2 hours$mai$, 499, false, 12)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -2458,210 +2708,6 @@ on conflict (course_id, slug) do update set
   "order" = excluded."order", duration_minutes = excluded.duration_minutes;
 
 -- ---------------------------------------------------------------------
--- Course: AI on a Data Budget (free)
--- ---------------------------------------------------------------------
-insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
-values ($mai$ai-on-a-data-budget$mai$, $mai$AI on a Data Budget$mai$, $mai$Use AI every day without burning data$mai$, $mai$Free: use AI on your phone while spending as little data as possible – phone settings, short prompts, free Wi-Fi and 10 everyday tasks.$mai$, $mai$<div class="card">
-  <span class="badge">Free course</span>
-  <h2>What you'll achieve</h2>
-  <p>Data is expensive. The good news: AI is mostly text, and text is tiny. This free course shows you how to use AI on your phone for real work while spending as little data and airtime as possible.</p>
-  <ul class="checklist">
-    <li>Know which AI tools and habits use little data – and which burn it</li>
-    <li>Set up your phone to save data automatically</li>
-    <li>Write short, powerful prompts that get it right first time</li>
-    <li>Find free Wi-Fi and cheaper data options</li>
-    <li>Do 10 everyday tasks with AI for less than the cost of a voice note</li>
-  </ul>
-</div>
-<div class="card">
-  <h3>What you need</h3>
-  <p>Any smartphone with WhatsApp or a web browser. That's it.</p>
-</div>$mai$, $mai$Phone set up to save data, a prompt formula that works first time, and 10 low-data AI tasks you can do today$mai$, $mai$40 – 50 minutes$mai$, 0, true, 12)
-on conflict (slug) do update set
-  title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
-  overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
-  price_zar = excluded.price_zar, is_free = excluded.is_free, "order" = excluded."order";
-
--- Lesson 1: Why AI can be cheap on data  (optional video to record: DATA_L1_why.mp4)
-insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
-select c.id, $mai$why-ai-can-be-cheap-on-data$mai$, $mai$Lesson 1: Why AI can be cheap on data$mai$, $mai$Text is tiny – what uses data with AI, what doesn't, and the lowest-data ways to reach AI.$mai$, $mai$<div class="card">
-  <h2>Lesson 1: Why AI can be cheap on data</h2>
-  <p><strong>Time:</strong> 5 – 8 minutes | <strong>Outcome:</strong> You know what uses data and what doesn't</p>
-  <h3>Text is tiny</h3>
-  <p>A long AI answer is only a few kilobytes of text – smaller than one photo. What uses data is everything <em>around</em> the text: loading the app or website, images, voice, and video.</p>
-  <div class="table-wrap"><table>
-    <tr><th>Activity</th><th>Data use (rough guide)</th></tr>
-    <tr><td>Typing a question and reading the answer</td><td>Very low</td></tr>
-    <tr><td>Opening an AI website for the first time</td><td>Medium – a few MB to load the page</td></tr>
-    <tr><td>Using an installed app</td><td>Low after install</td></tr>
-    <tr><td>Uploading a photo to AI</td><td>Medium – depends on photo size</td></tr>
-    <tr><td>Voice chat / talking to AI</td><td>High</td></tr>
-    <tr><td>Making AI images or video</td><td>High</td></tr>
-  </table></div>
-  <p class="muted">Exact amounts vary by app, phone and network – use your phone's data usage screen (Lesson 2) to see your real numbers.</p>
-  <h3>Low-data ways to reach AI</h3>
-  <ul>
-    <li><strong>An installed AI app</strong> (ChatGPT, Copilot, Gemini) – after the first download, text chats use little data. Install on Wi-Fi.</li>
-    <li><strong>AI inside WhatsApp</strong> – if your WhatsApp shows the Meta AI button or you've added an AI contact, you can chat in an app you already have open.</li>
-    <li><strong>Keep one chat open</strong> instead of opening new tabs and reloading the page.</li>
-  </ul>
-  <ul class="checklist">
-    <li>I know text is cheap and voice, images and video are expensive</li>
-    <li>I've picked one AI tool to use</li>
-  </ul>
-</div>$mai$, null, null, 1, 6
-from public.courses c where c.slug = $mai$ai-on-a-data-budget$mai$
-on conflict (course_id, slug) do update set
-  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
-  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
-
--- Lesson 2: Set up your phone to save data  (optional video to record: DATA_L2_phone.mp4)
-insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
-select c.id, $mai$set-up-your-phone-to-save-data$mai$, $mai$Lesson 2: Set up your phone to save data$mai$, $mai$WhatsApp, Android and iPhone settings that stop background data waste.$mai$, $mai$<div class="card">
-  <h2>Lesson 2: Set up your phone to save data</h2>
-  <p><strong>Time:</strong> 8 – 10 minutes | <strong>Outcome:</strong> Your phone stops wasting data in the background</p>
-  <h3>WhatsApp (the biggest data user for most people)</h3>
-  <ol>
-    <li><strong>Settings → Storage and data → Media auto-download</strong> → for <em>When using mobile data</em>, untick photos, audio, video and documents. Download only what you tap.</li>
-    <li><strong>Settings → Storage and data → Use less data for calls</strong> → On (if your version has it).</li>
-    <li><strong>Settings → Chats → Chat backup</strong> → back up over Wi-Fi only, and don't include videos.</li>
-  </ol>
-  <h3>Android</h3>
-  <ul>
-    <li><strong>Settings → Network → Data Saver</strong> → On. Allow only WhatsApp and your banking app unrestricted.</li>
-    <li><strong>Play Store → Settings → Network preferences → App download/auto-update</strong> → Over Wi-Fi only.</li>
-    <li><strong>Settings → Network → Data usage</strong> → see which apps use the most. Restrict background data for the worst ones.</li>
-  </ul>
-  <h3>iPhone</h3>
-  <ul>
-    <li><strong>Settings → Mobile Data → Mobile Data Options → Low Data Mode</strong> → On.</li>
-    <li><strong>Settings → App Store</strong> → turn off automatic downloads and video autoplay on mobile data.</li>
-    <li><strong>Settings → Mobile Data</strong> → scroll down and switch off data for apps that don't need it.</li>
-  </ul>
-  <h3>Social media</h3>
-  <ul>
-    <li>Facebook/Instagram/TikTok: switch on <strong>Data saver</strong> in settings and turn off video autoplay.</li>
-  </ul>
-  <div class="note"><strong>Check your real numbers:</strong> After a week, look at your phone's data usage screen. Most people find 2–3 apps use 80% of their data – and it's rarely the AI app.</div>
-  <ul class="checklist">
-    <li>WhatsApp media auto-download off on mobile data</li>
-    <li>Data Saver / Low Data Mode on</li>
-    <li>App updates on Wi-Fi only</li>
-  </ul>
-</div>$mai$, null, null, 2, 10
-from public.courses c where c.slug = $mai$ai-on-a-data-budget$mai$
-on conflict (course_id, slug) do update set
-  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
-  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
-
--- Lesson 3: Short prompts that work first time  (optional video to record: DATA_L3_prompts.mp4)
-insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
-select c.id, $mai$short-prompts-that-work-first-time$mai$, $mai$Lesson 3: Short prompts that work first time$mai$, $mai$The R.T.F. formula and data-saving prompt add-ons.$mai$, $mai$<div class="card">
-  <h2>Lesson 3: Short prompts that work first time</h2>
-  <p><strong>Time:</strong> 8 – 10 minutes | <strong>Outcome:</strong> A prompt formula that saves back-and-forth (and data)</p>
-  <h3>Every extra question costs data and time</h3>
-  <p>A vague question gets a vague answer, then you ask again, and again. Give the AI what it needs in one go.</p>
-  <h3>The R.T.F. formula</h3>
-  <ul>
-    <li><strong>R – Role/Context:</strong> who you are and the situation</li>
-    <li><strong>T – Task:</strong> exactly what you want</li>
-    <li><strong>F – Format:</strong> how long, what style, what language</li>
-  </ul>
-  <div class="two-col">
-    <div class="card"><h3>❌ Vague</h3><pre>write a message for my customers</pre></div>
-    <div class="card"><h3>✅ R.T.F.</h3><pre>I sell vetkoek in Khayelitsha. Write a WhatsApp Status telling customers I'm open on Saturday 7am–12pm with a R10 special. Max 30 words, friendly, 1 emoji.</pre></div>
-  </div>
-  <h3>Data-saving add-ons</h3>
-  <ul>
-    <li>"<strong>Short answer, max 5 bullet points.</strong>" – shorter answers load faster and are easier to read.</li>
-    <li>"<strong>No images.</strong>" – some tools add pictures if you don't say.</li>
-    <li>"<strong>Give me 3 options in one answer.</strong>" – instead of asking three times.</li>
-  </ul>
-  <h3>Save your best prompts</h3>
-  <p>Keep your favourite prompts in WhatsApp's "Message yourself" chat or a phone note. Copy, change the details, paste – no retyping.</p>
-  <ul class="checklist">
-    <li>I've written one prompt using R.T.F.</li>
-    <li>I've saved 3 prompts in a note or "Message yourself"</li>
-  </ul>
-</div>$mai$, null, null, 3, 10
-from public.courses c where c.slug = $mai$ai-on-a-data-budget$mai$
-on conflict (course_id, slug) do update set
-  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
-  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
-
--- Lesson 4: Free Wi-Fi & cheaper data  (optional video to record: DATA_L4_wifi.mp4)
-insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
-select c.id, $mai$free-wi-fi-and-cheaper-data$mai$, $mai$Lesson 4: Free Wi-Fi & cheaper data$mai$, $mai$Where to find free Wi-Fi, staying safe on it, and buying data smarter.$mai$, $mai$<div class="card">
-  <h2>Lesson 4: Free Wi-Fi &amp; cheaper data</h2>
-  <p><strong>Time:</strong> 5 – 8 minutes | <strong>Outcome:</strong> A plan to do heavy tasks on free Wi-Fi and buy data smarter</p>
-  <h3>Do heavy tasks on Wi-Fi</h3>
-  <p>Downloading apps, updates, backups, videos and courses – save these for free Wi-Fi:</p>
-  <ul>
-    <li>Public libraries (many have free Wi-Fi and computers)</li>
-    <li>Municipal and community Wi-Fi hotspots in many metros and towns</li>
-    <li>Shopping centres, some taxi ranks, coffee shops and fast-food outlets</li>
-    <li>Community centres, Thusong Service Centres, some schools and TVET colleges</li>
-  </ul>
-  <div class="warn"><strong>Public Wi-Fi safety:</strong> Don't do banking or enter passwords on open public Wi-Fi. Use your mobile data for that – it's worth the few MB.</div>
-  <h3>Buy data smarter</h3>
-  <ul>
-    <li><strong>Never use out-of-bundle data.</strong> It's the most expensive way to pay. Ask your network to block out-of-bundle usage.</li>
-    <li><strong>Bigger bundles are usually cheaper per GB</strong> – if you can afford it, a monthly bundle beats daily ones.</li>
-    <li><strong>Night/off-peak bundles</strong> – where your network offers them, schedule big downloads for then.</li>
-    <li><strong>Check your network app</strong> for personalised deals – they're often cheaper than the standard price.</li>
-    <li><strong>Zero-rated sites:</strong> some job, learning and government sites are free to browse on certain networks (e.g. SAYouth.mobi). Check what's zero-rated on yours.</li>
-  </ul>
-  <ul class="checklist">
-    <li>I know where my nearest free Wi-Fi is</li>
-    <li>Out-of-bundle data blocked</li>
-  </ul>
-</div>$mai$, null, null, 4, 7
-from public.courses c where c.slug = $mai$ai-on-a-data-budget$mai$
-on conflict (course_id, slug) do update set
-  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
-  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
-
--- Lesson 5: 10 everyday tasks for less data  (optional video to record: DATA_L5_tasks.mp4)
-insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
-select c.id, $mai$10-everyday-tasks-for-less-data$mai$, $mai$Lesson 5: 10 everyday tasks for less data$mai$, $mai$10 copy-and-paste prompts for business and life, all text-only.$mai$, $mai$<div class="card">
-  <h2>Lesson 5: 10 everyday tasks for less data</h2>
-  <p><strong>Time:</strong> 10 – 12 minutes | <strong>Outcome:</strong> 10 copy-and-paste prompts you can use today</p>
-  <p>Each of these is pure text – so it uses very little data. Copy, fill in the [brackets], paste.</p>
-  <div class="template">
-    <h4>1. Reply to a customer</h4>
-    <pre>Write a polite WhatsApp reply to a customer who asked "[message]". I sell [product/service]. Max 40 words.</pre>
-    <h4>2. WhatsApp Status for your business</h4>
-    <pre>Write 3 short WhatsApp Status messages for my [business] in [area]. Special: [special]. Max 25 words each.</pre>
-    <h4>3. Price list</h4>
-    <pre>Turn this into a neat WhatsApp price list with emojis: [items and prices].</pre>
-    <h4>4. Budget</h4>
-    <pre>My monthly income is R[x]. My costs: [list]. Make a simple budget and show where I could save R500.</pre>
-    <h4>5. Explain a letter or document</h4>
-    <pre>Explain this in simple English and tell me what I need to do and by when: [paste the text – remove ID numbers and account numbers first].</pre>
-    <h4>6. CV summary</h4>
-    <pre>Write a 3-line CV summary for me: [your experience and skills]. I'm applying for [job].</pre>
-    <h4>7. Translate</h4>
-    <pre>Translate this message into [isiXhosa/isiZulu/Afrikaans/English], keep it simple: [message].</pre>
-    <h4>8. Homework help (without cheating)</h4>
-    <pre>Explain how to solve this step by step, but let me try each step myself first: [question].</pre>
-    <h4>9. Complaint or request letter</h4>
-    <pre>Write a short, polite complaint to [company] about [problem]. I want [outcome]. Reference number: [ref].</pre>
-    <h4>10. Plan your week</h4>
-    <pre>Here's what I need to do this week: [list]. Make a simple daily plan, most important first.</pre>
-  </div>
-  <div class="warn"><strong>Protect yourself:</strong> Never paste ID numbers, bank details, PINs or passwords into any AI tool. Remove them first.</div>
-  <h3>Next steps</h3>
-  <div class="two-col">
-    <div class="card upsell"><h3>Get 1 Lead This Week – Free</h3><p>Build a free lead form and get your first lead with AI.</p></div>
-    <div class="card upsell"><h3>Write Better WhatsApp Messages with AI – R399</h3><p>Polite, quick replies for every situation – and save hours a week.</p></div>
-  </div>
-</div>$mai$, null, null, 5, 12
-from public.courses c where c.slug = $mai$ai-on-a-data-budget$mai$
-on conflict (course_id, slug) do update set
-  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
-  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
-
--- ---------------------------------------------------------------------
 -- Course: AI for Your CV & Job Hunt (R449)
 -- ---------------------------------------------------------------------
 insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
@@ -2682,7 +2728,7 @@ values ($mai$ai-for-your-cv-and-job-hunt$mai$, $mai$AI for Your CV & Job Hunt$ma
   <p>School leavers, graduates, people returning to work, career changers, and anyone applying for jobs or learnerships.</p>
   <h3>What you need</h3>
   <ul><li>A free AI tool</li><li>Google Docs (free) or Word</li><li>Your work history, education and certificates</li></ul>
-</div>$mai$, $mai$A master CV, a 10-minute tailoring routine, cover letter templates, 5 STAR interview stories and a job-search tracker$mai$, $mai$2 – 2.5 hours$mai$, 449, false, 13)
+</div>$mai$, $mai$A master CV, a 10-minute tailoring routine, cover letter templates, 5 STAR interview stories and a job-search tracker$mai$, $mai$2 – 2.5 hours$mai$, 449, false, 14)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -2867,7 +2913,7 @@ select c.id, $mai$run-a-smart-scam-free-job-search$mai$, $mai$Module 5: Run a sm
   </ul>
   <h3>Next steps</h3>
   <div class="two-col">
-    <div class="card upsell"><h3>AI on a Data Budget – Free</h3><p>Do your job search with AI while saving data.</p></div>
+    <div class="card upsell"><h3>How AI Works – Free</h3><p>What AI is, which free tool to use, and how to use it without burning data.</p></div>
     <div class="card upsell"><h3>Create &amp; Sell Digital Products with AI – R699</h3><p>Earn on your own terms: turn what you know into checklists and guides you sell online.</p></div>
   </div>
 </div>$mai$, null, null, 5, 18
@@ -2895,7 +2941,7 @@ values ($mai$create-and-sell-digital-products-with-ai$mai$, $mai$Create & Sell D
 <div class="card">
   <h3>What you need</h3>
   <ul><li>A free AI tool and a free Canva account</li><li>Free accounts: Tally.so, Google Drive</li><li>A payment option: Payfast, Yoco, or similar (some charge setup or per-transaction fees)</li></ul>
-</div>$mai$, $mai$A validated, designed digital product with a payment link, delivery process, lead magnet and 7-day launch plan$mai$, $mai$2.5 – 3 hours$mai$, 699, false, 14)
+</div>$mai$, $mai$A validated, designed digital product with a payment link, delivery process, lead magnet and 7-day launch plan$mai$, $mai$2.5 – 3 hours$mai$, 699, false, 15)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -3116,7 +3162,7 @@ values ($mai$ai-for-whatsapp-messages$mai$, $mai$Write Better WhatsApp Messages 
   <p>Everyone who uses WhatsApp for work, family, school, church, stokvels, sports clubs or community groups.</p>
   <h3>What you need</h3>
   <p>A smartphone with WhatsApp and any free AI tool (ChatGPT, Copilot, Gemini, or Meta AI if your WhatsApp has it).</p>
-</div>$mai$, $mai$A 30-second AI routine for any message, prompts for difficult conversations, and your 10 most-sent messages ready in one tap$mai$, $mai$1.5 – 2 hours$mai$, 399, false, 15)
+</div>$mai$, $mai$A 30-second AI routine for any message, prompts for difficult conversations, and your 10 most-sent messages ready in one tap$mai$, $mai$1.5 – 2 hours$mai$, 399, false, 16)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -3326,7 +3372,7 @@ select c.id, $mai$save-hours-with-quick-replies-and-templates$mai$, $mai$Module 
   <h3>Next steps</h3>
   <div class="two-col">
     <div class="card upsell"><h3>AI for WhatsApp Business – R699</h3><p>Run your business on WhatsApp: auto-replies, lead capture and a Google Sheet of every enquiry.</p></div>
-    <div class="card upsell"><h3>AI on a Data Budget – Free</h3><p>Use AI every day without burning through your data.</p></div>
+    <div class="card upsell"><h3>How AI Works – Free</h3><p>What AI is, which free tool to use, and how to use it without burning data.</p></div>
   </div>
 </div>$mai$, null, null, 6, 18
 from public.courses c where c.slug = $mai$ai-for-whatsapp-messages$mai$
@@ -3335,13 +3381,13 @@ on conflict (course_id, slug) do update set
   "order" = excluded."order", duration_minutes = excluded.duration_minutes;
 
 -- ---------------------------------------------------------------------
--- Course: AI for Spaza Shops & Micro Businesses (free)
+-- Course: AI for Spaza Shops & Micro Businesses (R399)
 -- ---------------------------------------------------------------------
 insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
-values ($mai$ai-for-spaza-shops-and-micro-businesses$mai$, $mai$AI for Spaza Shops & Micro Businesses$mai$, $mai$Price lists, flyers and orders on your phone$mai$, $mai$Free: use your phone and free AI to make WhatsApp price lists and flyers, take orders without mix-ups, and keep simple records.$mai$, $mai$<div class="card">
-  <span class="badge">Free course</span>
+values ($mai$ai-for-spaza-shops-and-micro-businesses$mai$, $mai$AI for Spaza Shops & Micro Businesses$mai$, $mai$Price lists, flyers and orders on your phone$mai$, $mai$Use your phone and free AI to make WhatsApp price lists and flyers, take orders without mix-ups, and keep simple records.$mai$, $mai$<div class="card">
+  <span class="badge">R399 · once-off</span>
   <h2>What you'll achieve</h2>
-  <p>You don't need a laptop or a big budget to use AI in your shop. This free course shows spaza shops, tuck shops, street vendors, home bakers and other micro businesses how to use a phone and free AI to share prices on WhatsApp, make simple flyers, take orders, and keep basic records.</p>
+  <p>You don't need a laptop or a big budget to use AI in your shop. This course shows spaza shops, tuck shops, street vendors, home bakers and other micro businesses how to use a phone and free AI to share prices on WhatsApp, make simple flyers, take orders, and keep basic records.</p>
   <ul class="checklist">
     <li>Make a clear WhatsApp price list in 5 minutes</li>
     <li>Create a simple flyer or poster with AI and free Canva</li>
@@ -3352,7 +3398,7 @@ values ($mai$ai-for-spaza-shops-and-micro-businesses$mai$, $mai$AI for Spaza Sho
 <div class="card">
   <h3>What you need</h3>
   <p>A smartphone with WhatsApp (WhatsApp Business is free and better) and a free AI tool. All lessons are short and text-first to save data.</p>
-</div>$mai$, $mai$A WhatsApp price list, a flyer, an order process and simple stock, sales and credit records$mai$, $mai$40 – 50 minutes$mai$, 0, true, 16)
+</div>$mai$, $mai$A WhatsApp price list, a flyer, an order process and simple stock, sales and credit records$mai$, $mai$40 – 50 minutes$mai$, 399, false, 17)
 on conflict (slug) do update set
   title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
   overview_html = excluded.overview_html, outcome = excluded.outcome, duration_label = excluded.duration_label,
@@ -3500,7 +3546,7 @@ select c.id, $mai$simple-records-and-next-steps$mai$, $mai$Lesson 4: Simple reco
   <div class="warn"><strong>Private information:</strong> Don't put customers' names and debts into AI tools, and don't post who owes money in groups or on Status.</div>
   <h3>Next steps</h3>
   <div class="two-col">
-    <div class="card upsell"><h3>AI on a Data Budget – Free</h3><p>Use AI every day without wasting data.</p></div>
+    <div class="card upsell"><h3>How AI Works – Free</h3><p>What AI is, which free tool to use, and how to use it without burning data.</p></div>
     <div class="card upsell"><h3>Write Better WhatsApp Messages with AI – R399</h3><p>Polite replies, reminders and announcements in seconds.</p></div>
   </div>
 </div>$mai$, null, null, 4, 12

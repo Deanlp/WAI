@@ -4,12 +4,28 @@ area: MAI Academy / website
 source: kaggle.com (Learn, course, lesson, competitions and home pages)
 compared_against: main @ c36af84 ("Merge main into the new-offer branch")
 date: 2026-12-08
-status: proposal
+status: partly implemented (2026-12-08)
 ---
 
 # MAI Academy: improvements based on Kaggle
 
 > **Baseline:** this review is against `main` as of commit `c36af84`. That version has the new offer (free course → free workshop → Setup Day), the first-person homepage and the course catalogue grouped by problem (`lib/courses/catalogue.ts`). An earlier draft of this file reviewed an older branch. Every recommendation below has been checked against `main`.
+
+## Implementation status (2026-12-08)
+
+Built on branch `ccr-60afaaf9-v4dhm9`, together with the new site structure (two free courses, then learn at your own pace, live online training and in-person training):
+
+| # | Item | Status |
+|---|---|---|
+| 1 | End-of-course next step | Done: `components/course/course-finish.tsx` |
+| 2 | Dashboard follows the funnel | Done: both free courses always listed, "Suggested next" (one path at a time), "Keep learning" tiles |
+| 3 | Course overview page | Done: begin button, time to go, compact lesson list, fact column, overview moved below |
+| 4 | Lesson navigation | Done: "Lesson X of Y ▾" switcher, "On this page" list. "Your turn" styling not done. |
+| 5 | Event cards, calendar file | Not done (waiting on the live online decision) |
+| 6 | Workshop question box | Not done |
+| 7 | Course card fixes | Done: one action, progress bar, path icon, "once-off" next to the price |
+| 8 | Path tiles on /courses | Done |
+| 9 | Named owner | Not done: needs the name and photo you want to show |
 
 ## What was compared
 

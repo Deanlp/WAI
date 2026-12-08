@@ -11,18 +11,115 @@
       "duration_label": "30 – 60 minutes",
       "outcome": "Working lead capture form + automatic email notification",
       "lessons": [
-        { "slug": "pick-the-lead-you-can-actually-get", "title": "Lesson 1: Pick the lead you can actually get", "file": "01-pick-the-lead-you-can-actually-get.html", "duration_minutes": 4, "video_filename": "L1_pick_your_lead.mp4",
-          "summary": "Why leads slip away in busy WhatsApp inboxes, and the One Offer Rule: pick one specific offer (like a R250 basic car wash or a free geyser check quote), decide who needs it and where you'll share it this week." },
-        { "slug": "build-your-free-lead-capture-form", "title": "Lesson 2: Build your free lead capture form", "file": "02-build-your-free-lead-capture-form.html", "duration_minutes": 7, "video_filename": "L2_build_your_form.mp4",
-          "summary": "Build a free, mobile-friendly Tally.so form that asks only for what you need: name, WhatsApp number and enquiry. Includes the Tally blueprint." },
-        { "slug": "write-your-confirmation-message-with-ai", "title": "Lesson 3: Write your confirmation message with AI", "file": "03-write-your-confirmation-message-with-ai.html", "duration_minutes": 3, "video_filename": "L3_confirmation_with_ai.mp4",
-          "summary": "Use a free AI tool and a copy-and-paste prompt to write a short, friendly confirmation message." },
-        { "slug": "automate-your-lead-notification-with-make", "title": "Lesson 4: Automate your lead notification with Make.com", "file": "04-automate-your-lead-notification-with-make.html", "duration_minutes": 15, "video_filename": "L4_automate_with_make.mp4",
-          "summary": "Connect your form to Make.com so you get an email the moment someone enquires. Includes the ready-to-import Make blueprint." },
-        { "slug": "should-you-switch-on-whatsapps-ai", "title": "Lesson 5: Should you switch on WhatsApp's AI?", "file": "05-should-you-switch-on-whatsapps-ai.html", "duration_minutes": 5, "video_filename": "L5_whatsapp_ai_rules.mp4",
-          "summary": "WhatsApp is adding a built-in AI assistant. Learn what it can safely answer, what it must never answer, write your AI Rules card and test it before customers see it." },
-        { "slug": "test-share-and-your-next-step", "title": "Lesson 6: Test, share & your next step", "file": "06-test-share-and-your-next-step.html", "duration_minutes": 4, "video_filename": "L6_test_share_next.mp4",
-          "summary": "Do a final live test, share your form with a ready-to-paste caption, and book your seat at the free live workshop." }
+        {
+          "slug": "pick-the-lead-you-can-actually-get",
+          "title": "Lesson 1: Pick the lead you can actually get",
+          "file": "01-pick-the-lead-you-can-actually-get.html",
+          "duration_minutes": 4,
+          "video_filename": "L1_pick_your_lead.mp4",
+          "summary": "Why leads slip away in busy WhatsApp inboxes, and the One Offer Rule: pick one specific offer (like a R250 basic car wash or a free geyser check quote), decide who needs it and where you'll share it this week."
+        },
+        {
+          "slug": "build-your-free-lead-capture-form",
+          "title": "Lesson 2: Build your free lead capture form",
+          "file": "02-build-your-free-lead-capture-form.html",
+          "duration_minutes": 7,
+          "video_filename": "L2_build_your_form.mp4",
+          "summary": "Build a free, mobile-friendly Tally.so form that asks only for what you need: name, WhatsApp number and enquiry. Includes the Tally blueprint."
+        },
+        {
+          "slug": "write-your-confirmation-message-with-ai",
+          "title": "Lesson 3: Write your confirmation message with AI",
+          "file": "03-write-your-confirmation-message-with-ai.html",
+          "duration_minutes": 3,
+          "video_filename": "L3_confirmation_with_ai.mp4",
+          "summary": "Use a free AI tool and a copy-and-paste prompt to write a short, friendly confirmation message."
+        },
+        {
+          "slug": "automate-your-lead-notification-with-make",
+          "title": "Lesson 4: Automate your lead notification with Make.com",
+          "file": "04-automate-your-lead-notification-with-make.html",
+          "duration_minutes": 15,
+          "video_filename": "L4_automate_with_make.mp4",
+          "summary": "Connect your form to Make.com so you get an email the moment someone enquires. Includes the ready-to-import Make blueprint."
+        },
+        {
+          "slug": "should-you-switch-on-whatsapps-ai",
+          "title": "Lesson 5: Should you switch on WhatsApp's AI?",
+          "file": "05-should-you-switch-on-whatsapps-ai.html",
+          "duration_minutes": 5,
+          "video_filename": "L5_whatsapp_ai_rules.mp4",
+          "summary": "WhatsApp is adding a built-in AI assistant. Learn what it can safely answer, what it must never answer, write your AI Rules card and test it before customers see it."
+        },
+        {
+          "slug": "test-share-and-your-next-step",
+          "title": "Lesson 6: Test, share & your next step",
+          "file": "06-test-share-and-your-next-step.html",
+          "duration_minutes": 4,
+          "video_filename": "L6_test_share_next.mp4",
+          "summary": "Do a final live test, share your form with a ready-to-paste caption, and book your seat at the free live workshop."
+        }
+      ]
+    },
+    {
+      "slug": "how-ai-works",
+      "title": "How AI Works",
+      "subtitle": "What it is, what it's good for, and how to use it safely",
+      "description": "Free: what AI actually is in plain language, which free tools to use, how to ask so you get a good answer the first time, when not to trust it, and how to use it without burning data.",
+      "price_zar": 0,
+      "is_free": true,
+      "order": 2,
+      "duration_label": "45 – 60 minutes",
+      "outcome": "One free AI tool set up on your phone, a prompt formula that works the first time, a 3-question check for AI answers and 10 everyday prompts",
+      "lessons": [
+        {
+          "slug": "what-ai-actually-is",
+          "title": "Lesson 1: What AI actually is (and isn't)",
+          "file": "01-what-ai-actually-is.html",
+          "duration_minutes": 7,
+          "video_filename": "HAW_L1_what_ai_is.mp4",
+          "summary": "AI in one sentence: very good autocomplete. What it's brilliant at, what it can't do, and why it only knows what you tell it."
+        },
+        {
+          "slug": "pick-your-free-ai-tool",
+          "title": "Lesson 2: Pick your free AI tool",
+          "file": "02-pick-your-free-ai-tool.html",
+          "duration_minutes": 8,
+          "video_filename": "HAW_L2_pick_a_tool.mp4",
+          "summary": "Meta AI, ChatGPT, Copilot or Gemini: which free tool suits you, how to set it up on your phone and your first test prompt."
+        },
+        {
+          "slug": "prompts-that-work-the-first-time",
+          "title": "Lesson 3: Prompts that work the first time",
+          "file": "03-prompts-that-work-the-first-time.html",
+          "duration_minutes": 10,
+          "video_filename": "HAW_L3_prompts.mp4",
+          "summary": "The R.T.F. formula (role, task, format) and add-ons that get shorter, better answers with less back-and-forth."
+        },
+        {
+          "slug": "when-ai-gets-it-wrong",
+          "title": "Lesson 4: When AI gets it wrong, and what never to share",
+          "file": "04-when-ai-gets-it-wrong.html",
+          "duration_minutes": 7,
+          "video_filename": "HAW_L4_when_wrong.mp4",
+          "summary": "Why AI can be confidently wrong, a 3-question check before you use an answer, and what personal information to keep out (POPIA)."
+        },
+        {
+          "slug": "use-ai-on-a-data-budget",
+          "title": "Lesson 5: Use AI on a data budget",
+          "file": "05-use-ai-on-a-data-budget.html",
+          "duration_minutes": 9,
+          "video_filename": "HAW_L5_data_budget.mp4",
+          "summary": "What uses data and what doesn't, three phone settings that save the most, free Wi-Fi and buying data smarter."
+        },
+        {
+          "slug": "10-everyday-tasks-and-your-next-step",
+          "title": "Lesson 6: 10 everyday tasks & your next step",
+          "file": "06-10-everyday-tasks-and-your-next-step.html",
+          "duration_minutes": 10,
+          "video_filename": "HAW_L6_tasks_next.mp4",
+          "summary": "10 copy-and-paste prompts for business and life, all text-only, and where to go next."
+        }
       ]
     },
     {
@@ -32,22 +129,58 @@
       "description": "Build a complete lead system with AI and automation. No code. A working lead system with follow-ups (Tally + Make) you can share today.",
       "price_zar": 699,
       "is_free": false,
-      "order": 2,
+      "order": 3,
       "duration_label": "2 – 3 hours",
       "outcome": "A complete, working lead system with follow-ups (Tally + Make) you can share today",
       "lessons": [
-        { "slug": "fix-your-leaky-funnel", "title": "Module 1: Fix your leaky funnel", "file": "01-fix-your-leaky-funnel.html", "duration_minutes": 12, "video_filename": "GML_M1_leaky_funnel.mp4",
-          "summary": "Find where your leads come from and how each one gets lost. The fix: one offer → one form → automatic notification." },
-        { "slug": "craft-your-one-offer", "title": "Module 2: Craft your One Offer", "file": "02-craft-your-one-offer.html", "duration_minutes": 15, "video_filename": "GML_M2_one_offer.mp4",
-          "summary": "Craft one specific offer that solves a small, urgent problem and is easy to share." },
-        { "slug": "build-your-lead-form-with-ai", "title": "Module 3: Build your lead form with AI", "file": "03-build-your-lead-form-with-ai.html", "duration_minutes": 20, "video_filename": "GML_M3_form_with_ai.mp4",
-          "summary": "Use AI to write your form title, description and field labels, then build it in Tally." },
-        { "slug": "write-follow-ups-with-ai", "title": "Module 4: Write follow-ups with AI", "file": "04-write-follow-ups-with-ai.html", "duration_minutes": 14, "video_filename": "GML_M4_followups.mp4",
-          "summary": "Prompts for a confirmation message and a polite 24-hour follow-up." },
-        { "slug": "automate-your-lead-system", "title": "Module 5: Automate your lead system", "file": "05-automate-your-lead-system.html", "duration_minutes": 50, "video_filename": "GML_M5_automate.mp4",
-          "summary": "Import the Make blueprint (Tally → Email), test end-to-end and switch it on." },
-        { "slug": "share-and-get-your-first-lead", "title": "Module 6: Share & get your first lead", "file": "06-share-and-get-your-first-lead.html", "duration_minutes": 12, "video_filename": "GML_M6_share.mp4",
-          "summary": "Three ready-to-use captions for WhatsApp Status, Facebook Groups and past customers." }
+        {
+          "slug": "fix-your-leaky-funnel",
+          "title": "Module 1: Fix your leaky funnel",
+          "file": "01-fix-your-leaky-funnel.html",
+          "duration_minutes": 12,
+          "video_filename": "GML_M1_leaky_funnel.mp4",
+          "summary": "Find where your leads come from and how each one gets lost. The fix: one offer → one form → automatic notification."
+        },
+        {
+          "slug": "craft-your-one-offer",
+          "title": "Module 2: Craft your One Offer",
+          "file": "02-craft-your-one-offer.html",
+          "duration_minutes": 15,
+          "video_filename": "GML_M2_one_offer.mp4",
+          "summary": "Craft one specific offer that solves a small, urgent problem and is easy to share."
+        },
+        {
+          "slug": "build-your-lead-form-with-ai",
+          "title": "Module 3: Build your lead form with AI",
+          "file": "03-build-your-lead-form-with-ai.html",
+          "duration_minutes": 20,
+          "video_filename": "GML_M3_form_with_ai.mp4",
+          "summary": "Use AI to write your form title, description and field labels, then build it in Tally."
+        },
+        {
+          "slug": "write-follow-ups-with-ai",
+          "title": "Module 4: Write follow-ups with AI",
+          "file": "04-write-follow-ups-with-ai.html",
+          "duration_minutes": 14,
+          "video_filename": "GML_M4_followups.mp4",
+          "summary": "Prompts for a confirmation message and a polite 24-hour follow-up."
+        },
+        {
+          "slug": "automate-your-lead-system",
+          "title": "Module 5: Automate your lead system",
+          "file": "05-automate-your-lead-system.html",
+          "duration_minutes": 50,
+          "video_filename": "GML_M5_automate.mp4",
+          "summary": "Import the Make blueprint (Tally → Email), test end-to-end and switch it on."
+        },
+        {
+          "slug": "share-and-get-your-first-lead",
+          "title": "Module 6: Share & get your first lead",
+          "file": "06-share-and-get-your-first-lead.html",
+          "duration_minutes": 12,
+          "video_filename": "GML_M6_share.mp4",
+          "summary": "Three ready-to-use captions for WhatsApp Status, Facebook Groups and past customers."
+        }
       ]
     },
     {
@@ -57,22 +190,58 @@
       "description": "Build 3 working automations in Make.com: Leads → Google Sheet, Quote request → Instant confirmation, and Follow-up after 24 hours.",
       "price_zar": 999,
       "is_free": false,
-      "order": 3,
+      "order": 4,
       "duration_label": "3 – 4 hours",
       "outcome": "Build 3 working automations in Make.com (Leads → Sheet, Quote confirmation, Follow-up after 24 hours)",
       "lessons": [
-        { "slug": "automation-mindset", "title": "Module 1: Automation mindset", "file": "01-automation-mindset.html", "duration_minutes": 12, "video_filename": "ASH_M1_mindset.mp4",
-          "summary": "What to automate (repetitive, frequent, rule-based) and what not to. List three weekly tasks to automate." },
-        { "slug": "make-com-essentials", "title": "Module 2: Make.com essentials", "file": "02-make-com-essentials.html", "duration_minutes": 25, "video_filename": "ASH_M2_make_essentials.mp4",
-          "summary": "Scenarios, triggers, actions and filters – and how to test safely with Run once." },
-        { "slug": "leads-to-google-sheet", "title": "Module 3: Automation 1 – Leads → Google Sheet", "file": "03-leads-to-google-sheet.html", "duration_minutes": 40, "video_filename": "ASH_M3_leads_to_sheet.mp4",
-          "summary": "Save every lead to a Google Sheet automatically. Includes the importable blueprint." },
-        { "slug": "quote-request-instant-confirmation", "title": "Module 4: Automation 2 – Quote request → Instant confirmation", "file": "04-quote-request-instant-confirmation.html", "duration_minutes": 45, "video_filename": "ASH_M4_quote_confirmation.mp4",
-          "summary": "Send an instant confirmation the moment someone requests a quote." },
-        { "slug": "follow-up-after-24-hours", "title": "Module 5: Automation 3 – Follow-up after 24 hours", "file": "05-follow-up-after-24-hours.html", "duration_minutes": 50, "video_filename": "ASH_M5_followup_24h.mp4",
-          "summary": "Recover warm leads with a polite follow-up after 24 hours – tested safely with a short delay first." },
-        { "slug": "troubleshooting-and-next-steps", "title": "Module 6: Troubleshooting & next steps", "file": "06-troubleshooting-and-next-steps.html", "duration_minutes": 15, "video_filename": "ASH_M6_troubleshoot_upsell.mp4",
-          "summary": "Fix common issues with a step-by-step testing checklist, and plan what to build next." }
+        {
+          "slug": "automation-mindset",
+          "title": "Module 1: Automation mindset",
+          "file": "01-automation-mindset.html",
+          "duration_minutes": 12,
+          "video_filename": "ASH_M1_mindset.mp4",
+          "summary": "What to automate (repetitive, frequent, rule-based) and what not to. List three weekly tasks to automate."
+        },
+        {
+          "slug": "make-com-essentials",
+          "title": "Module 2: Make.com essentials",
+          "file": "02-make-com-essentials.html",
+          "duration_minutes": 25,
+          "video_filename": "ASH_M2_make_essentials.mp4",
+          "summary": "Scenarios, triggers, actions and filters – and how to test safely with Run once."
+        },
+        {
+          "slug": "leads-to-google-sheet",
+          "title": "Module 3: Automation 1 – Leads → Google Sheet",
+          "file": "03-leads-to-google-sheet.html",
+          "duration_minutes": 40,
+          "video_filename": "ASH_M3_leads_to_sheet.mp4",
+          "summary": "Save every lead to a Google Sheet automatically. Includes the importable blueprint."
+        },
+        {
+          "slug": "quote-request-instant-confirmation",
+          "title": "Module 4: Automation 2 – Quote request → Instant confirmation",
+          "file": "04-quote-request-instant-confirmation.html",
+          "duration_minutes": 45,
+          "video_filename": "ASH_M4_quote_confirmation.mp4",
+          "summary": "Send an instant confirmation the moment someone requests a quote."
+        },
+        {
+          "slug": "follow-up-after-24-hours",
+          "title": "Module 5: Automation 3 – Follow-up after 24 hours",
+          "file": "05-follow-up-after-24-hours.html",
+          "duration_minutes": 50,
+          "video_filename": "ASH_M5_followup_24h.mp4",
+          "summary": "Recover warm leads with a polite follow-up after 24 hours – tested safely with a short delay first."
+        },
+        {
+          "slug": "troubleshooting-and-next-steps",
+          "title": "Module 6: Troubleshooting & next steps",
+          "file": "06-troubleshooting-and-next-steps.html",
+          "duration_minutes": 15,
+          "video_filename": "ASH_M6_troubleshoot_upsell.mp4",
+          "summary": "Fix common issues with a step-by-step testing checklist, and plan what to build next."
+        }
       ]
     },
     {
@@ -82,22 +251,58 @@
       "description": "Set up WhatsApp Business properly, write auto-replies with AI, and automate every enquiry into a Google Sheet and your inbox.",
       "price_zar": 699,
       "is_free": false,
-      "order": 4,
+      "order": 5,
       "duration_label": "2 – 2.5 hours",
       "outcome": "Capture leads from WhatsApp, auto-reply with AI, and save every enquiry to a Google Sheet automatically",
       "lessons": [
-        { "slug": "whatsapp-first-where-leads-are-lost", "title": "Module 1: WhatsApp-first – where leads are lost", "file": "01-whatsapp-first-where-leads-are-lost.html", "duration_minutes": 18, "video_filename": "AWB_M1_leaks.mp4",
-          "summary": "The 5 ways WhatsApp leads slip away, a 7-day audit, and your leak in rands." },
-        { "slug": "create-your-whatsapp-lead-capture", "title": "Module 2: Create your WhatsApp lead capture", "file": "02-create-your-whatsapp-lead-capture.html", "duration_minutes": 30, "video_filename": "AWB_M2_capture.mp4",
-          "summary": "Set up WhatsApp Business (profile, catalogue, labels), a Tally enquiry form, a click-to-chat link and a QR code." },
-        { "slug": "write-auto-replies-with-ai", "title": "Module 3: Write auto-replies with AI", "file": "03-write-auto-replies-with-ai.html", "duration_minutes": 18, "video_filename": "AWB_M3_auto_replies.mp4",
-          "summary": "One prompt that writes your greeting, away message and 5 quick replies." },
-        { "slug": "automate-whatsapp-enquiries-to-sheet-and-email", "title": "Module 4: Automate WhatsApp enquiries → Sheet + email", "file": "04-automate-whatsapp-enquiries-to-sheet-and-email.html", "duration_minutes": 50, "video_filename": "AWB_M4_automate.mp4",
-          "summary": "Import the Make blueprint (Tally → Google Sheet + email), test it and switch it on. Plus the optional WhatsApp Cloud API upgrade." },
-        { "slug": "qualify-leads-automatically", "title": "Module 5: Qualify leads automatically", "file": "05-qualify-leads-automatically.html", "duration_minutes": 22, "video_filename": "AWB_M5_qualify.mp4",
-          "summary": "Score leads HOT, WARM or COLD and route hot leads to the top of your inbox. Includes the qualifier blueprint." },
-        { "slug": "share-and-next-steps", "title": "Module 6: Share & next steps", "file": "06-share-and-next-steps.html", "duration_minutes": 12, "video_filename": "AWB_M6_share.mp4",
-          "summary": "Put your lead link in 6 places, captions to share, and a 15-minute weekly routine." }
+        {
+          "slug": "whatsapp-first-where-leads-are-lost",
+          "title": "Module 1: WhatsApp-first – where leads are lost",
+          "file": "01-whatsapp-first-where-leads-are-lost.html",
+          "duration_minutes": 18,
+          "video_filename": "AWB_M1_leaks.mp4",
+          "summary": "The 5 ways WhatsApp leads slip away, a 7-day audit, and your leak in rands."
+        },
+        {
+          "slug": "create-your-whatsapp-lead-capture",
+          "title": "Module 2: Create your WhatsApp lead capture",
+          "file": "02-create-your-whatsapp-lead-capture.html",
+          "duration_minutes": 30,
+          "video_filename": "AWB_M2_capture.mp4",
+          "summary": "Set up WhatsApp Business (profile, catalogue, labels), a Tally enquiry form, a click-to-chat link and a QR code."
+        },
+        {
+          "slug": "write-auto-replies-with-ai",
+          "title": "Module 3: Write auto-replies with AI",
+          "file": "03-write-auto-replies-with-ai.html",
+          "duration_minutes": 18,
+          "video_filename": "AWB_M3_auto_replies.mp4",
+          "summary": "One prompt that writes your greeting, away message and 5 quick replies."
+        },
+        {
+          "slug": "automate-whatsapp-enquiries-to-sheet-and-email",
+          "title": "Module 4: Automate WhatsApp enquiries → Sheet + email",
+          "file": "04-automate-whatsapp-enquiries-to-sheet-and-email.html",
+          "duration_minutes": 50,
+          "video_filename": "AWB_M4_automate.mp4",
+          "summary": "Import the Make blueprint (Tally → Google Sheet + email), test it and switch it on. Plus the optional WhatsApp Cloud API upgrade."
+        },
+        {
+          "slug": "qualify-leads-automatically",
+          "title": "Module 5: Qualify leads automatically",
+          "file": "05-qualify-leads-automatically.html",
+          "duration_minutes": 22,
+          "video_filename": "AWB_M5_qualify.mp4",
+          "summary": "Score leads HOT, WARM or COLD and route hot leads to the top of your inbox. Includes the qualifier blueprint."
+        },
+        {
+          "slug": "share-and-next-steps",
+          "title": "Module 6: Share & next steps",
+          "file": "06-share-and-next-steps.html",
+          "duration_minutes": 12,
+          "video_filename": "AWB_M6_share.mp4",
+          "summary": "Put your lead link in 6 places, captions to share, and a 15-minute weekly routine."
+        }
       ]
     },
     {
@@ -107,22 +312,58 @@
       "description": "Build a price list and quote template, turn enquiries into quotes with AI, and automate quote requests into drafted quotes in your inbox.",
       "price_zar": 799,
       "is_free": false,
-      "order": 5,
+      "order": 6,
       "duration_label": "2.5 – 3 hours",
       "outcome": "Generate accurate quotes with AI from your own price list, and receive a drafted quote automatically when someone fills in your form",
       "lessons": [
-        { "slug": "what-makes-a-quote-win", "title": "Module 1: What makes a quote win", "file": "01-what-makes-a-quote-win.html", "duration_minutes": 15, "video_filename": "AQP_M1_winning_quote.mp4",
-          "summary": "Speed, clarity, trust and ease – plus the CPA, VAT and certificate basics. A checklist for every quote." },
-        { "slug": "build-your-price-list-and-quote-template", "title": "Module 2: Build your price list & quote template", "file": "02-build-your-price-list-and-quote-template.html", "duration_minutes": 30, "video_filename": "AQP_M2_template.mp4",
-          "summary": "A price list AI can work from and a Google Docs quote template with placeholders." },
-        { "slug": "generate-quotes-from-enquiries-with-ai", "title": "Module 3: Generate quotes from enquiries with AI", "file": "03-generate-quotes-from-enquiries-with-ai.html", "duration_minutes": 25, "video_filename": "AQP_M3_ai_quotes.mp4",
-          "summary": "The master quote prompt that turns messy WhatsApp enquiries into draft quotes – using only your prices." },
-        { "slug": "proposals-for-bigger-jobs", "title": "Module 4: Proposals for bigger jobs", "file": "04-proposals-for-bigger-jobs.html", "duration_minutes": 22, "video_filename": "AQP_M4_proposals.mp4",
-          "summary": "A 1-page proposal structure with Good / Better / Best options, written with AI." },
-        { "slug": "automate-quote-requests", "title": "Module 5: Automate – quote request → drafted quote", "file": "05-automate-quote-requests.html", "duration_minutes": 45, "video_filename": "AQP_M5_automate.mp4",
-          "summary": "Tally → Make → (optional OpenAI) → drafted quote in your inbox, plus an instant customer confirmation. Includes the blueprint." },
-        { "slug": "follow-up-and-win-the-job", "title": "Module 6: Follow up & win the job", "file": "06-follow-up-and-win-the-job.html", "duration_minutes": 15, "video_filename": "AQP_M6_follow_up.mp4",
-          "summary": "Day 1, 3 and 7 follow-ups, a quote tracker and learning from lost quotes." }
+        {
+          "slug": "what-makes-a-quote-win",
+          "title": "Module 1: What makes a quote win",
+          "file": "01-what-makes-a-quote-win.html",
+          "duration_minutes": 15,
+          "video_filename": "AQP_M1_winning_quote.mp4",
+          "summary": "Speed, clarity, trust and ease – plus the CPA, VAT and certificate basics. A checklist for every quote."
+        },
+        {
+          "slug": "build-your-price-list-and-quote-template",
+          "title": "Module 2: Build your price list & quote template",
+          "file": "02-build-your-price-list-and-quote-template.html",
+          "duration_minutes": 30,
+          "video_filename": "AQP_M2_template.mp4",
+          "summary": "A price list AI can work from and a Google Docs quote template with placeholders."
+        },
+        {
+          "slug": "generate-quotes-from-enquiries-with-ai",
+          "title": "Module 3: Generate quotes from enquiries with AI",
+          "file": "03-generate-quotes-from-enquiries-with-ai.html",
+          "duration_minutes": 25,
+          "video_filename": "AQP_M3_ai_quotes.mp4",
+          "summary": "The master quote prompt that turns messy WhatsApp enquiries into draft quotes – using only your prices."
+        },
+        {
+          "slug": "proposals-for-bigger-jobs",
+          "title": "Module 4: Proposals for bigger jobs",
+          "file": "04-proposals-for-bigger-jobs.html",
+          "duration_minutes": 22,
+          "video_filename": "AQP_M4_proposals.mp4",
+          "summary": "A 1-page proposal structure with Good / Better / Best options, written with AI."
+        },
+        {
+          "slug": "automate-quote-requests",
+          "title": "Module 5: Automate – quote request → drafted quote",
+          "file": "05-automate-quote-requests.html",
+          "duration_minutes": 45,
+          "video_filename": "AQP_M5_automate.mp4",
+          "summary": "Tally → Make → (optional OpenAI) → drafted quote in your inbox, plus an instant customer confirmation. Includes the blueprint."
+        },
+        {
+          "slug": "follow-up-and-win-the-job",
+          "title": "Module 6: Follow up & win the job",
+          "file": "06-follow-up-and-win-the-job.html",
+          "duration_minutes": 15,
+          "video_filename": "AQP_M6_follow_up.mp4",
+          "summary": "Day 1, 3 and 7 follow-ups, a quote tracker and learning from lost quotes."
+        }
       ]
     },
     {
@@ -132,20 +373,50 @@
       "description": "Claim and complete your Google Business Profile, post weekly and reply to every review with AI – to win more local customers.",
       "price_zar": 499,
       "is_free": false,
-      "order": 6,
+      "order": 7,
       "duration_label": "1.5 – 2 hours",
       "outcome": "A complete, active Google Business Profile with a month of posts, review replies and a weekly 15-minute routine",
       "lessons": [
-        { "slug": "claim-and-verify-your-profile", "title": "Module 1: Claim & verify your profile", "file": "01-claim-and-verify-your-profile.html", "duration_minutes": 18, "video_filename": "GBP_M1_claim.mp4",
-          "summary": "Claim or create your profile, choose the right name, category and service area, and pass video verification." },
-        { "slug": "complete-your-profile-with-ai", "title": "Module 2: Complete your profile with AI", "file": "02-complete-your-profile-with-ai.html", "duration_minutes": 22, "video_filename": "GBP_M2_complete.mp4",
-          "summary": "AI-written description and services, holiday hours, photos and quick wins for a 100% complete profile." },
-        { "slug": "weekly-posts-in-15-minutes", "title": "Module 3: Weekly posts in 15 minutes", "file": "03-weekly-posts-in-15-minutes.html", "duration_minutes": 28, "video_filename": "GBP_M3_posts.mp4",
-          "summary": "A 4-week post rotation and one prompt that writes a month of posts." },
-        { "slug": "reply-to-every-review", "title": "Module 4: Reply to every review", "file": "04-reply-to-every-review.html", "duration_minutes": 18, "video_filename": "GBP_M4_reviews.mp4",
-          "summary": "AI prompts for positive and negative review replies – and what never to say." },
-        { "slug": "track-results-and-next-steps", "title": "Module 5: Track results & next steps", "file": "05-track-results-and-next-steps.html", "duration_minutes": 12, "video_filename": "GBP_M5_track.mp4",
-          "summary": "Read your Performance numbers, use search terms for ideas, and a weekly routine." }
+        {
+          "slug": "claim-and-verify-your-profile",
+          "title": "Module 1: Claim & verify your profile",
+          "file": "01-claim-and-verify-your-profile.html",
+          "duration_minutes": 18,
+          "video_filename": "GBP_M1_claim.mp4",
+          "summary": "Claim or create your profile, choose the right name, category and service area, and pass video verification."
+        },
+        {
+          "slug": "complete-your-profile-with-ai",
+          "title": "Module 2: Complete your profile with AI",
+          "file": "02-complete-your-profile-with-ai.html",
+          "duration_minutes": 22,
+          "video_filename": "GBP_M2_complete.mp4",
+          "summary": "AI-written description and services, holiday hours, photos and quick wins for a 100% complete profile."
+        },
+        {
+          "slug": "weekly-posts-in-15-minutes",
+          "title": "Module 3: Weekly posts in 15 minutes",
+          "file": "03-weekly-posts-in-15-minutes.html",
+          "duration_minutes": 28,
+          "video_filename": "GBP_M3_posts.mp4",
+          "summary": "A 4-week post rotation and one prompt that writes a month of posts."
+        },
+        {
+          "slug": "reply-to-every-review",
+          "title": "Module 4: Reply to every review",
+          "file": "04-reply-to-every-review.html",
+          "duration_minutes": 18,
+          "video_filename": "GBP_M4_reviews.mp4",
+          "summary": "AI prompts for positive and negative review replies – and what never to say."
+        },
+        {
+          "slug": "track-results-and-next-steps",
+          "title": "Module 5: Track results & next steps",
+          "file": "05-track-results-and-next-steps.html",
+          "duration_minutes": 12,
+          "video_filename": "GBP_M5_track.mp4",
+          "summary": "Read your Performance numbers, use search terms for ideas, and a weekly routine."
+        }
       ]
     },
     {
@@ -155,18 +426,42 @@
       "description": "Ask every customer for a review the right way, automate review requests after each job, and reply with AI – POPIA-safe and within Google's rules.",
       "price_zar": 499,
       "is_free": false,
-      "order": 7,
+      "order": 8,
       "duration_label": "1.5 – 2 hours",
       "outcome": "An automated, POPIA-safe review request after every job and a calm process for replying to every review",
       "lessons": [
-        { "slug": "the-rules-of-reviews", "title": "Module 1: The rules of reviews", "file": "01-the-rules-of-reviews.html", "duration_minutes": 12, "video_filename": "ARR_M1_rules.mp4",
-          "summary": "Google's policies (no incentives, no gating, no fakes), the CPA and POPIA – what's allowed and what works." },
-        { "slug": "your-review-link-and-request-messages", "title": "Module 2: Your review link & request messages", "file": "02-your-review-link-and-request-messages.html", "duration_minutes": 22, "video_filename": "ARR_M2_link_messages.mp4",
-          "summary": "Get your direct review link and QR code, and write request messages with AI." },
-        { "slug": "automate-review-requests", "title": "Module 3: Automate review requests", "file": "03-automate-review-requests.html", "duration_minutes": 35, "video_filename": "ARR_M3_automate.mp4",
-          "summary": "Mark a job Done in your sheet and the review request goes out automatically. Includes the blueprint." },
-        { "slug": "reply-with-ai-and-handle-bad-reviews", "title": "Module 4: Reply with AI & handle bad reviews", "file": "04-reply-with-ai-and-handle-bad-reviews.html", "duration_minutes": 22, "video_filename": "ARR_M4_replies.mp4",
-          "summary": "The A.C.T. method for negative reviews, AI reply prompts and monthly reputation tracking." }
+        {
+          "slug": "the-rules-of-reviews",
+          "title": "Module 1: The rules of reviews",
+          "file": "01-the-rules-of-reviews.html",
+          "duration_minutes": 12,
+          "video_filename": "ARR_M1_rules.mp4",
+          "summary": "Google's policies (no incentives, no gating, no fakes), the CPA and POPIA – what's allowed and what works."
+        },
+        {
+          "slug": "your-review-link-and-request-messages",
+          "title": "Module 2: Your review link & request messages",
+          "file": "02-your-review-link-and-request-messages.html",
+          "duration_minutes": 22,
+          "video_filename": "ARR_M2_link_messages.mp4",
+          "summary": "Get your direct review link and QR code, and write request messages with AI."
+        },
+        {
+          "slug": "automate-review-requests",
+          "title": "Module 3: Automate review requests",
+          "file": "03-automate-review-requests.html",
+          "duration_minutes": 35,
+          "video_filename": "ARR_M3_automate.mp4",
+          "summary": "Mark a job Done in your sheet and the review request goes out automatically. Includes the blueprint."
+        },
+        {
+          "slug": "reply-with-ai-and-handle-bad-reviews",
+          "title": "Module 4: Reply with AI & handle bad reviews",
+          "file": "04-reply-with-ai-and-handle-bad-reviews.html",
+          "duration_minutes": 22,
+          "video_filename": "ARR_M4_replies.mp4",
+          "summary": "The A.C.T. method for negative reviews, AI reply prompts and monthly reputation tracking."
+        }
       ]
     },
     {
@@ -176,20 +471,50 @@
       "description": "Write polite quote follow-ups and payment reminders with AI, and automate a 24-hour, 3-day and 7-day sequence that stops when customers reply or pay.",
       "price_zar": 549,
       "is_free": false,
-      "order": 8,
+      "order": 9,
       "duration_label": "2 – 2.5 hours",
       "outcome": "Automated 24h / 3-day / 7-day follow-up and payment reminder sequences that win back quiet quotes and get invoices paid",
       "lessons": [
-        { "slug": "why-follow-ups-get-you-paid", "title": "Module 1: Why follow-ups get you paid", "file": "01-why-follow-ups-get-you-paid.html", "duration_minutes": 12, "video_filename": "AFU_M1_why.mp4",
-          "summary": "Work out what quiet quotes and late invoices cost you, and the rules that keep follow-ups welcome." },
-        { "slug": "write-your-follow-up-sequences-with-ai", "title": "Module 2: Write your follow-up sequences with AI", "file": "02-write-your-follow-up-sequences-with-ai.html", "duration_minutes": 25, "video_filename": "AFU_M2_write.mp4",
-          "summary": "Prompts for a 3-step quote follow-up and 4 payment reminders in your own voice." },
-        { "slug": "automate-the-24h-3-day-7-day-sequence", "title": "Module 3: Automate the 24h → 3-day → 7-day sequence", "file": "03-automate-the-24h-3-day-7-day-sequence.html", "duration_minutes": 45, "video_filename": "AFU_M3_automate.mp4",
-          "summary": "A daily Make scenario that sends the right message on the right day and stops when status changes. Includes the blueprint." },
-        { "slug": "payment-reminders-that-keep-customers", "title": "Module 4: Payment reminders that keep customers", "file": "04-payment-reminders-that-keep-customers.html", "duration_minutes": 22, "video_filename": "AFU_M4_payments.mp4",
-          "summary": "Prevent late payment, the escalation ladder, a letter of demand prompt and what the law allows." },
-        { "slug": "track-stop-and-improve", "title": "Module 5: Track, stop & improve", "file": "05-track-stop-and-improve.html", "duration_minutes": 12, "video_filename": "AFU_M5_track.mp4",
-          "summary": "A monthly 10-minute review, improving messages with AI, and keeping your data clean." }
+        {
+          "slug": "why-follow-ups-get-you-paid",
+          "title": "Module 1: Why follow-ups get you paid",
+          "file": "01-why-follow-ups-get-you-paid.html",
+          "duration_minutes": 12,
+          "video_filename": "AFU_M1_why.mp4",
+          "summary": "Work out what quiet quotes and late invoices cost you, and the rules that keep follow-ups welcome."
+        },
+        {
+          "slug": "write-your-follow-up-sequences-with-ai",
+          "title": "Module 2: Write your follow-up sequences with AI",
+          "file": "02-write-your-follow-up-sequences-with-ai.html",
+          "duration_minutes": 25,
+          "video_filename": "AFU_M2_write.mp4",
+          "summary": "Prompts for a 3-step quote follow-up and 4 payment reminders in your own voice."
+        },
+        {
+          "slug": "automate-the-24h-3-day-7-day-sequence",
+          "title": "Module 3: Automate the 24h → 3-day → 7-day sequence",
+          "file": "03-automate-the-24h-3-day-7-day-sequence.html",
+          "duration_minutes": 45,
+          "video_filename": "AFU_M3_automate.mp4",
+          "summary": "A daily Make scenario that sends the right message on the right day and stops when status changes. Includes the blueprint."
+        },
+        {
+          "slug": "payment-reminders-that-keep-customers",
+          "title": "Module 4: Payment reminders that keep customers",
+          "file": "04-payment-reminders-that-keep-customers.html",
+          "duration_minutes": 22,
+          "video_filename": "AFU_M4_payments.mp4",
+          "summary": "Prevent late payment, the escalation ladder, a letter of demand prompt and what the law allows."
+        },
+        {
+          "slug": "track-stop-and-improve",
+          "title": "Module 5: Track, stop & improve",
+          "file": "05-track-stop-and-improve.html",
+          "duration_minutes": 12,
+          "video_filename": "AFU_M5_track.mp4",
+          "summary": "A monthly 10-minute review, improving messages with AI, and keeping your data clean."
+        }
       ]
     },
     {
@@ -199,20 +524,50 @@
       "description": "Answer booking enquiries in seconds, cut no-shows with deposits and reminders, fill quiet days with specials, and get more reviews – with AI.",
       "price_zar": 549,
       "is_free": false,
-      "order": 9,
+      "order": 10,
       "duration_label": "1.5 – 2 hours",
       "outcome": "A salon booking system with AI quick replies, a deposit policy, a month of specials and rebooking messages",
       "lessons": [
-        { "slug": "booking-enquiries-on-autopilot", "title": "Module 1: Booking enquiries on autopilot", "file": "01-booking-enquiries-on-autopilot.html", "duration_minutes": 22, "video_filename": "SAL_M1_enquiries.mp4",
-          "summary": "AI-written greeting, away and salon quick replies, plus your catalogue as a price list." },
-        { "slug": "online-booking-deposits-and-no-shows", "title": "Module 2: Online booking, deposits & no-shows", "file": "02-online-booking-deposits-and-no-shows.html", "duration_minutes": 28, "video_filename": "SAL_M2_booking.mp4",
-          "summary": "Set up a booking link, write a fair deposit and cancellation policy, and send reminders." },
-        { "slug": "specials-and-social-posts-with-ai", "title": "Module 3: Specials & social posts with AI", "file": "03-specials-and-social-posts-with-ai.html", "duration_minutes": 28, "video_filename": "SAL_M3_specials.mp4",
-          "summary": "Fill quiet days with specials and plan a month of posts in one sitting." },
-        { "slug": "aftercare-rebooking-and-loyalty", "title": "Module 4: Aftercare, rebooking & loyalty", "file": "04-aftercare-rebooking-and-loyalty.html", "duration_minutes": 22, "video_filename": "SAL_M4_rebook.mp4",
-          "summary": "Aftercare, rebook, birthday and win-back messages, patch-test reminders and POPIA-safe client lists." },
-        { "slug": "reviews-and-your-weekly-routine", "title": "Module 5: Reviews & your weekly routine", "file": "05-reviews-and-your-weekly-routine.html", "duration_minutes": 18, "video_filename": "SAL_M5_reviews.mp4",
-          "summary": "Ask every client for a review and a 20-minute weekly salon routine." }
+        {
+          "slug": "booking-enquiries-on-autopilot",
+          "title": "Module 1: Booking enquiries on autopilot",
+          "file": "01-booking-enquiries-on-autopilot.html",
+          "duration_minutes": 22,
+          "video_filename": "SAL_M1_enquiries.mp4",
+          "summary": "AI-written greeting, away and salon quick replies, plus your catalogue as a price list."
+        },
+        {
+          "slug": "online-booking-deposits-and-no-shows",
+          "title": "Module 2: Online booking, deposits & no-shows",
+          "file": "02-online-booking-deposits-and-no-shows.html",
+          "duration_minutes": 28,
+          "video_filename": "SAL_M2_booking.mp4",
+          "summary": "Set up a booking link, write a fair deposit and cancellation policy, and send reminders."
+        },
+        {
+          "slug": "specials-and-social-posts-with-ai",
+          "title": "Module 3: Specials & social posts with AI",
+          "file": "03-specials-and-social-posts-with-ai.html",
+          "duration_minutes": 28,
+          "video_filename": "SAL_M3_specials.mp4",
+          "summary": "Fill quiet days with specials and plan a month of posts in one sitting."
+        },
+        {
+          "slug": "aftercare-rebooking-and-loyalty",
+          "title": "Module 4: Aftercare, rebooking & loyalty",
+          "file": "04-aftercare-rebooking-and-loyalty.html",
+          "duration_minutes": 22,
+          "video_filename": "SAL_M4_rebook.mp4",
+          "summary": "Aftercare, rebook, birthday and win-back messages, patch-test reminders and POPIA-safe client lists."
+        },
+        {
+          "slug": "reviews-and-your-weekly-routine",
+          "title": "Module 5: Reviews & your weekly routine",
+          "file": "05-reviews-and-your-weekly-routine.html",
+          "duration_minutes": 18,
+          "video_filename": "SAL_M5_reviews.mp4",
+          "summary": "Ask every client for a review and a 20-minute weekly salon routine."
+        }
       ]
     },
     {
@@ -222,20 +577,50 @@
       "description": "Triage emergency WhatsApps, get the right photos first time, quote faster with AI, follow up, and handle insurance jobs, CoCs and warranties.",
       "price_zar": 599,
       "is_free": false,
-      "order": 10,
+      "order": 11,
       "duration_label": "2 – 2.5 hours",
       "outcome": "A trade-ready WhatsApp and quoting system: emergency triage, photo-based quotes, follow-ups and a job and warranty register",
       "lessons": [
-        { "slug": "whatsapp-for-trades-emergency-vs-routine", "title": "Module 1: WhatsApp for trades – emergency vs routine", "file": "01-whatsapp-for-trades-emergency-vs-routine.html", "duration_minutes": 22, "video_filename": "PE_M1_triage.mp4",
-          "summary": "A greeting that triages emergencies with safety steps, and trade quick replies." },
-        { "slug": "get-the-right-info-first-time", "title": "Module 2: Get the right info first time", "file": "02-get-the-right-info-first-time.html", "duration_minutes": 22, "video_filename": "PE_M2_info.mp4",
-          "summary": "A trade enquiry form, the /photos quick reply and an AI job-card prompt." },
-        { "slug": "quote-faster-from-photos", "title": "Module 3: Quote faster from photos", "file": "03-quote-faster-from-photos.html", "duration_minutes": 28, "video_filename": "PE_M3_quotes.mp4",
-          "summary": "Your trade price list and a prompt that drafts quotes from photos and messages." },
-        { "slug": "follow-ups-and-getting-paid-on-completion", "title": "Module 4: Follow-ups & getting paid on completion", "file": "04-follow-ups-and-getting-paid-on-completion.html", "duration_minutes": 22, "video_filename": "PE_M4_paid.mp4",
-          "summary": "Quote follow-ups, deposits, on-site payment and a job-done message." },
-        { "slug": "insurance-cocs-and-warranties", "title": "Module 5: Insurance jobs, CoCs & warranties", "file": "05-insurance-cocs-and-warranties.html", "duration_minutes": 22, "video_filename": "PE_M5_insurance.mp4",
-          "summary": "Insurance damage reports with AI, certificate basics and a job and warranty register." }
+        {
+          "slug": "whatsapp-for-trades-emergency-vs-routine",
+          "title": "Module 1: WhatsApp for trades – emergency vs routine",
+          "file": "01-whatsapp-for-trades-emergency-vs-routine.html",
+          "duration_minutes": 22,
+          "video_filename": "PE_M1_triage.mp4",
+          "summary": "A greeting that triages emergencies with safety steps, and trade quick replies."
+        },
+        {
+          "slug": "get-the-right-info-first-time",
+          "title": "Module 2: Get the right info first time",
+          "file": "02-get-the-right-info-first-time.html",
+          "duration_minutes": 22,
+          "video_filename": "PE_M2_info.mp4",
+          "summary": "A trade enquiry form, the /photos quick reply and an AI job-card prompt."
+        },
+        {
+          "slug": "quote-faster-from-photos",
+          "title": "Module 3: Quote faster from photos",
+          "file": "03-quote-faster-from-photos.html",
+          "duration_minutes": 28,
+          "video_filename": "PE_M3_quotes.mp4",
+          "summary": "Your trade price list and a prompt that drafts quotes from photos and messages."
+        },
+        {
+          "slug": "follow-ups-and-getting-paid-on-completion",
+          "title": "Module 4: Follow-ups & getting paid on completion",
+          "file": "04-follow-ups-and-getting-paid-on-completion.html",
+          "duration_minutes": 22,
+          "video_filename": "PE_M4_paid.mp4",
+          "summary": "Quote follow-ups, deposits, on-site payment and a job-done message."
+        },
+        {
+          "slug": "insurance-cocs-and-warranties",
+          "title": "Module 5: Insurance jobs, CoCs & warranties",
+          "file": "05-insurance-cocs-and-warranties.html",
+          "duration_minutes": 22,
+          "video_filename": "PE_M5_insurance.mp4",
+          "summary": "Insurance damage reports with AI, certificate basics and a job and warranty register."
+        }
       ]
     },
     {
@@ -245,43 +630,50 @@
       "description": "Handle parent enquiries, scheduling and reminders, create CAPS-aligned worksheets and progress reports with AI – and protect learners' information.",
       "price_zar": 499,
       "is_free": false,
-      "order": 11,
+      "order": 12,
       "duration_label": "1.5 – 2 hours",
       "outcome": "An organised tutoring practice: enquiry form, reminders, AI worksheets with memos and monthly progress reports",
       "lessons": [
-        { "slug": "lesson-enquiries-from-parents", "title": "Module 1: Lesson enquiries from parents", "file": "01-lesson-enquiries-from-parents.html", "duration_minutes": 22, "video_filename": "TUT_M1_enquiries.mp4",
-          "summary": "An enquiry form that respects children's privacy and AI-written quick replies for parents." },
-        { "slug": "scheduling-reminders-and-payments", "title": "Module 2: Scheduling, reminders & payments", "file": "02-scheduling-reminders-and-payments.html", "duration_minutes": 22, "video_filename": "TUT_M2_schedule.mp4",
-          "summary": "Google Calendar timetable, reminder messages, packages and a lesson policy." },
-        { "slug": "worksheets-and-lesson-prep-with-ai", "title": "Module 3: Worksheets & lesson prep with AI", "file": "03-worksheets-and-lesson-prep-with-ai.html", "duration_minutes": 32, "video_filename": "TUT_M3_worksheets.mp4",
-          "summary": "CAPS-aligned worksheets with memos, lesson plans and explanations – and how to check them." },
-        { "slug": "progress-reports-for-parents", "title": "Module 4: Progress reports for parents", "file": "04-progress-reports-for-parents.html", "duration_minutes": 18, "video_filename": "TUT_M4_reports.mp4",
-          "summary": "Turn 30-second lesson notes into a monthly parent report with AI." },
-        { "slug": "ai-with-learners-responsibly", "title": "Module 5: AI with learners – responsibly", "file": "05-ai-with-learners-responsibly.html", "duration_minutes": 18, "video_filename": "TUT_M5_responsible.mp4",
-          "summary": "Teach learners to use AI as a tutor, not a cheat, and write your AI policy for parents." }
-      ]
-    },
-    {
-      "slug": "ai-on-a-data-budget",
-      "title": "AI on a Data Budget",
-      "subtitle": "Use AI every day without burning data",
-      "description": "Free: use AI on your phone while spending as little data as possible – phone settings, short prompts, free Wi-Fi and 10 everyday tasks.",
-      "price_zar": 0,
-      "is_free": true,
-      "order": 12,
-      "duration_label": "40 – 50 minutes",
-      "outcome": "Phone set up to save data, a prompt formula that works first time, and 10 low-data AI tasks you can do today",
-      "lessons": [
-        { "slug": "why-ai-can-be-cheap-on-data", "title": "Lesson 1: Why AI can be cheap on data", "file": "01-why-ai-can-be-cheap-on-data.html", "duration_minutes": 6, "video_filename": "DATA_L1_why.mp4",
-          "summary": "Text is tiny – what uses data with AI, what doesn't, and the lowest-data ways to reach AI." },
-        { "slug": "set-up-your-phone-to-save-data", "title": "Lesson 2: Set up your phone to save data", "file": "02-set-up-your-phone-to-save-data.html", "duration_minutes": 10, "video_filename": "DATA_L2_phone.mp4",
-          "summary": "WhatsApp, Android and iPhone settings that stop background data waste." },
-        { "slug": "short-prompts-that-work-first-time", "title": "Lesson 3: Short prompts that work first time", "file": "03-short-prompts-that-work-first-time.html", "duration_minutes": 10, "video_filename": "DATA_L3_prompts.mp4",
-          "summary": "The R.T.F. formula and data-saving prompt add-ons." },
-        { "slug": "free-wi-fi-and-cheaper-data", "title": "Lesson 4: Free Wi-Fi & cheaper data", "file": "04-free-wi-fi-and-cheaper-data.html", "duration_minutes": 7, "video_filename": "DATA_L4_wifi.mp4",
-          "summary": "Where to find free Wi-Fi, staying safe on it, and buying data smarter." },
-        { "slug": "10-everyday-tasks-for-less-data", "title": "Lesson 5: 10 everyday tasks for less data", "file": "05-10-everyday-tasks-for-less-data.html", "duration_minutes": 12, "video_filename": "DATA_L5_tasks.mp4",
-          "summary": "10 copy-and-paste prompts for business and life, all text-only." }
+        {
+          "slug": "lesson-enquiries-from-parents",
+          "title": "Module 1: Lesson enquiries from parents",
+          "file": "01-lesson-enquiries-from-parents.html",
+          "duration_minutes": 22,
+          "video_filename": "TUT_M1_enquiries.mp4",
+          "summary": "An enquiry form that respects children's privacy and AI-written quick replies for parents."
+        },
+        {
+          "slug": "scheduling-reminders-and-payments",
+          "title": "Module 2: Scheduling, reminders & payments",
+          "file": "02-scheduling-reminders-and-payments.html",
+          "duration_minutes": 22,
+          "video_filename": "TUT_M2_schedule.mp4",
+          "summary": "Google Calendar timetable, reminder messages, packages and a lesson policy."
+        },
+        {
+          "slug": "worksheets-and-lesson-prep-with-ai",
+          "title": "Module 3: Worksheets & lesson prep with AI",
+          "file": "03-worksheets-and-lesson-prep-with-ai.html",
+          "duration_minutes": 32,
+          "video_filename": "TUT_M3_worksheets.mp4",
+          "summary": "CAPS-aligned worksheets with memos, lesson plans and explanations – and how to check them."
+        },
+        {
+          "slug": "progress-reports-for-parents",
+          "title": "Module 4: Progress reports for parents",
+          "file": "04-progress-reports-for-parents.html",
+          "duration_minutes": 18,
+          "video_filename": "TUT_M4_reports.mp4",
+          "summary": "Turn 30-second lesson notes into a monthly parent report with AI."
+        },
+        {
+          "slug": "ai-with-learners-responsibly",
+          "title": "Module 5: AI with learners – responsibly",
+          "file": "05-ai-with-learners-responsibly.html",
+          "duration_minutes": 18,
+          "video_filename": "TUT_M5_responsible.mp4",
+          "summary": "Teach learners to use AI as a tutor, not a cheat, and write your AI policy for parents."
+        }
       ]
     },
     {
@@ -291,20 +683,50 @@
       "description": "Build an honest SA-format CV with AI, tailor it to every advert, write cover letters, practise interviews and avoid job scams.",
       "price_zar": 449,
       "is_free": false,
-      "order": 13,
+      "order": 14,
       "duration_label": "2 – 2.5 hours",
       "outcome": "A master CV, a 10-minute tailoring routine, cover letter templates, 5 STAR interview stories and a job-search tracker",
       "lessons": [
-        { "slug": "build-your-master-cv", "title": "Module 1: Build your master CV", "file": "01-build-your-master-cv.html", "duration_minutes": 35, "video_filename": "CV_M1_master.mp4",
-          "summary": "SA CV basics (what to leave out), an AI prompt that organises your history, and duties into achievements." },
-        { "slug": "tailor-your-cv-to-every-job", "title": "Module 2: Tailor your CV to every job", "file": "02-tailor-your-cv-to-every-job.html", "duration_minutes": 22, "video_filename": "CV_M2_tailor.mp4",
-          "summary": "Match your CV to any advert in 10 minutes – honestly." },
-        { "slug": "cover-letters-and-application-messages", "title": "Module 3: Cover letters & application messages", "file": "03-cover-letters-and-application-messages.html", "duration_minutes": 22, "video_filename": "CV_M3_cover.mp4",
-          "summary": "A short cover letter prompt plus email and WhatsApp application templates." },
-        { "slug": "interview-prep-with-ai", "title": "Module 4: Interview prep with AI", "file": "04-interview-prep-with-ai.html", "duration_minutes": 32, "video_filename": "CV_M4_interview.mp4",
-          "summary": "Build STAR stories and run a full mock interview with AI feedback." },
-        { "slug": "run-a-smart-scam-free-job-search", "title": "Module 5: Run a smart, scam-free job search", "file": "05-run-a-smart-scam-free-job-search.html", "duration_minutes": 18, "video_filename": "CV_M5_search.mp4",
-          "summary": "Where to look in SA, how to spot job scams, and a weekly routine and tracker." }
+        {
+          "slug": "build-your-master-cv",
+          "title": "Module 1: Build your master CV",
+          "file": "01-build-your-master-cv.html",
+          "duration_minutes": 35,
+          "video_filename": "CV_M1_master.mp4",
+          "summary": "SA CV basics (what to leave out), an AI prompt that organises your history, and duties into achievements."
+        },
+        {
+          "slug": "tailor-your-cv-to-every-job",
+          "title": "Module 2: Tailor your CV to every job",
+          "file": "02-tailor-your-cv-to-every-job.html",
+          "duration_minutes": 22,
+          "video_filename": "CV_M2_tailor.mp4",
+          "summary": "Match your CV to any advert in 10 minutes – honestly."
+        },
+        {
+          "slug": "cover-letters-and-application-messages",
+          "title": "Module 3: Cover letters & application messages",
+          "file": "03-cover-letters-and-application-messages.html",
+          "duration_minutes": 22,
+          "video_filename": "CV_M3_cover.mp4",
+          "summary": "A short cover letter prompt plus email and WhatsApp application templates."
+        },
+        {
+          "slug": "interview-prep-with-ai",
+          "title": "Module 4: Interview prep with AI",
+          "file": "04-interview-prep-with-ai.html",
+          "duration_minutes": 32,
+          "video_filename": "CV_M4_interview.mp4",
+          "summary": "Build STAR stories and run a full mock interview with AI feedback."
+        },
+        {
+          "slug": "run-a-smart-scam-free-job-search",
+          "title": "Module 5: Run a smart, scam-free job search",
+          "file": "05-run-a-smart-scam-free-job-search.html",
+          "duration_minutes": 18,
+          "video_filename": "CV_M5_search.mp4",
+          "summary": "Where to look in SA, how to spot job scams, and a weekly routine and tracker."
+        }
       ]
     },
     {
@@ -314,20 +736,50 @@
       "description": "Create a checklist, guide or template with AI and Canva, sell it with SA payment options, and grow a list of buyers with a free lead magnet.",
       "price_zar": 699,
       "is_free": false,
-      "order": 14,
+      "order": 15,
       "duration_label": "2.5 – 3 hours",
       "outcome": "A validated, designed digital product with a payment link, delivery process, lead magnet and 7-day launch plan",
       "lessons": [
-        { "slug": "pick-a-product-people-will-buy", "title": "Module 1: Pick a product people will buy", "file": "01-pick-a-product-people-will-buy.html", "duration_minutes": 22, "video_filename": "DP_M1_idea.mp4",
-          "summary": "Good first products, an AI idea generator and how to validate before you build." },
-        { "slug": "create-your-product-with-ai", "title": "Module 2: Create your product with AI", "file": "02-create-your-product-with-ai.html", "duration_minutes": 50, "video_filename": "DP_M2_create.mp4",
-          "summary": "Outline and write with AI, fact-check, design in Canva and protect your copyright." },
-        { "slug": "price-it-and-set-up-payment", "title": "Module 3: Price it & set up payment", "file": "03-price-it-and-set-up-payment.html", "duration_minutes": 28, "video_filename": "DP_M3_payment.mp4",
-          "summary": "SA pricing, payment links, delivery by Google Drive and the legal must-haves for selling online." },
-        { "slug": "build-a-free-lead-magnet", "title": "Module 4: Build a free lead magnet", "file": "04-build-a-free-lead-magnet.html", "duration_minutes": 28, "video_filename": "DP_M4_lead_magnet.mp4",
-          "summary": "A free mini-product, a Tally opt-in form with POPIA consent and a 3-message follow-up." },
-        { "slug": "launch-and-sell", "title": "Module 5: Launch & sell", "file": "05-launch-and-sell.html", "duration_minutes": 22, "video_filename": "DP_M5_launch.mp4",
-          "summary": "A 7-day launch plan, AI launch posts and what to do after your first sales." }
+        {
+          "slug": "pick-a-product-people-will-buy",
+          "title": "Module 1: Pick a product people will buy",
+          "file": "01-pick-a-product-people-will-buy.html",
+          "duration_minutes": 22,
+          "video_filename": "DP_M1_idea.mp4",
+          "summary": "Good first products, an AI idea generator and how to validate before you build."
+        },
+        {
+          "slug": "create-your-product-with-ai",
+          "title": "Module 2: Create your product with AI",
+          "file": "02-create-your-product-with-ai.html",
+          "duration_minutes": 50,
+          "video_filename": "DP_M2_create.mp4",
+          "summary": "Outline and write with AI, fact-check, design in Canva and protect your copyright."
+        },
+        {
+          "slug": "price-it-and-set-up-payment",
+          "title": "Module 3: Price it & set up payment",
+          "file": "03-price-it-and-set-up-payment.html",
+          "duration_minutes": 28,
+          "video_filename": "DP_M3_payment.mp4",
+          "summary": "SA pricing, payment links, delivery by Google Drive and the legal must-haves for selling online."
+        },
+        {
+          "slug": "build-a-free-lead-magnet",
+          "title": "Module 4: Build a free lead magnet",
+          "file": "04-build-a-free-lead-magnet.html",
+          "duration_minutes": 28,
+          "video_filename": "DP_M4_lead_magnet.mp4",
+          "summary": "A free mini-product, a Tally opt-in form with POPIA consent and a 3-message follow-up."
+        },
+        {
+          "slug": "launch-and-sell",
+          "title": "Module 5: Launch & sell",
+          "file": "05-launch-and-sell.html",
+          "duration_minutes": 22,
+          "video_filename": "DP_M5_launch.mp4",
+          "summary": "A 7-day launch plan, AI launch posts and what to do after your first sales."
+        }
       ]
     },
     {
@@ -337,55 +789,142 @@
       "description": "Use AI to write polite replies, refusals, reminders, group announcements and translations on WhatsApp – and save hours every week.",
       "price_zar": 399,
       "is_free": false,
-      "order": 15,
+      "order": 16,
       "duration_label": "1.5 – 2 hours",
       "outcome": "A 30-second AI routine for any message, prompts for difficult conversations, and your 10 most-sent messages ready in one tap",
       "lessons": [
-        { "slug": "ai-on-your-phone-in-30-seconds", "title": "Module 1: AI on your phone in 30 seconds", "file": "01-ai-on-your-phone-in-30-seconds.html", "duration_minutes": 12, "video_filename": "WAM_M1_routine.mp4",
-          "summary": "The copy-ask-paste routine, 4 words that fix any reply, and teaching AI your style." },
-        { "slug": "polite-replies-refusals-and-reminders", "title": "Module 2: Polite replies, refusals & reminders", "file": "02-polite-replies-refusals-and-reminders.html", "duration_minutes": 18, "video_filename": "WAM_M2_polite.mp4",
-          "summary": "Prompts for saying no, asking for money, following up, setting boundaries and apologising." },
-        { "slug": "difficult-conversations-and-tone", "title": "Module 3: Difficult conversations & tone", "file": "03-difficult-conversations-and-tone.html", "duration_minutes": 18, "video_filename": "WAM_M3_tone.mp4",
-          "summary": "Check your tone before you send, and calm angry customers and group arguments." },
-        { "slug": "group-announcements-and-invitations", "title": "Module 4: Group announcements & invitations", "file": "04-group-announcements-and-invitations.html", "duration_minutes": 18, "video_filename": "WAM_M4_groups.mp4",
-          "summary": "The announcement formula, invitations, reminders and meeting summaries." },
-        { "slug": "translate-and-adapt-for-any-audience", "title": "Module 5: Translate & adapt for any audience", "file": "05-translate-and-adapt-for-any-audience.html", "duration_minutes": 12, "video_filename": "WAM_M5_translate.mp4",
-          "summary": "Translate into SA languages (and check), adapt tone and simplify." },
-        { "slug": "save-hours-with-quick-replies-and-templates", "title": "Module 6: Save hours with quick replies & templates", "file": "06-save-hours-with-quick-replies-and-templates.html", "duration_minutes": 18, "video_filename": "WAM_M6_templates.mp4",
-          "summary": "Turn your 10 most-sent messages into one-tap templates, and summarise voice notes." }
+        {
+          "slug": "ai-on-your-phone-in-30-seconds",
+          "title": "Module 1: AI on your phone in 30 seconds",
+          "file": "01-ai-on-your-phone-in-30-seconds.html",
+          "duration_minutes": 12,
+          "video_filename": "WAM_M1_routine.mp4",
+          "summary": "The copy-ask-paste routine, 4 words that fix any reply, and teaching AI your style."
+        },
+        {
+          "slug": "polite-replies-refusals-and-reminders",
+          "title": "Module 2: Polite replies, refusals & reminders",
+          "file": "02-polite-replies-refusals-and-reminders.html",
+          "duration_minutes": 18,
+          "video_filename": "WAM_M2_polite.mp4",
+          "summary": "Prompts for saying no, asking for money, following up, setting boundaries and apologising."
+        },
+        {
+          "slug": "difficult-conversations-and-tone",
+          "title": "Module 3: Difficult conversations & tone",
+          "file": "03-difficult-conversations-and-tone.html",
+          "duration_minutes": 18,
+          "video_filename": "WAM_M3_tone.mp4",
+          "summary": "Check your tone before you send, and calm angry customers and group arguments."
+        },
+        {
+          "slug": "group-announcements-and-invitations",
+          "title": "Module 4: Group announcements & invitations",
+          "file": "04-group-announcements-and-invitations.html",
+          "duration_minutes": 18,
+          "video_filename": "WAM_M4_groups.mp4",
+          "summary": "The announcement formula, invitations, reminders and meeting summaries."
+        },
+        {
+          "slug": "translate-and-adapt-for-any-audience",
+          "title": "Module 5: Translate & adapt for any audience",
+          "file": "05-translate-and-adapt-for-any-audience.html",
+          "duration_minutes": 12,
+          "video_filename": "WAM_M5_translate.mp4",
+          "summary": "Translate into SA languages (and check), adapt tone and simplify."
+        },
+        {
+          "slug": "save-hours-with-quick-replies-and-templates",
+          "title": "Module 6: Save hours with quick replies & templates",
+          "file": "06-save-hours-with-quick-replies-and-templates.html",
+          "duration_minutes": 18,
+          "video_filename": "WAM_M6_templates.mp4",
+          "summary": "Turn your 10 most-sent messages into one-tap templates, and summarise voice notes."
+        }
       ]
     },
     {
       "slug": "ai-for-spaza-shops-and-micro-businesses",
       "title": "AI for Spaza Shops & Micro Businesses",
       "subtitle": "Price lists, flyers and orders on your phone",
-      "description": "Free: use your phone and free AI to make WhatsApp price lists and flyers, take orders without mix-ups, and keep simple records.",
-      "price_zar": 0,
-      "is_free": true,
-      "order": 16,
+      "description": "Use your phone and free AI to make WhatsApp price lists and flyers, take orders without mix-ups, and keep simple records.",
+      "price_zar": 399,
+      "is_free": false,
+      "order": 17,
       "duration_label": "40 – 50 minutes",
       "outcome": "A WhatsApp price list, a flyer, an order process and simple stock, sales and credit records",
       "lessons": [
-        { "slug": "your-whatsapp-price-list", "title": "Lesson 1: Your WhatsApp price list", "file": "01-your-whatsapp-price-list.html", "duration_minutes": 10, "video_filename": "SPZ_L1_prices.mp4",
-          "summary": "Set up WhatsApp Business and let AI make a neat price list for Status and quick replies." },
-        { "slug": "simple-flyers-and-specials", "title": "Lesson 2: Simple flyers & specials", "file": "02-simple-flyers-and-specials.html", "duration_minutes": 12, "video_filename": "SPZ_L2_flyers.mp4",
-          "summary": "Write flyer text with AI, design it free in Canva, and special ideas that sell." },
-        { "slug": "take-orders-on-whatsapp", "title": "Lesson 3: Take orders on WhatsApp", "file": "03-take-orders-on-whatsapp.html", "duration_minutes": 12, "video_filename": "SPZ_L3_orders.mp4",
-          "summary": "An order quick reply, confirmations, labels and safer payments." },
-        { "slug": "simple-records-and-next-steps", "title": "Lesson 4: Simple records & next steps", "file": "04-simple-records-and-next-steps.html", "duration_minutes": 12, "video_filename": "SPZ_L4_records.mp4",
-          "summary": "Stock, sales and credit lists, AI profit check-ups, and keeping your shop registered and safe." }
+        {
+          "slug": "your-whatsapp-price-list",
+          "title": "Lesson 1: Your WhatsApp price list",
+          "file": "01-your-whatsapp-price-list.html",
+          "duration_minutes": 10,
+          "video_filename": "SPZ_L1_prices.mp4",
+          "summary": "Set up WhatsApp Business and let AI make a neat price list for Status and quick replies."
+        },
+        {
+          "slug": "simple-flyers-and-specials",
+          "title": "Lesson 2: Simple flyers & specials",
+          "file": "02-simple-flyers-and-specials.html",
+          "duration_minutes": 12,
+          "video_filename": "SPZ_L2_flyers.mp4",
+          "summary": "Write flyer text with AI, design it free in Canva, and special ideas that sell."
+        },
+        {
+          "slug": "take-orders-on-whatsapp",
+          "title": "Lesson 3: Take orders on WhatsApp",
+          "file": "03-take-orders-on-whatsapp.html",
+          "duration_minutes": 12,
+          "video_filename": "SPZ_L3_orders.mp4",
+          "summary": "An order quick reply, confirmations, labels and safer payments."
+        },
+        {
+          "slug": "simple-records-and-next-steps",
+          "title": "Lesson 4: Simple records & next steps",
+          "file": "04-simple-records-and-next-steps.html",
+          "duration_minutes": 12,
+          "video_filename": "SPZ_L4_records.mp4",
+          "summary": "Stock, sales and credit lists, AI profit check-ups, and keeping your shop registered and safe."
+        }
       ]
     }
   ],
   "blueprints": [
-    { "file": "get-1-lead-tally-form.json", "course": "get-1-lead-this-week" },
-    { "file": "get-1-lead-tally-to-email.json", "course": "get-1-lead-this-week" },
-    { "file": "get-more-leads-tally-to-email.json", "course": "get-more-leads-with-ai" },
-    { "file": "leads-to-google-sheet.json", "course": "automate-and-save-hours" },
-    { "file": "whatsapp-leads-to-sheet-and-email.json", "course": "ai-for-whatsapp-business" },
-    { "file": "whatsapp-lead-qualifier.json", "course": "ai-for-whatsapp-business" },
-    { "file": "quote-request-to-ai-draft.json", "course": "ai-for-quotes-and-proposals" },
-    { "file": "review-request-after-job.json", "course": "ai-reviews-and-reputation" },
-    { "file": "follow-up-sequence-24h-3d-7d.json", "course": "ai-for-follow-ups-that-get-paid" }
+    {
+      "file": "get-1-lead-tally-form.json",
+      "course": "get-1-lead-this-week"
+    },
+    {
+      "file": "get-1-lead-tally-to-email.json",
+      "course": "get-1-lead-this-week"
+    },
+    {
+      "file": "get-more-leads-tally-to-email.json",
+      "course": "get-more-leads-with-ai"
+    },
+    {
+      "file": "leads-to-google-sheet.json",
+      "course": "automate-and-save-hours"
+    },
+    {
+      "file": "whatsapp-leads-to-sheet-and-email.json",
+      "course": "ai-for-whatsapp-business"
+    },
+    {
+      "file": "whatsapp-lead-qualifier.json",
+      "course": "ai-for-whatsapp-business"
+    },
+    {
+      "file": "quote-request-to-ai-draft.json",
+      "course": "ai-for-quotes-and-proposals"
+    },
+    {
+      "file": "review-request-after-job.json",
+      "course": "ai-reviews-and-reputation"
+    },
+    {
+      "file": "follow-up-sequence-24h-3d-7d.json",
+      "course": "ai-for-follow-ups-that-get-paid"
+    }
   ]
 }

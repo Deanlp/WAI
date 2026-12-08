@@ -6,9 +6,10 @@ import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
 
 export const NAV_LINKS = [
-  { href: "/courses/get-1-lead-this-week", label: "Free course" },
-  { href: "/workshop", label: "Free workshop" },
-  { href: "/setup-day", label: "Setup Day" },
+  { href: "/courses#free", label: "Free courses" },
+  { href: "/courses#own-pace", label: "Own pace" },
+  { href: "/workshop", label: "Live online" },
+  { href: "/setup-day", label: "In person" },
 ];
 
 const navLink = "rounded-sm text-muted-foreground transition-colors hover:text-foreground";
@@ -32,7 +33,7 @@ export async function SiteHeader() {
       <div className="container flex h-16 items-center justify-between gap-4">
         <Logo />
 
-        <nav aria-label="Main" className="hidden items-center gap-6 text-sm md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 text-sm lg:flex">
           {NAV_LINKS.map((l) => (
             <Link key={l.href} href={l.href} className={navLink}>
               {l.label}
@@ -41,7 +42,7 @@ export async function SiteHeader() {
           {user ? (
             <>
               <Link href="/dashboard" className={navLink}>
-                Dashboard
+                My learning
               </Link>
               <Link href="/account" className={navLink}>
                 Account

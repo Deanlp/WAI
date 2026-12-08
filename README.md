@@ -6,7 +6,8 @@ A mobile-first, text-first and data-friendly AI learning platform for South Afri
 
 | Course | Slug | Price | Lessons |
 |---|---|---|---|
-| Get 1 Lead This Week | `get-1-lead-this-week` | Free | 5 |
+| Get 1 Lead This Week | `get-1-lead-this-week` | Free | 6 |
+| How AI Works | `how-ai-works` | Free | 6 |
 | Get More Leads with AI | `get-more-leads-with-ai` | R699 | 6 |
 | Automate & Save Hours | `automate-and-save-hours` | R999 | 6 |
 | AI for WhatsApp Business | `ai-for-whatsapp-business` | R699 | 6 |
@@ -17,11 +18,10 @@ A mobile-first, text-first and data-friendly AI learning platform for South Afri
 | AI for Salons & Beauticians | `ai-for-salons-and-beauticians` | R549 | 5 |
 | AI for Plumbers & Electricians | `ai-for-plumbers-and-electricians` | R599 | 5 |
 | AI for Tutors & Education | `ai-for-tutors-and-education` | R499 | 5 |
-| AI on a Data Budget | `ai-on-a-data-budget` | Free | 5 |
 | AI for Your CV & Job Hunt | `ai-for-your-cv-and-job-hunt` | R449 | 5 |
 | Create & Sell Digital Products with AI | `create-and-sell-digital-products-with-ai` | R699 | 5 |
 | Write Better WhatsApp Messages with AI | `ai-for-whatsapp-messages` | R399 | 6 |
-| AI for Spaza Shops & Micro Businesses | `ai-for-spaza-shops-and-micro-businesses` | Free | 4 |
+| AI for Spaza Shops & Micro Businesses | `ai-for-spaza-shops-and-micro-businesses` | R399 | 4 |
 
 ---
 
@@ -31,7 +31,8 @@ A mobile-first, text-first and data-friendly AI learning platform for South Afri
 1. Create a project at [supabase.com](https://supabase.com). If you have a choice, pick a region close to SA and note it for your privacy policy (POPIA s72 cross-border transfers).
 2. Open **SQL Editor** and run, in order:
    - `supabase/migrations/20261202000000_init_schema.sql` (tables, RLS, triggers, storage bucket)
-   - `supabase/seed.sql` (all 16 courses and 83 lessons with their full content)
+   - `supabase/seed.sql` (all 16 courses and 85 lessons with their full content)
+   - **Existing database?** Run any newer files in `supabase/migrations/` first, in date order, then re-run `supabase/seed.sql`. For example, `20261208000000_how_ai_works_and_spaza_paid.sql` turns AI on a Data Budget into the free How AI Works course and makes Spaza Shops R399.
 3. Go to **Authentication → URL Configuration**:
    - Site URL: `https://your-domain.co.za`
    - Redirect URLs: `https://your-domain.co.za/auth/callback**` and `http://localhost:3000/auth/callback**`

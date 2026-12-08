@@ -12,18 +12,23 @@ export function SiteFooter() {
         <nav aria-label="Footer">
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li>
+              <Link className="transition-colors hover:text-foreground" href="/courses#free">
+                Free courses
+              </Link>
+            </li>
+            <li>
+              <Link className="transition-colors hover:text-foreground" href="/courses#own-pace">
+                Learn at your own pace
+              </Link>
+            </li>
+            <li>
               <Link className="transition-colors hover:text-foreground" href="/workshop">
-                Free workshop
+                Live online training
               </Link>
             </li>
             <li>
               <Link className="transition-colors hover:text-foreground" href="/setup-day">
-                Setup Day
-              </Link>
-            </li>
-            <li>
-              <Link className="transition-colors hover:text-foreground" href="/courses">
-                Courses
+                In-person training
               </Link>
             </li>
             <li>
