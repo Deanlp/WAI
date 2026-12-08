@@ -34,6 +34,10 @@ export default function PrivacyPolicyPage() {
           complete.
         </li>
         <li>
+          <strong>Workshop and Setup Day registrations:</strong> your name, email, WhatsApp number, the kind of business you
+          run and, if you give them, your business name and suburb, plus whether you opted in to marketing messages.
+        </li>
+        <li>
           <strong>Purchase records:</strong> order number, course, amount, date and the payment reference Payfast gives us.
         </li>
       </ul>
@@ -52,6 +56,7 @@ export default function PrivacyPolicyPage() {
         <li>To save your progress so you can continue where you left off – same basis.</li>
         <li>To process payments and keep financial records – to perform the agreement and to comply with tax law (s11(1)(c)).</li>
         <li>To send essential account emails (confirmation, password reset, receipts).</li>
+        <li>To run the workshop or Setup Day you registered for – send the joining link, reminders and, for a Setup Day, your payment link (s11(1)(b)).</li>
       </ul>
       <p>
         We will only send you marketing emails if you separately opt in, and every such email will include an easy way to
@@ -64,6 +69,9 @@ export default function PrivacyPolicyPage() {
         <li>Supabase – database and authentication</li>
         <li>Cloudflare – website hosting, security and content delivery</li>
         <li>Payfast – payment processing</li>
+        <li>Google Meet or Zoom – running live online workshops</li>
+        <li>Make.com – notifying us when you register for an event</li>
+        <li>WhatsApp (Meta) – sending you event links, reminders and payment links</li>
       </ul>
       <p>
         Some of these providers may store data on servers outside South Africa. Where that happens we rely on POPIA s72:
@@ -74,6 +82,7 @@ export default function PrivacyPolicyPage() {
       <h2>5. How long we keep it</h2>
       <ul>
         <li>Account and progress data: while your account is active. If you ask us to delete your account, we delete it within 30 days.</li>
+        <li>Event registrations: 12 months after the event, unless you became a customer or opted in to marketing.</li>
         <li>Purchase records: 5 years from the transaction, as required by the Tax Administration Act. These are kept separately and no longer linked to an account once it is deleted.</li>
       </ul>
 

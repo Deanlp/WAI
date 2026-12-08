@@ -4,7 +4,7 @@ import { appUrl } from "@/lib/env";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = appUrl();
-  const staticRoutes = ["", "/courses", "/privacy-policy", "/terms", "/login", "/signup"];
+  const staticRoutes = ["", "/workshop", "/setup-day", "/courses", "/privacy-policy", "/terms", "/login", "/signup"];
   return [
     ...staticRoutes.map((p) => ({ url: `${base}${p}` })),
     ...catalog.courses.map((c) => ({ url: `${base}/courses/${c.slug}` })),

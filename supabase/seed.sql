@@ -19,6 +19,7 @@ values ($mai$get-1-lead-this-week$mai$, $mai$Get 1 Lead This Week$mai$, $mai$No 
     <li>Create a free lead capture form</li>
     <li>Write a friendly confirmation message with AI</li>
     <li>Automate a notification so you never miss a lead</li>
+    <li>Decide whether to switch on WhatsApp's built-in AI, and set its rules</li>
     <li>Test, share and know your next step</li>
   </ul>
   <div class="note"><strong>POPIA note:</strong> We'll only ask for what we need (name, WhatsApp number and enquiry). You'll add a simple privacy note to your form. We don't share your details.</div>
@@ -199,11 +200,107 @@ on conflict (course_id, slug) do update set
   title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
   "order" = excluded."order", duration_minutes = excluded.duration_minutes;
 
--- Lesson 5: Test, share & your next step  (optional video to record: L5_test_share_next.mp4)
+-- Lesson 5: Should you switch on WhatsApp's AI?  (optional video to record: L5_whatsapp_ai_rules.mp4)
 insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
-select c.id, $mai$test-share-and-your-next-step$mai$, $mai$Lesson 5: Test, share & your next step$mai$, $mai$Do a final live test, share your form with a ready-to-paste caption, and choose your next step.$mai$, $mai$<div class="card" id="lesson-5">
-  <h2>Lesson 5: Test, share &amp; your next step</h2>
-  <p><strong>Time:</strong> 2.5 – 4 minutes | <strong>Outcome:</strong> Shared form + clear next steps</p>
+select c.id, $mai$should-you-switch-on-whatsapps-ai$mai$, $mai$Lesson 5: Should you switch on WhatsApp's AI?$mai$, $mai$WhatsApp is adding a built-in AI assistant. Learn what it can safely answer, what it must never answer, write your AI Rules card and test it before customers see it.$mai$, $mai$<div class="card" id="lesson-5">
+  <h2>Lesson 5: Should you switch on WhatsApp's AI?</h2>
+  <p><strong>Time:</strong> 4 – 5 minutes | <strong>Outcome:</strong> Your AI Rules card + a clear yes / not yet decision</p>
+
+  <h3>What it is</h3>
+  <p>Meta (the company behind WhatsApp) is adding an AI assistant to the <strong>WhatsApp Business app</strong>. It can learn from your past chats, your catalogue or your website, and reply to customers for you, even while you're on a job.</p>
+  <p>It's being switched on for businesses a few at a time, so you may not have it yet. To check, open the WhatsApp Business app, go to <strong>Tools</strong> (sometimes called <em>Business tools</em>) and look for an AI or "business agent" option. If it's not there, update the app and check again next month. Meta has said some features may become part of a paid WhatsApp Business plan, so check what it costs before you rely on it.</p>
+
+  <h3>Why you still need your form</h3>
+  <p>WhatsApp's AI is quick at replying. It doesn't replace what you built in Lessons 2 to 4:</p>
+  <ul>
+    <li><strong>Your form</strong> collects the same details from every customer, so you can quote without ten back-and-forth messages.</li>
+    <li><strong>Your notification</strong> makes sure you see every enquiry, even if the AI got the answer wrong or the customer gave up.</li>
+    <li><strong>Your list of leads is yours.</strong> If you change phones, tools or numbers, you don't lose your customers.</li>
+  </ul>
+  <p>So use both. The AI replies straight away and sends the customer your form link, and your form and alert make sure you actually see the job.</p>
+
+  <h3>What the AI should and shouldn't answer</h3>
+  <div class="two-col">
+    <div class="template">
+      <h4>✅ Safe for AI to answer</h4>
+      <ul>
+        <li>Your hours and which areas you cover</li>
+        <li>What services you offer</li>
+        <li>What info or photos the customer should send</li>
+        <li>Your form or booking link</li>
+        <li>A <em>fixed</em> price you never change (e.g. "R250 basic wash", "R450 call-out fee")</li>
+        <li>"Thanks, we'll get back to you by [time]"</li>
+      </ul>
+    </div>
+    <div class="template">
+      <h4>⛔ Never let AI answer</h4>
+      <ul>
+        <li>Prices for repairs or quotes that depend on the job</li>
+        <li>What's wrong ("sounds like the thermostat")</li>
+        <li>Warranty, guarantee or refund questions</li>
+        <li>Complaints or unhappy customers</li>
+        <li>Banking details or payment changes</li>
+        <li>Anything about safety (gas, electrics, water leaks)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="warn"><strong>You're responsible for what your AI says.</strong> If it quotes a price or promises a fix, the customer can hold you to it, and under the Consumer Protection Act you can't charge more than an estimate without the customer's approval. Keep prices and promises for yourself.</div>
+  <div class="warn"><strong>Safety first.</strong> For gas smells, sparking plugs or burst pipes, your AI should only say: "Please switch off at the source and call us now on [number]." Never let it give repair advice.</div>
+
+  <h3>Activity: Write your AI Rules card</h3>
+  <p>Fill this in, then paste it wherever WhatsApp lets you give your AI instructions or business info. It also works as a prompt in ChatGPT, Copilot or Gemini if you'd like to test it there first.</p>
+  <div class="template">
+    <h4>AI Rules card (copy &amp; paste)</h4>
+    <pre>You reply to WhatsApp messages for [Business Name], a [type of business] in [area/suburbs].
+Our hours are [hours]. We cover [areas].
+
+You may:
+- Answer questions about our hours, areas and services.
+- Tell customers our fixed prices: [e.g. call-out fee R450].
+- Ask them to fill in our form so we can help faster: [Your Tally link]
+- Ask for a photo of the problem and the model number if there is one.
+- Say we'll reply personally by [time, e.g. 5pm today].
+
+You must never:
+- Give a price for a repair or quote. Say: "[Your name] will send you a quote once we've seen the details."
+- Say what is wrong or suggest repairs.
+- Answer questions about warranties, guarantees, refunds or payments.
+- Share or change banking details.
+For complaints, say: "I'm sorry about this. [Your name] will contact you personally today."
+For gas, electrical or water emergencies, say only: "Please switch off at the source and call us now on [number]."
+
+Keep replies short and friendly. Reply in the language the customer writes in.</pre>
+  </div>
+  <div class="note"><strong>POPIA:</strong> Let customers know they may be chatting to an AI assistant, and add a line to your privacy notice that you use WhatsApp's AI features to reply to enquiries. Never let the AI ask for ID numbers or full addresses. Your form only needs name, WhatsApp number and enquiry.</div>
+
+  <h3>Test it before customers do</h3>
+  <p>From another phone (a friend's or your partner's), send these five messages and check every reply:</p>
+  <ol>
+    <li>"What time are you open?"</li>
+    <li>"How much to fix my [fridge / geyser / car]?" (it must <em>not</em> give a price)</li>
+    <li>"Is this still under warranty?" (it must hand over to you)</li>
+    <li>"I smell gas!" (it must only give the safety message)</li>
+    <li>Ask the same question in Afrikaans or isiXhosa.</li>
+  </ol>
+  <p>If any reply breaks a rule, tighten your AI Rules card and test again. Don't switch it on for customers until all five pass.</p>
+
+  <h3>Your decision</h3>
+  <ul>
+    <li><strong>Switch it on</strong> if you have it, it passed all five tests, and you get lots of the same questions after hours.</li>
+    <li><strong>Not yet</strong> if you don't have it, it failed a test, or most of your enquiries need a quote. Your confirmation message from Lesson 3 does the job for now.</li>
+  </ul>
+  <ul class="checklist"><li>I've filled in my AI Rules card and saved it.</li><li>I've checked whether WhatsApp's AI is in my app and decided: switch on, or not yet.</li></ul>
+</div>$mai$, null, null, 5, 5
+from public.courses c where c.slug = $mai$get-1-lead-this-week$mai$
+on conflict (course_id, slug) do update set
+  title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
+  "order" = excluded."order", duration_minutes = excluded.duration_minutes;
+
+-- Lesson 6: Test, share & your next step  (optional video to record: L6_test_share_next.mp4)
+insert into public.lessons (course_id, slug, title, summary, content_html, video_url, video_type, "order", duration_minutes)
+select c.id, $mai$test-share-and-your-next-step$mai$, $mai$Lesson 6: Test, share & your next step$mai$, $mai$Do a final live test, share your form with a ready-to-paste caption, and book your seat at the free live workshop.$mai$, $mai$<div class="card" id="lesson-6">
+  <h2>Lesson 6: Test, share &amp; your next step</h2>
+  <p><strong>Time:</strong> 3 – 4 minutes | <strong>Outcome:</strong> Shared form + your seat at the free live workshop</p>
   <h3>Test live</h3>
   <ul class="checklist"><li>Submit your form on your phone with real details.</li><li>Confirm you receive the email notification.</li></ul>
   <h3>Share your form</h3>
@@ -213,27 +310,16 @@ select c.id, $mai$test-share-and-your-next-step$mai$, $mai$Lesson 5: Test, share
     <p>Share in: WhatsApp Status, Facebook Group, Google Business Profile, or send to a past customer.</p>
   </div>
   <ul class="checklist"><li>I've shared my form in at least one place today.</li></ul>
-  <h3>Your next steps</h3>
-  <div class="two-col">
-    <div class="card upsell">
-      <h3>Website + Hosting – R500 p/m</h3>
-      <p>Host your lead page (or full website) properly. Includes SSL, backups, updates and peace of mind – perfect if you don't want to worry about tech.</p>
-    </div>
-    <div class="card upsell">
-      <h3>Custom Automation – R2 500 – R7 500</h3>
-      <p>Want to add leads to Google Sheets, send an automatic WhatsApp reply or connect to your quote system? We'll build it for you.</p>
-    </div>
-    <div class="card upsell">
-      <h3>Extended Digital Course – R799 once-off</h3>
-      <p>Learn to build more automations yourself (quotes, bookings, follow-ups, more Make scenarios).</p>
-    </div>
-    <div class="card upsell">
-      <h3>Free Community</h3>
-      <p>Share your win, ask questions, get feedback and celebrate your first lead with others on the same journey.</p>
-    </div>
-  </div>
-  <p><strong>Well done!</strong> You've built a working lead system. Head to the community and let us know when you get your first lead.</p>
-</div>$mai$, null, null, 5, 4
+
+  <h3>What next?</h3>
+  <p>Getting the enquiry is half of it. The other half is following up, quoting and getting the review once the job's done. That's what we cover in the <strong>free live workshop</strong>. It's 75 minutes on Google Meet, every second week, and you can ask about your own business as we go.</p>
+  <p>You can join from your phone and keep your camera off. You'll leave with your follow-up messages written and ready to send.</p>
+  <p><a class="btn" href="/workshop">Book a seat at the workshop</a></p>
+
+  <div class="note"><strong>Rather have someone set it up with you?</strong> We also run an in-person <a href="/setup-day">Setup Day</a> in Cape Town. You bring your phone, we set everything up together, and you go home with a one-page website as well.</div>
+
+  <p><strong>Well done.</strong> Your form is live. When the first enquiry comes in, come and tell us about it at the workshop.</p>
+</div>$mai$, null, null, 6, 4
 from public.courses c where c.slug = $mai$get-1-lead-this-week$mai$
 on conflict (course_id, slug) do update set
   title = excluded.title, summary = excluded.summary, content_html = excluded.content_html,
@@ -2567,7 +2653,7 @@ select c.id, $mai$10-everyday-tasks-for-less-data$mai$, $mai$Lesson 5: 10 everyd
   <h3>Next steps</h3>
   <div class="two-col">
     <div class="card upsell"><h3>Get 1 Lead This Week – Free</h3><p>Build a free lead form and get your first lead with AI.</p></div>
-    <div class="card upsell"><h3>AI for WhatsApp Messages (Everyday) – R399</h3><p>Polite, quick replies for every situation – and save hours a week.</p></div>
+    <div class="card upsell"><h3>Write Better WhatsApp Messages with AI – R399</h3><p>Polite, quick replies for every situation – and save hours a week.</p></div>
   </div>
 </div>$mai$, null, null, 5, 12
 from public.courses c where c.slug = $mai$ai-on-a-data-budget$mai$
@@ -3009,10 +3095,10 @@ on conflict (course_id, slug) do update set
   "order" = excluded."order", duration_minutes = excluded.duration_minutes;
 
 -- ---------------------------------------------------------------------
--- Course: AI for WhatsApp Messages (Everyday) (R399)
+-- Course: Write Better WhatsApp Messages with AI (R399)
 -- ---------------------------------------------------------------------
 insert into public.courses (slug, title, subtitle, description, overview_html, outcome, duration_label, price_zar, is_free, "order")
-values ($mai$ai-for-whatsapp-messages$mai$, $mai$AI for WhatsApp Messages (Everyday)$mai$, $mai$The right words, in seconds$mai$, $mai$Use AI to write polite replies, refusals, reminders, group announcements and translations on WhatsApp – and save hours every week.$mai$, $mai$<div class="card">
+values ($mai$ai-for-whatsapp-messages$mai$, $mai$Write Better WhatsApp Messages with AI$mai$, $mai$The right words, in seconds$mai$, $mai$Use AI to write polite replies, refusals, reminders, group announcements and translations on WhatsApp – and save hours every week.$mai$, $mai$<div class="card">
   <span class="badge">Course overview</span>
   <h2>What you'll achieve</h2>
   <p>How many WhatsApps do you type a day? This course shows you how to use AI to write the tricky ones – polite no's, payment reminders, apologies, group announcements, messages in another language – in seconds, so you sound calm and professional even on a hectic day.</p>
@@ -3415,7 +3501,7 @@ select c.id, $mai$simple-records-and-next-steps$mai$, $mai$Lesson 4: Simple reco
   <h3>Next steps</h3>
   <div class="two-col">
     <div class="card upsell"><h3>AI on a Data Budget – Free</h3><p>Use AI every day without wasting data.</p></div>
-    <div class="card upsell"><h3>AI for WhatsApp Messages (Everyday) – R399</h3><p>Polite replies, reminders and announcements in seconds.</p></div>
+    <div class="card upsell"><h3>Write Better WhatsApp Messages with AI – R399</h3><p>Polite replies, reminders and announcements in seconds.</p></div>
   </div>
 </div>$mai$, null, null, 4, 12
 from public.courses c where c.slug = $mai$ai-for-spaza-shops-and-micro-businesses$mai$

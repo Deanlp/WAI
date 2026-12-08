@@ -75,6 +75,24 @@ export type UserProgressRow = {
   created_at: string;
 };
 
+export type EventType = "workshop" | "setup_day";
+export type EventRegistrationStatus = "registered" | "payment_link_sent" | "paid" | "attended" | "no_show" | "cancelled";
+export type EventRegistrationRow = {
+  id: string;
+  event_type: EventType;
+  event_start: string | null;
+  full_name: string;
+  email: string;
+  whatsapp: string;
+  business_name: string | null;
+  business_type: string | null;
+  area: string | null;
+  privacy_ack_at: string;
+  marketing_opt_in: boolean;
+  status: EventRegistrationStatus;
+  notes: string | null;
+} & Timestamps;
+
 type Optional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;
 type Table<Row, Insert, Rels extends unknown[] = []> = {
   Row: Row;
@@ -159,6 +177,23 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ]
+      >;
+      event_registrations: Table<
+        EventRegistrationRow,
+        Optional<
+          EventRegistrationRow,
+          | "id"
+          | "event_start"
+          | "business_name"
+          | "business_type"
+          | "area"
+          | "privacy_ack_at"
+          | "marketing_opt_in"
+          | "status"
+          | "notes"
+          | "created_at"
+          | "updated_at"
+        >
       >;
     };
     Views: {

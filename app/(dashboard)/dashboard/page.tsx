@@ -17,12 +17,11 @@ export default async function DashboardPage() {
   if (!user) redirect("/login?redirect=/dashboard");
 
   const supabase = await createClient();
-  const [courses, { data: enrollments }, { data: progressRows }, { data: outlines }, { data: profile }] = await Promise.all([
+  const [courses, { data: enrollments }, { data: progressRows }, { data: outlines }] = await Promise.all([
     getCourses(),
     supabase.from("enrollments").select("course_id").eq("user_id", user.id).eq("status", "active"),
     supabase.from("user_progress").select("lesson_id, course_id").eq("user_id", user.id),
     supabase.from("lesson_outlines").select("id, course_id, slug, order").order("order"),
-    supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle(),
   ]);
 
   const enrolled = new Set((enrollments ?? []).map((e) => e.course_id));
@@ -32,11 +31,10 @@ export default async function DashboardPage() {
   const myCourses = courses.filter((c) => c.is_free || enrolled.has(c.id));
   const otherCourses = courses.filter((c) => !c.is_free && !enrolled.has(c.id));
 
-  const firstName = profile?.full_name?.split(" ")[0];
 
   return (
     <div className="container py-8 sm:py-12">
-      <h1 className="text-3xl font-bold tracking-tight">{firstName ? `Welcome back, ${firstName}` : "Your dashboard"}</h1>
+      <h1 className="text-3xl font-medium tracking-[-0.01em]">Your courses</h1>
       <p className="mt-2 text-muted-foreground">Pick up where you left off. Your progress is saved after every lesson.</p>
 
       <section aria-labelledby="my-courses" className="mt-8">
@@ -56,7 +54,7 @@ export default async function DashboardPage() {
                   <CardHeader>
                     <div className="flex items-center gap-2">
                       {course.is_free ? <Badge variant="free">Free</Badge> : <Badge variant="success">Enrolled</Badge>}
-                      {pct === 100 && <Badge variant="outline">Completed 🎉</Badge>}
+                      {pct === 100 && <Badge variant="outline">Completed</Badge>}
                     </div>
                     <CardTitle className="pt-1 text-xl">
                       <Link href={`/courses/${course.slug}`} className="hover:underline">
@@ -99,7 +97,7 @@ export default async function DashboardPage() {
                   </CardHeader>
                   <CardFooter className="flex flex-wrap gap-2">
                     <Button asChild>
-                      <Link href={`/checkout/${course.slug}`}>Buy now – {formatZAR(course.price_zar)}</Link>
+                      <Link href={`/checkout/${course.slug}`}>Buy for {formatZAR(course.price_zar)}</Link>
                     </Button>
                     <Button asChild variant="outline">
                       <Link href={`/courses/${course.slug}`}>View course</Link>

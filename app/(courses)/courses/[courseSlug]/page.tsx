@@ -19,6 +19,7 @@ import {
   lessonHref,
 } from "@/lib/courses/queries";
 import { getUser } from "@/lib/supabase/server";
+import { pathFor, placementFor } from "@/lib/courses/catalogue";
 import { formatZAR, minutesLabel } from "@/lib/utils";
 
 type Props = { params: Promise<{ courseSlug: string }> };
@@ -41,6 +42,8 @@ export default async function CourseOverviewPage({ params }: Props) {
   const first = outline[0];
   const totalMinutes = outline.reduce((sum, l) => sum + (l.duration_minutes ?? 0), 0);
   const unit = course.is_free ? "lesson" : "module";
+  const path = pathFor(course.slug);
+  const bestFor = placementFor(course.slug)?.bestFor;
 
   // Primary call to action depends on login + enrolment state.
   let cta: { href: string; label: string; variant?: "default" | "success" };
@@ -53,12 +56,19 @@ export default async function CourseOverviewPage({ params }: Props) {
     const target = first ? lessonHref(course.slug, first.slug) : `/courses/${course.slug}`;
     cta = { href: user ? target : `/signup?redirect=${encodeURIComponent(target)}`, label: "Start course – free" };
   } else {
-    cta = { href: `/checkout/${course.slug}`, label: `Buy now – ${formatZAR(course.price_zar)}` };
+    cta = { href: `/checkout/${course.slug}`, label: `Buy for ${formatZAR(course.price_zar)}` };
   }
 
   return (
     <div className="container py-8 sm:py-12">
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Courses", href: "/courses" }, { label: course.title }]} />
+      <Breadcrumb
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Courses", href: "/courses" },
+          ...(path ? [{ label: path.title, href: `/courses#${path.id}` }] : []),
+          { label: course.title },
+        ]}
+      />
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_360px]">
         <div className="min-w-0 space-y-8">
@@ -67,9 +77,14 @@ export default async function CourseOverviewPage({ params }: Props) {
               {course.is_free ? <Badge variant="free">Free course</Badge> : <Badge variant="secondary">{formatZAR(course.price_zar)} once-off</Badge>}
               {access && !course.is_free && <Badge variant="success">Enrolled</Badge>}
             </div>
-            <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{course.title}</h1>
+            <h1 className="mt-3 text-3xl font-medium tracking-[-0.01em] sm:text-4xl">{course.title}</h1>
             {course.subtitle && <p className="mt-1 text-lg font-medium text-primary">{course.subtitle}</p>}
             <p className="mt-3 text-lg text-muted-foreground">{course.description}</p>
+            {bestFor && (
+              <p className="mt-4 border-l-2 border-primary/40 pl-4 leading-relaxed">
+                <span className="font-medium">Best for:</span> <span className="text-muted-foreground">{bestFor}</span>
+              </p>
+            )}
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
               {course.duration_label && (
                 <li className="inline-flex items-center gap-1.5">
@@ -94,7 +109,7 @@ export default async function CourseOverviewPage({ params }: Props) {
           {course.overview_html && <LessonContent html={course.overview_html} />}
 
           <section aria-labelledby="syllabus-heading">
-            <h2 id="syllabus-heading" className="text-2xl font-bold">
+            <h2 id="syllabus-heading" className="text-2xl font-medium">
               What&apos;s inside
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -142,7 +157,7 @@ export default async function CourseOverviewPage({ params }: Props) {
         <aside className="lg:sticky lg:top-24 lg:self-start" aria-label="Course actions">
           <Card>
             <CardHeader>
-              <p className="text-3xl font-bold">{formatZAR(course.price_zar)}</p>
+              <p className="text-3xl font-medium tabular">{formatZAR(course.price_zar)}</p>
               <p className="text-sm text-muted-foreground">
                 {course.is_free ? "Free forever. Just create an account to track your progress." : "Once-off payment. Lifetime access. Pay securely with Payfast."}
               </p>
