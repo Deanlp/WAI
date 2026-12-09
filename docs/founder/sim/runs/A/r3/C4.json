@@ -1,0 +1,23 @@
+{"round": 3, "cluster": "C4", "agents": [
+  {"id": "P001",
+    "state": "curious",
+    "attend_workshop": false,
+    "books": false,
+    "facebook_post": "",
+    "tells": [],
+    "thought": "Good that Elle says it's my own message and not a bot, but she only sat in on a call, she hasn't used it, and Tuesday at seven I'm still out with the bakkie, so I'll wait and see if anyone from the 6 Feb morning says it actually works."},
+  {"id": "P006",
+    "state": "considering",
+    "attend_workshop": false,
+    "books": false,
+    "facebook_post": "Question for whoever runs the WhatsApp setup morning: if I pay the R1,450 and never take the R249 a month, does the one-page website stay up, or does it switch off after a while? I'm not putting down half for something that dies after 30 days.",
+    "tells": [],
+    "thought": "The ad says the R249 is optional, but the hosting is inside the R249, so I want it in writing that the website and the auto-reply keep working without it before I pay half of three jobs' money."},
+  {"id": "P012",
+    "state": "ignoring",
+    "attend_workshop": false,
+    "books": false,
+    "facebook_post": "",
+    "tells": [],
+    "thought": "So it's one message that says you'll get back to them; I can type that myself, and my clients know I'll get back to them anyway."}
+]}

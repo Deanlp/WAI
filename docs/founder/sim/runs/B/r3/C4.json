@@ -1,0 +1,23 @@
+{"round": 3, "cluster": "C4", "agents": [
+  {"id": "P001",
+    "state": "curious",
+    "attend_workshop": false,
+    "books": false,
+    "facebook_post": "",
+    "tells": [{"to": "P006", "message": "Elle, you went to that WhatsApp setup thing hey? Tuesday night I'm still out washing, can't do another Google Meet. What does it actually cost and does it answer for you or what?"}],
+    "thought": "Saw the second session pop up and I still can't make a 7pm call, so I'll just ask Elle what it costs instead of sitting through it myself."},
+  {"id": "P006",
+    "state": "considering",
+    "attend_workshop": false,
+    "books": false,
+    "facebook_post": "",
+    "tells": [{"to": "P001", "message": "R1,450 once-off, half to book and the rest only if it works on your phone by 12:30. No monthly unless you want it. The reply is your own words, it doesn't quote. If two of us go it's R1,200 each, so if you're in, tell me and we book together for the 6th."}],
+    "thought": "I counted four enquiries I answered too late this month, which is more than the R1,450, and if Rhys comes too it drops to R1,200, so I'm close but I'm not paying half until I know he's serious."},
+  {"id": "P012",
+    "state": "ignoring",
+    "attend_workshop": false,
+    "books": false,
+    "facebook_post": "",
+    "tells": [],
+    "thought": "Same post again with all eight seats still open, which tells me nobody's rushing for it, and my regulars still just phone me."}
+]}
