@@ -1,0 +1,23 @@
+{"round": 5, "cluster": "C4", "agents": [
+  {"id": "P001",
+    "state": "curious",
+    "attend_workshop": false,
+    "books": false,
+    "facebook_post": "",
+    "tells": [],
+    "thought": "So two trades did it on the 6th, but nobody I know is saying it works on their phone, Elle still has no answer on the R249, and Tuesday at seven I'm still out with the bakkie, so I'm not moving yet."},
+  {"id": "P006",
+    "state": "considering",
+    "attend_workshop": false,
+    "books": false,
+    "facebook_post": "You've posted how many people set up but you still haven't answered what I asked twice: if I pay the R1,450 and don't take the R249 a month, does the website and the auto-reply keep working? A yes or no in writing here and I'll look at 20 Feb.",
+    "tells": [],
+    "thought": "They had time to post numbers but not to answer one straight question about the R249, so half of three jobs' money stays in my pocket until they put it in writing."},
+  {"id": "P012",
+    "state": "ignoring",
+    "attend_workshop": false,
+    "books": false,
+    "facebook_post": "",
+    "tells": [],
+    "thought": "Two people out of the whole group did it and they still can't tell Elle whether it switches off without paying every month, so I'm right to leave it alone."}
+]}
