@@ -1,0 +1,74 @@
+{
+ "round": 3,
+ "cluster": "C1",
+ "agents": [
+  {
+   "id": "P002",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Same poster, same Tuesday call, still not my problem while my regulars keep phoning."
+  },
+  {
+   "id": "P005",
+   "state": "considering",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [
+    {
+     "to": "P014",
+     "message": "Didn't hear him talk about old phones on the call. The ad says he checks your phone on WhatsApp before you book though, so ask him before you pay anything."
+    }
+   ],
+   "thought": "I already sat through the session, so I'm still waiting to see if one of the counter guys does the Saturday before I spend R1,450."
+  },
+  {
+   "id": "P009",
+   "state": "considering",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Good that Elle says the reply isn't a bot, but she only watched the call too, so I still haven't seen one tradesman actually running it."
+  },
+  {
+   "id": "P014",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Another seven o'clock call I'm too tired for, and nobody has told me if my old Samsung can even take it."
+  },
+  {
+   "id": "P017",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Free session, seats left, people in the group vouching for it: that's the same pattern the last lot used on me."
+  },
+  {
+   "id": "P018",
+   "state": "attended_workshop",
+   "attend_workshop": true,
+   "books": false,
+   "facebook_post": "Thanks Elle, that's what I wanted to know. If it's just one message I write myself I'll sit in on Tuesday and see.",
+   "tells": [],
+   "thought": "If the reply is only my own one-liner saying I'll get back to them, it can't say anything stupid, so it was worth an hour on Tuesday to see how it's set up."
+  },
+  {
+   "id": "P020",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Elle's post makes it sound simple enough for my wife to manage, but I still haven't shown her and I missed Tuesday again."
+  }
+ ]
+}

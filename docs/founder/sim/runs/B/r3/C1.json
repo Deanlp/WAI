@@ -1,0 +1,79 @@
+{
+ "round": 3,
+ "cluster": "C1",
+ "agents": [
+  {
+   "id": "P002",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Good for Gerrit, but 'stops me forgetting people' isn't my problem; my referrals call back if I miss them."
+  },
+  {
+   "id": "P005",
+   "state": "considering",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [
+    {
+     "to": "P009",
+     "message": "Gerrit's still on it, two more jobs this week. End of the month is Saturday, so are we booking the 20th or what?"
+    }
+   ],
+   "thought": "Three weeks and Gerrit's still getting jobs from it, so if Idris says go I'm in at R1,200, but I'm not giving up Tuesday night for another video call."
+  },
+  {
+   "id": "P009",
+   "state": "considering",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [
+    {
+     "to": "P005",
+     "message": "Ja, heard him at the counter. I'll sort it first thing next week once the month's done, then we book the 20th together."
+    }
+   ],
+   "thought": "Gerrit's at nearly a month and still saying it works, which is the proof I asked for, so I'll book the 20th with Tomas as soon as January's money is in."
+  },
+  {
+   "id": "P014",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "If it just stops Gerrit forgetting people it would help me too, but nobody has said if it works on a phone as old as mine and I'm too tired for a seven o'clock call."
+  },
+  {
+   "id": "P017",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "At least Gerrit isn't overselling it, but I'm still not losing a Saturday morning on something I've seen go sour before."
+  },
+  {
+   "id": "P018",
+   "state": "considering",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "If the reply is only words I write myself and it never gives prices, my main worry is gone, so now it's whether I'll actually keep it going this time for R1,450."
+  },
+  {
+   "id": "P020",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Gerrit's still using it and my wife keeps asking, but nobody has told me if it runs on my phone, and I'm not paying to find out."
+  }
+ ]
+}

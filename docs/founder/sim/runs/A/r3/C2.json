@@ -1,37 +1,56 @@
-{"round": 3, "cluster": "C2", "agents": [
-  {"id": "P003",
-    "state": "considering",
-    "attend_workshop": false,
-    "books": false,
-    "facebook_post": "",
-    "tells": [{"to": "P007", "message": "Declan, so if I come with you it's R1,200 each? That's still nearly a small geyser job, and it's a Saturday. Let me look at my bookings for the 6th and I'll tell you this weekend."}],
-    "thought": "R1,200 with Declan is better and it's a morning, not the whole day, but I still want to see what that Saturday looks like before I give up a job for it."},
-  {"id": "P007",
-    "state": "booked",
-    "attend_workshop": false,
-    "books": false,
-    "facebook_post": "",
-    "tells": [],
-    "thought": "I'm booked already, so no need for another session; I just hope Yara comes so we both get the R1,200."},
-  {"id": "P008",
-    "state": "curious",
-    "attend_workshop": false,
-    "books": false,
-    "facebook_post": "",
-    "tells": [],
-    "thought": "One message I write myself is not something I need to pay R1,450 for, and Meta will probably do the rest for free soon anyway."},
-  {"id": "P010",
-    "state": "ignoring",
-    "attend_workshop": false,
-    "books": false,
-    "facebook_post": "",
-    "tells": [],
-    "thought": "That's exactly the auto-reply I set up two years ago and stopped looking at, so nothing has changed my mind."},
-  {"id": "P016",
-    "state": "ignoring",
-    "attend_workshop": false,
-    "books": false,
-    "facebook_post": "",
-    "tells": [],
-    "thought": "Another post about it in the group, but my customers wait for me and my work comes by referral, so I'll leave it."}
-]}
+{
+ "round": 3,
+ "cluster": "C2",
+ "agents": [
+  {
+   "id": "P003",
+   "state": "considering",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [
+    {
+     "to": "P007",
+     "message": "Declan, so if I come with you it's R1,200 each? That's still nearly a small geyser job, and it's a Saturday. Let me look at my bookings for the 6th and I'll tell you this weekend."
+    }
+   ],
+   "thought": "R1,200 with Declan is better and it's a morning, not the whole day, but I still want to see what that Saturday looks like before I give up a job for it."
+  },
+  {
+   "id": "P007",
+   "state": "booked",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "I'm booked already, so no need for another session; I just hope Yara comes so we both get the R1,200."
+  },
+  {
+   "id": "P008",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "One message I write myself is not something I need to pay R1,450 for, and Meta will probably do the rest for free soon anyway."
+  },
+  {
+   "id": "P010",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "That's exactly the auto-reply I set up two years ago and stopped looking at, so nothing has changed my mind."
+  },
+  {
+   "id": "P016",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Another post about it in the group, but my customers wait for me and my work comes by referral, so I'll leave it."
+  }
+ ]
+}
