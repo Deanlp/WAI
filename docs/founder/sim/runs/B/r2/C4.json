@@ -1,0 +1,38 @@
+{
+ "round": 2,
+ "cluster": "C4",
+ "agents": [
+  {
+   "id": "P001",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Six enquiries seen at night is exactly my week too, but Omar's got a point about a bot answering for me, and I still haven't found the hour to look into what it actually costs."
+  },
+  {
+   "id": "P006",
+   "state": "considering",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [
+    {
+     "to": "P018",
+     "message": "Omar, I sat in on their online thing on Tuesday. It doesn't make stuff up, it's a reply you write yourself, like 'got your message, I'm on a job, will come back to you tonight', and it never gives prices. It's R1,450 once-off, no monthly unless you want it. I'm still doing my sums."
+    }
+   ],
+   "thought": "R1,450 once-off with no subscription is about two jobs, and if it catches even one enquiry a month I'd normally lose it pays for itself, but I want to do the missed-enquiry count properly before I hand over half."
+  },
+  {
+   "id": "P012",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Even the other tradespeople are worried about a bot answering for them, and my regulars just phone me, so this isn't for me."
+  }
+ ]
+}

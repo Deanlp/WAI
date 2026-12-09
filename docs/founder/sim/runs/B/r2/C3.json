@@ -1,0 +1,56 @@
+{
+ "round": 2,
+ "cluster": "C3",
+ "agents": [
+  {
+   "id": "P004",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Nadine says the away message and quick replies are great but she only uses half, so I want to see it running on someone's phone before I think about it, and my phone is still the problem."
+  },
+  {
+   "id": "P011",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Omar's worried about exactly what I'm worried about, and if even Nadine only uses half of it, I'm not paying for the other half."
+  },
+  {
+   "id": "P013",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "So Nadine actually uses it and likes the away message, which is more than I expected, but 'too much for my clients' sounds like my clients too."
+  },
+  {
+   "id": "P015",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "An away message and quick replies is what WhatsApp Business already gives you for free, so that review just proves my point."
+  },
+  {
+   "id": "P019",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [
+    {
+     "to": "P004",
+     "message": "Did you see Nadine's review? She says the away message is great. Six enquiries a week at night is me exactly, but I don't want my clients filling in forms either."
+    }
+   ],
+   "thought": "That 'six I'd have seen at night' photo is my phone every week, and if the away message alone works like Nadine says, that might be enough for me."
+  }
+ ]
+}

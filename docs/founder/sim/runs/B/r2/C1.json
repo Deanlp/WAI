@@ -1,0 +1,79 @@
+{
+ "round": 2,
+ "cluster": "C1",
+ "agents": [
+  {
+   "id": "P002",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Fair enough, Gerrit got a geyser job out of it, but Gerrit's always on roofs and my phone still rings fine from referrals, so it's not for me right now."
+  },
+  {
+   "id": "P005",
+   "state": "considering",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [
+    {
+     "to": "P009",
+     "message": "Saw Gerrit's message, one geyser job and it's paid for itself twice. If you end up booking, tell me, then we both go and it's R1,200 each."
+    }
+   ],
+   "thought": "R2,800 from one message Gerrit would have missed is more than the R1,450, so I'm closer, but I want to hear if week two and three hold up before I give up a Saturday."
+  },
+  {
+   "id": "P009",
+   "state": "considering",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [
+    {
+     "to": "P005",
+     "message": "Ja, Gerrit's thing is promising. Give it till end of the month, if he's still happy I'll book the 20th and we go together for the R1,200."
+    }
+   ],
+   "thought": "Gerrit's first week lines up with what the demo showed, and with Tomas in we'd both save, but one good week isn't proof yet so I'll hold off until he's had a month on it."
+  },
+  {
+   "id": "P014",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Three messages while Gerrit was in a roof is exactly my week, but I doubt my old phone could take it and I wouldn't know how to change the words like he did."
+  },
+  {
+   "id": "P017",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "One good week from Gerrit could be luck, and the last outfit also had happy customers in week one; I'm not giving up a Saturday morning on that."
+  },
+  {
+   "id": "P018",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Gerrit says he could change the words himself, which is half my worry gone, but nobody has answered whether it ever says anything about the job beyond what I write."
+  },
+  {
+   "id": "P020",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Showed my wife Gerrit's message and she liked that she can come free, but I still want to know if it runs on my phone before we spend anything."
+  }
+ ]
+}

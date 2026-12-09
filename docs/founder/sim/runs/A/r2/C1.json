@@ -1,0 +1,79 @@
+{
+ "round": 2,
+ "cluster": "C1",
+ "agents": [
+  {
+   "id": "P002",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Six enquiries at night is his problem, not mine; my regulars phone me and wait."
+  },
+  {
+   "id": "P005",
+   "state": "considering",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [
+    {
+     "to": "P009",
+     "message": "Ja, it was solid, no sales nonsense. I did his counting thing on Sunday, five chats I answered after lunch the next day. But you're right, only person I've seen use it is him. If one of the counter guys does the Saturday I'll go after."
+    }
+   ],
+   "thought": "I counted five late replies last week so I know I'm losing work, but I'm not paying R1,450 to be the first one at the counter to try it."
+  },
+  {
+   "id": "P009",
+   "state": "considering",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "The numbers on his own phone make sense for a second van, but it's still only him showing his own list and I want to see one tradesman who isn't him using it."
+  },
+  {
+   "id": "P014",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [
+    {
+     "to": "P005",
+     "message": "Did he say if it runs on old phones? Mine is that old Samsung, it battles with WhatsApp already."
+    }
+   ],
+   "thought": "Tomas going means it's probably real, but I still think my phone will be the problem."
+  },
+  {
+   "id": "P017",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "A screenshot of a list with blurred names proves nothing; that's exactly how the last lot sold me."
+  },
+  {
+   "id": "P018",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Nobody has answered my question about whether the reply sends by itself, so I'm not getting any closer to this."
+  },
+  {
+   "id": "P020",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "The night enquiries thing is true for us too, maybe I should show my wife, but I haven't got round to it."
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "round": 2,
+ "cluster": "C2",
+ "agents": [
+  {
+   "id": "P003",
+   "state": "considering",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "I did his count-your-missed-enquiries thing and got three from last week that I answered way too late, which is annoying, but R1,450 plus a Saturday off the tools still has to beat one geyser job and I'm not convinced yet."
+  },
+  {
+   "id": "P007",
+   "state": "booked",
+   "attend_workshop": false,
+   "books": true,
+   "facebook_post": "",
+   "tells": [
+    {
+     "to": "P003",
+     "message": "Yara, I've booked the 6 Feb one. The R249 is optional, I checked, and my wife comes free since she answers our WhatsApp. If you come too it's R1,200 each instead of R1,450, so think about it."
+    }
+   ],
+   "thought": "Two jobs worth R3,100 from his own missed messages is more than the fee, there's no forced subscription, and if it doesn't work by 12:30 I pay nothing, so it's an easy bet for the year I want the second van."
+  },
+  {
+   "id": "P008",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Six enquiries seen only at night does sound like my week at the robots, but I still think Meta will give me most of this for free soon."
+  },
+  {
+   "id": "P010",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [
+    {
+     "to": "P003",
+     "message": "Ja I saw the poster. I set up those WhatsApp auto-replies two years ago and never looked at them again, so I'm not paying someone for the same thing. And Saturday mornings are work."
+    }
+   ],
+   "thought": "It's the same idea as the auto-replies I already gave up on, and I don't see why this time would be different."
+  },
+  {
+   "id": "P016",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Saw his post scrolling the group, but my work comes from referrals and people wait for me, so it's not for me."
+  }
+ ]
+}

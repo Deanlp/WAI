@@ -1,0 +1,61 @@
+{
+ "round": 2,
+ "cluster": "C2",
+ "agents": [
+  {
+   "id": "P003",
+   "state": "considering",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [
+    {
+     "to": "P007",
+     "message": "Ja I'm thinking about it. It's a morning, not the whole day, so that I can maybe do. If you're going we each pay R1,200, that's less painful. Did they say what happens if it doesn't work on my phone?"
+    }
+   ],
+   "thought": "Sipho says fewer lost jobs, not more jobs, but if Declan comes it's R1,200 and a Saturday morning, which is under one job, so I'll go only if we book together."
+  },
+  {
+   "id": "P007",
+   "state": "considering",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [
+    {
+     "to": "P003",
+     "message": "Ja, thinking of the 6th. If we both go it's R1,200 each instead of R1,450, and my wife comes free. The monthly thing is optional, I asked. You in? Then I'll book this week."
+    }
+   ],
+   "thought": "The founder's numbers matched what I see on my own phone and the R249 is optional, so I'll book if Yara comes too and we get the R1,200 each."
+  },
+  {
+   "id": "P008",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Even Sipho says it hasn't got him more jobs, so I'm not paying R1,450 for something WhatsApp will probably do for free soon."
+  },
+  {
+   "id": "P010",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "A list my office can see is nice, but I've set things up before and stopped using them, and I'm not paying for another one."
+  },
+  {
+   "id": "P016",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Sipho says no more jobs, just fewer lost ones, and I'm not losing many, so it's not for me."
+  }
+ ]
+}

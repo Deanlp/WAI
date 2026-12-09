@@ -1,0 +1,51 @@
+{
+ "round": 2,
+ "cluster": "C3",
+ "agents": [
+  {
+   "id": "P004",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Still just trades guys talking about jobs and auto-replies, and still nobody from the beauty group has said a word about it, so it's not for me."
+  },
+  {
+   "id": "P011",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Even the plumber is asking if it answers clients with nonsense, which is exactly my worry, so I'm not spending a cent to find out."
+  },
+  {
+   "id": "P013",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "A list of enquiries on some repair guy's phone doesn't tell me a thing about whether I could make it work on mine."
+  },
+  {
+   "id": "P015",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Blurred screenshots of 'what came in' are the same proof every course seller posts, and WhatsApp will do auto-replies for free soon anyway."
+  },
+  {
+   "id": "P019",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Six enquiries seen only at night sounds exactly like my week, but I'd want to know the reply won't say something silly to my clients before I give it a second look."
+  }
+ ]
+}

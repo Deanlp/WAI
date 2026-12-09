@@ -1,0 +1,33 @@
+{
+ "round": 2,
+ "cluster": "C4",
+ "agents": [
+  {
+   "id": "P001",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Six enquiries seen only at night sounds exactly like my week, but Omar's asking what I'd ask, and I'm not paying R1,450 for something that answers my clients on its own until I hear from someone who's actually used it."
+  },
+  {
+   "id": "P006",
+   "state": "considering",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "@Omar I sat in on the online session. The reply is one message you write yourself, and it doesn't quote prices. It just says you got the message and when you'll get back to them. It's not a bot chatting to your clients.",
+   "tells": [],
+   "thought": "I did the count-your-missed-enquiries thing and had four I answered way after 2 hours, which is maybe one lost job, so R1,450 could pay for itself, but I want to be sure I'm not stuck with the R249 a month before I put down half."
+  },
+  {
+   "id": "P012",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "My clients wait for me and they always have, so somebody else's list of enquiries on a phone doesn't mean anything to me."
+  }
+ ]
+}
