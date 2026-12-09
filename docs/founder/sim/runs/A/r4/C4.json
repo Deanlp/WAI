@@ -1,0 +1,23 @@
+{"round": 4, "cluster": "C4", "agents": [
+  {"id": "P001",
+    "state": "curious",
+    "attend_workshop": false,
+    "books": false,
+    "facebook_post": "",
+    "tells": [],
+    "thought": "Seven seats left and closing Thursday doesn't move me; Elle's question about the website switching off still has no answer, and I'm out with the bakkie on Saturday anyway, so I'll wait to hear from someone who actually sat through the 6 Feb morning."},
+  {"id": "P006",
+    "state": "considering",
+    "attend_workshop": false,
+    "books": false,
+    "facebook_post": "Still waiting on an answer to my question above before Thursday: without the R249 a month, does the website and the auto-reply keep working or not? If someone can confirm that I'll look at the 20 Feb one.",
+    "tells": [],
+    "thought": "They're posting about seats closing but nobody's answered whether the website dies without the R249, so I'm not putting half of three jobs' money down this week; if they answer straight I'll think about 20 Feb."},
+  {"id": "P012",
+    "state": "ignoring",
+    "attend_workshop": false,
+    "books": false,
+    "facebook_post": "",
+    "tells": [],
+    "thought": "Now Elle's worried the website switches off unless you pay every month, which is exactly why I'm not getting into it; my clients phone me and that has never switched off."}
+]}
