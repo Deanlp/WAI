@@ -1,0 +1,23 @@
+{"round": 1, "cluster": "C4", "agents": [
+  {"id": "P001",
+    "state": "curious",
+    "attend_workshop": false,
+    "books": false,
+    "facebook_post": "",
+    "tells": [],
+    "thought": "The under-a-sink line hit home because I had three unanswered WhatsApps sitting there on Friday, but Tuesday 19:00 I'm still packing up the bakkie, so I'll catch it another time if it comes round again."},
+  {"id": "P006",
+    "state": "attended_workshop",
+    "attend_workshop": true,
+    "books": false,
+    "facebook_post": "",
+    "tells": [],
+    "thought": "Free and on my phone at night, so I sat in; R1,450 once-off is about three jobs for me, which I'll only spend if it really works without that R249 a month, so I'm not deciding anything yet."},
+  {"id": "P012",
+    "state": "ignoring",
+    "attend_workshop": false,
+    "books": false,
+    "facebook_post": "",
+    "tells": [],
+    "thought": "My clients phone me or tell their friends, and I'm not sitting on a Google Meet at night to learn about a phone thing WhatsApp will probably do for free soon anyway."}
+]}

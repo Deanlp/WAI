@@ -1,0 +1,23 @@
+{"round": 1, "cluster": "C4", "agents": [
+  {"id": "P001",
+    "state": "curious",
+    "attend_workshop": false,
+    "books": false,
+    "facebook_post": "",
+    "tells": [],
+    "thought": "That sink line stung because I know I dropped a few enquiries last week, but by 7 on a Tuesday I'm still rinsing buckets and I'm not sitting through 75 minutes on Google Meet."},
+  {"id": "P006",
+    "state": "attended_workshop",
+    "attend_workshop": true,
+    "books": false,
+    "facebook_post": "",
+    "tells": [],
+    "thought": "It's free and it's in the evening when I'm on my phone anyway, so I'll listen in, but the second they say 'per month' or quote in dollars I'm leaving the call."},
+  {"id": "P012",
+    "state": "ignoring",
+    "attend_workshop": false,
+    "books": false,
+    "facebook_post": "",
+    "tells": [],
+    "thought": "My clients phone me or get my number from someone they trust, and WhatsApp is putting in its own AI anyway, so I scrolled past it."}
+]}
