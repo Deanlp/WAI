@@ -1,0 +1,163 @@
+{
+ "A": {
+  "rounds": [
+   {
+    "round": 1,
+    "states": {
+     "ignoring": 9,
+     "attended_workshop": 5,
+     "curious": 6
+    },
+    "workshop": 5,
+    "new_bookings": []
+   },
+   {
+    "round": 2,
+    "states": {
+     "ignoring": 9,
+     "considering": 4,
+     "curious": 6,
+     "booked": 1
+    },
+    "workshop": 0,
+    "new_bookings": [
+     "P007"
+    ]
+   },
+   {
+    "round": 3,
+    "states": {
+     "ignoring": 8,
+     "considering": 4,
+     "curious": 6,
+     "attended_workshop": 1,
+     "booked": 1
+    },
+    "workshop": 1,
+    "new_bookings": []
+   },
+   {
+    "round": 4,
+    "states": {
+     "ignoring": 8,
+     "considering": 5,
+     "curious": 5,
+     "booked": 2
+    },
+    "workshop": 0,
+    "new_bookings": [
+     "P003"
+    ]
+   },
+   {
+    "round": 5,
+    "states": {
+     "ignoring": 8,
+     "considering": 5,
+     "curious": 5,
+     "booked": 2
+    },
+    "workshop": 0,
+    "new_bookings": []
+   }
+  ],
+  "booked": {
+   "P007": 2,
+   "P003": 4
+  },
+  "ever_aware": 20,
+  "ever_workshop": 6,
+  "booked_total": 2,
+  "booked_by_r4": 2,
+  "by_cluster": {
+   "C1": 0,
+   "C2": 2,
+   "C3": 0,
+   "C4": 0
+  },
+  "messages": 28
+ },
+ "B": {
+  "rounds": [
+   {
+    "round": 1,
+    "states": {
+     "ignoring": 10,
+     "curious": 7,
+     "attended_workshop": 3
+    },
+    "workshop": 3,
+    "new_bookings": []
+   },
+   {
+    "round": 2,
+    "states": {
+     "ignoring": 8,
+     "considering": 5,
+     "curious": 7
+    },
+    "workshop": 0,
+    "new_bookings": []
+   },
+   {
+    "round": 3,
+    "states": {
+     "ignoring": 8,
+     "considering": 4,
+     "curious": 6,
+     "booked": 2
+    },
+    "workshop": 0,
+    "new_bookings": [
+     "P003",
+     "P007"
+    ]
+   },
+   {
+    "round": 4,
+    "states": {
+     "ignoring": 8,
+     "booked": 4,
+     "curious": 4,
+     "considering": 4
+    },
+    "workshop": 0,
+    "new_bookings": [
+     "P005",
+     "P009"
+    ]
+   },
+   {
+    "round": 5,
+    "states": {
+     "ignoring": 8,
+     "booked": 5,
+     "curious": 4,
+     "considering": 3
+    },
+    "workshop": 0,
+    "new_bookings": [
+     "P006"
+    ]
+   }
+  ],
+  "booked": {
+   "P003": 3,
+   "P007": 3,
+   "P005": 4,
+   "P009": 4,
+   "P006": 5
+  },
+  "ever_aware": 20,
+  "ever_workshop": 3,
+  "booked_total": 5,
+  "booked_by_r4": 4,
+  "by_cluster": {
+   "C1": 2,
+   "C2": 2,
+   "C3": 0,
+   "C4": 1
+  },
+  "messages": 30
+ }
+}
