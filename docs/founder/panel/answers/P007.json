@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "I'm trying to get enough work to add a van this year, and I know jobs slip through when I'm on site and can't answer WhatsApp. R1,450 once-off with no subscription and a money-back if it's not working by 12:30 is small enough that I'd go to the free workshop and then book if the guy's own setup looks real.",
+  "objection": "My wife handles a lot of the bookings, so if this only lives on my phone it might just make a mess between the two of us, and I'm not sure we'll actually keep logging every enquiry when it's busy.",
+  "would_change_my_mind": "If the free workshop shows it doesn't work when two of us share the WhatsApp bookings, or it's just a fancy auto-reply I could set up myself, I'd skip it.",
+  "price_too_cheap": 300,
+  "price_cheap": 800,
+  "price_expensive": 2500,
+  "price_too_expensive": 4500
+}

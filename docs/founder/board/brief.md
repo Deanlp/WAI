@@ -1,0 +1,16 @@
+# MAI Academy
+
+- What it is: A Cape Town AI-training business that sets up a WhatsApp lead system (lead form, AI confirmation message, job notification, follow-ups, review request) and a one-page lead website on a small service business owner's own phone, in one in-person day.
+- Who it is for: South African owner-operated service businesses with 0 to 5 staff that get most bookings via WhatsApp, word of mouth and local Facebook groups (plumbers, electricians, appliance repairers, salons, car washes, gardeners, tutors). Trigger: a missed enquiry that went to a competitor, or a quiet month.
+- What it sells, at what price: Free entry (two free online courses: "Get 1 Lead This Week" and "How AI Works", plus a free 75-minute live online workshop every second week). The paid core is the in-person "WhatsApp Lead System Setup Day" (09:00-16:00, max 10 seats, Cape Town Northern Suburbs): R1,950 for founding cohorts in exchange for testimonials, then R3,450 early-bird / R3,950 standard, one-page lead website included. Optional "Lead System Care" at R449/month (hosting, domain, 2 small edits, 20-minute monthly check-in; first month free; month-to-month). Self-paced paid online courses R399-R999 once-off sit alongside as a secondary shelf.
+- Where and how: Online courses and workshop reach all of South Africa; the paid day runs in Cape Town only. Customers find it through personal invitations from the owner's trade network, trade suppliers, local business groups and Facebook groups; marketing points at the fixed-time free workshop.
+- Budget and constraints: Run part-time by the owner of an established SMEG-authorised appliance repair business in Cape Town, who is the trainer and the brand voice. Website already built (Next.js, Supabase, Payfast checkout). No testimonials yet; no customers on the paid day yet; no dates booked yet. Not SETA-accredited. Not VAT-registered at present. Prices in rand, once-off for courses.
+
+## Extra context a stranger needs
+
+- Competitive context: In mid-2026 Meta began rolling out a built-in AI Business Agent for WhatsApp Business (waitlisted, inside paid plans, SA date unconfirmed). Chatbot platforms (Wati, Respond.io, Clickatell and local resellers) sell monthly-fee WhatsApp bots aimed at larger businesses. Free digital-skills programmes exist (Google, Digify Africa, Meta's own). Freelance one-page websites in Cape Town typically cost R2,500-R5,000.
+- The planned funnel (industry ranges, not own data): course sign-up to workshop registration 15-25%; registrant attendance 35-50%; attendee to paid seat 8-15%. To fill 10 paid seats a month this needs roughly 400-650 course sign-ups or ~200-250 workshop registrants.
+- Founder's own estimate of per-session costs (10 seats): venue R2,500-R4,000, catering ~R150 per person, workbook ~R500, Payfast fees ~3.5%, domain ~R120 per client.
+- Capacity: one trainer. 100 Care clients would mean about 50 hours a month of check-ins.
+- Day-60 decision rule already set: if two free workshops produce fewer than 5 paid seats combined, the offer or price is the problem.
+- Legal context: Consumer Protection Act (no fabricated testimonials, no misleading "valued at" claims), POPIA (client is responsible party, MAI is operator for lead data), ECTA disclosure on the website still has placeholders.

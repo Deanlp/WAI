@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "A whole weekday in the Northern Suburbs means cancelling a full day of clients on top of paying R1,950, and my book fills from word of mouth anyway. I might sit in on the free online thing one evening, but I'm not closing the salon for a day.",
+  "objection": "I lose a day's income and R1,950 to fix a problem I'm not sure is costing me that much; my partner already helps with bookings, and a guy who fixes fridges doesn't know how lash and nail clients book.",
+  "would_change_my_mind": "If it was a Sunday or evening session, or done for me on my phone in an hour, and someone in beauty showed me it actually brought them more bookings.",
+  "price_too_cheap": 300,
+  "price_cheap": 650,
+  "price_expensive": 1200,
+  "price_too_expensive": 2000
+}

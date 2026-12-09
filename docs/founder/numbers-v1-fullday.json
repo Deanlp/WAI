@@ -1,0 +1,29 @@
+{
+ "business": "MAI Academy Setup Day (Cape Town)",
+ "unit": "setup-day seat",
+ "price": 3450,
+ "variable": [
+  {"label": "Catering, tea and lunch (estimate)", "cost": 150},
+  {"label": "Printed workbook and templates (estimate)", "cost": 50},
+  {"label": ".co.za domain, first year, in client's name (estimate)", "cost": 120},
+  {"label": "Payfast card fee, ~3.5% of price (estimate; check Payfast's published rate)", "cost": 121}
+ ],
+ "fixed_monthly": [
+  {"label": "Venue, 2 days a month at ~R3,500 (estimate)", "cost": 7000},
+  {"label": "Marketing: boosted posts, flyers at suppliers, workshop promotion (estimate)", "cost": 2000},
+  {"label": "Software: Google Workspace, Supabase, email (estimate)", "cost": 700},
+  {"label": "Liability insurance (estimate; get a quote)", "cost": 400}
+ ],
+ "startup": [
+  {"label": "Terms and POPIA operator clause reviewed by an attorney (estimate)", "cost": 4000},
+  {"label": "Portable Wi-Fi router, data, charging station, extension leads (estimate)", "cost": 2700},
+  {"label": "Workbook design and first print run (estimate)", "cost": 1500},
+  {"label": "Dry-run day with 3 test owners: catering and thank-you (estimate)", "cost": 1000},
+  {"label": "Venue deposit (estimate)", "cost": 1000},
+  {"label": "Launch marketing for the first two workshops (estimate)", "cost": 2000}
+ ],
+ "days_per_month": 2,
+ "capacity_per_day": 10,
+ "plan_per_day": 8,
+ "ramp_per_day": [3, 4, 4, 5, 5, 6, 6, 6, 7, 7, 7, 8]
+}

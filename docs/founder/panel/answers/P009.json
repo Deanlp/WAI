@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "I want to hire and get a second van this year, and I know I'm dropping enquiries when I'm under a geyser and can't answer. If the free workshop shows me real jobs coming through his system, R1,450 with a pay-nothing-if-it-doesn't-work guarantee is less than one call-out I'd have lost anyway.",
+  "objection": "Who is this guy and has anyone besides him actually used it? One repair guy's own business isn't proof it works for a plumber, and a Saturday morning is a morning I could be billing.",
+  "would_change_my_mind": "If the free workshop is just slides and no real enquiries from his phone, or nobody else in my trade has used it yet, I'd walk.",
+  "price_too_cheap": 300,
+  "price_cheap": 800,
+  "price_expensive": 2000,
+  "price_too_expensive": 3500
+}

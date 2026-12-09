@@ -1,0 +1,222 @@
+[
+ {
+  "id": "P001",
+  "name": "Rhys",
+  "age": 42,
+  "segment": "Mobile or informal service (car wash, gardening, cleaning, tutoring)",
+  "income": 176000,
+  "behaviour": "Always on the job",
+  "behaviour_how": "Answers WhatsApp between jobs, often hours later; knows they lose enquiries but has no time to fix it.",
+  "objection": "I get enough work from word of mouth",
+  "habit": "you get most new customers from a neighbourhood Facebook group or a referral"
+ },
+ {
+  "id": "P002",
+  "name": "Dev",
+  "age": 32,
+  "segment": "Sole-trader tradesperson (plumber, electrician, handyman, appliance or aircon repair)",
+  "income": 205000,
+  "behaviour": "Word-of-mouth loyal",
+  "behaviour_how": "Gets enough work from referrals and doubts they need anything new; trusts other tradespeople, not marketers.",
+  "objection": "I get enough work from word of mouth",
+  "habit": "load-shedding and data costs make you careful with your phone"
+ },
+ {
+  "id": "P003",
+  "name": "Yara",
+  "age": 31,
+  "segment": "Trade or service owner with 2 to 5 staff",
+  "income": 358000,
+  "behaviour": "Rand-counter",
+  "behaviour_how": "Compares every spend to what one job earns; hates subscriptions and anything priced in dollars.",
+  "objection": "I can't lose a whole day of work",
+  "habit": "you buy parts at the same supplier every week and chat to other trades there"
+ },
+ {
+  "id": "P004",
+  "name": "Mason",
+  "age": 34,
+  "segment": "Salon, nail, lash or beauty owner (home-based or small shop)",
+  "income": 123000,
+  "behaviour": "Needs to see a friend use it first",
+  "behaviour_how": "Only buys what a peer in the same trade already uses and recommends.",
+  "objection": "My phone is old and I'm not good with tech",
+  "habit": "you do your quotes and invoices at night on your phone"
+ },
+ {
+  "id": "P005",
+  "name": "Tomas",
+  "age": 43,
+  "segment": "Sole-trader tradesperson (plumber, electrician, handyman, appliance or aircon repair)",
+  "income": 308000,
+  "behaviour": "Always on the job",
+  "behaviour_how": "Answers WhatsApp between jobs, often hours later; knows they lose enquiries but has no time to fix it.",
+  "objection": "R1,950 is a lot when I don't know if it works",
+  "habit": "you buy parts at the same supplier every week and chat to other trades there"
+ },
+ {
+  "id": "P006",
+  "name": "Elle",
+  "age": 31,
+  "segment": "Mobile or informal service (car wash, gardening, cleaning, tutoring)",
+  "income": 157000,
+  "behaviour": "Rand-counter",
+  "behaviour_how": "Compares every spend to what one job earns; hates subscriptions and anything priced in dollars.",
+  "objection": "I don't want another monthly subscription",
+  "habit": "you do your quotes and invoices at night on your phone"
+ },
+ {
+  "id": "P007",
+  "name": "Declan",
+  "age": 30,
+  "segment": "Trade or service owner with 2 to 5 staff",
+  "income": 800000,
+  "behaviour": "Growth-minded",
+  "behaviour_how": "Wants to hire or add a van this year and is actively looking for ways to get more jobs.",
+  "objection": "I don't want another monthly subscription",
+  "habit": "your spouse or partner helps with bookings and the books"
+ },
+ {
+  "id": "P008",
+  "name": "Ava",
+  "age": 46,
+  "segment": "Trade or service owner with 2 to 5 staff",
+  "income": 709000,
+  "behaviour": "Rand-counter",
+  "behaviour_how": "Compares every spend to what one job earns; hates subscriptions and anything priced in dollars.",
+  "objection": "WhatsApp is getting its own AI for free, why pay?",
+  "habit": "you check WhatsApp at red robots and after each job"
+ },
+ {
+  "id": "P009",
+  "name": "Idris",
+  "age": 36,
+  "segment": "Sole-trader tradesperson (plumber, electrician, handyman, appliance or aircon repair)",
+  "income": 337000,
+  "behaviour": "Growth-minded",
+  "behaviour_how": "Wants to hire or add a van this year and is actively looking for ways to get more jobs.",
+  "objection": "Who is this guy and has anyone actually used it?",
+  "habit": "load-shedding and data costs make you careful with your phone"
+ },
+ {
+  "id": "P010",
+  "name": "Farah",
+  "age": 50,
+  "segment": "Trade or service owner with 2 to 5 staff",
+  "income": 740000,
+  "behaviour": "Tried DIY tech before",
+  "behaviour_how": "Has set up WhatsApp Business, a Facebook page or a Wix site and half-abandoned it.",
+  "objection": "WhatsApp is getting its own AI for free, why pay?",
+  "habit": "you buy parts at the same supplier every week and chat to other trades there"
+ },
+ {
+  "id": "P011",
+  "name": "Fatima",
+  "age": 29,
+  "segment": "Salon, nail, lash or beauty owner (home-based or small shop)",
+  "income": 164000,
+  "behaviour": "Rand-counter",
+  "behaviour_how": "Compares every spend to what one job earns; hates subscriptions and anything priced in dollars.",
+  "objection": "AI will say the wrong thing to my customers",
+  "habit": "you buy parts at the same supplier every week and chat to other trades there"
+ },
+ {
+  "id": "P012",
+  "name": "Mei",
+  "age": 58,
+  "segment": "Mobile or informal service (car wash, gardening, cleaning, tutoring)",
+  "income": 126000,
+  "behaviour": "Word-of-mouth loyal",
+  "behaviour_how": "Gets enough work from referrals and doubts they need anything new; trusts other tradespeople, not marketers.",
+  "objection": "WhatsApp is getting its own AI for free, why pay?",
+  "habit": "you do your quotes and invoices at night on your phone"
+ },
+ {
+  "id": "P013",
+  "name": "Tess",
+  "age": 32,
+  "segment": "Salon, nail, lash or beauty owner (home-based or small shop)",
+  "income": 170000,
+  "behaviour": "Needs to see a friend use it first",
+  "behaviour_how": "Only buys what a peer in the same trade already uses and recommends.",
+  "objection": "My phone is old and I'm not good with tech",
+  "habit": "you buy parts at the same supplier every week and chat to other trades there"
+ },
+ {
+  "id": "P014",
+  "name": "Priya",
+  "age": 41,
+  "segment": "Sole-trader tradesperson (plumber, electrician, handyman, appliance or aircon repair)",
+  "income": 197000,
+  "behaviour": "Always on the job",
+  "behaviour_how": "Answers WhatsApp between jobs, often hours later; knows they lose enquiries but has no time to fix it.",
+  "objection": "My phone is old and I'm not good with tech",
+  "habit": "you check WhatsApp at red robots and after each job"
+ },
+ {
+  "id": "P015",
+  "name": "Caleb",
+  "age": 37,
+  "segment": "Salon, nail, lash or beauty owner (home-based or small shop)",
+  "income": 234000,
+  "behaviour": "Wary of AI and scams",
+  "behaviour_how": "Has been burned by a marketing agency or a 'get rich' course; suspicious of anything called AI.",
+  "objection": "WhatsApp is getting its own AI for free, why pay?",
+  "habit": "you buy parts at the same supplier every week and chat to other trades there"
+ },
+ {
+  "id": "P016",
+  "name": "Pablo",
+  "age": 34,
+  "segment": "Trade or service owner with 2 to 5 staff",
+  "income": 623000,
+  "behaviour": "Word-of-mouth loyal",
+  "behaviour_how": "Gets enough work from referrals and doubts they need anything new; trusts other tradespeople, not marketers.",
+  "objection": "I don't want another monthly subscription",
+  "habit": "you get most new customers from a neighbourhood Facebook group or a referral"
+ },
+ {
+  "id": "P017",
+  "name": "Levi",
+  "age": 58,
+  "segment": "Sole-trader tradesperson (plumber, electrician, handyman, appliance or aircon repair)",
+  "income": 333000,
+  "behaviour": "Wary of AI and scams",
+  "behaviour_how": "Has been burned by a marketing agency or a 'get rich' course; suspicious of anything called AI.",
+  "objection": "I can't lose a whole day of work",
+  "habit": "load-shedding and data costs make you careful with your phone"
+ },
+ {
+  "id": "P018",
+  "name": "Omar",
+  "age": 35,
+  "segment": "Sole-trader tradesperson (plumber, electrician, handyman, appliance or aircon repair)",
+  "income": 221000,
+  "behaviour": "Tried DIY tech before",
+  "behaviour_how": "Has set up WhatsApp Business, a Facebook page or a Wix site and half-abandoned it.",
+  "objection": "AI will say the wrong thing to my customers",
+  "habit": "you get most new customers from a neighbourhood Facebook group or a referral"
+ },
+ {
+  "id": "P019",
+  "name": "Talia",
+  "age": 31,
+  "segment": "Salon, nail, lash or beauty owner (home-based or small shop)",
+  "income": 171000,
+  "behaviour": "Always on the job",
+  "behaviour_how": "Answers WhatsApp between jobs, often hours later; knows they lose enquiries but has no time to fix it.",
+  "objection": "I get enough work from word of mouth",
+  "habit": "your spouse or partner helps with bookings and the books"
+ },
+ {
+  "id": "P020",
+  "name": "Luis",
+  "age": 30,
+  "segment": "Sole-trader tradesperson (plumber, electrician, handyman, appliance or aircon repair)",
+  "income": 234000,
+  "behaviour": "Tried DIY tech before",
+  "behaviour_how": "Has set up WhatsApp Business, a Facebook page or a Wix site and half-abandoned it.",
+  "objection": "My phone is old and I'm not good with tech",
+  "habit": "your spouse or partner helps with bookings and the books"
+ }
+]

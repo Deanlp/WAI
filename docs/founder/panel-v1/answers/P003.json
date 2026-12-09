@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "A whole weekday off the tools costs me the jobs I'd do that day plus the R1,950, so it's really closer to R5,000 for something I can't be sure will bring in more work. I'd maybe sit in on the free online one after hours, but I'm not booking the full day off this.",
+  "objection": "I can't lose a whole day of work, and I'm not convinced a form and automatic messages bring in more jobs than people just WhatsApping me like they do now. The R449 a month afterwards also smells like a subscription I'll be stuck with.",
+  "would_change_my_mind": "If it ran on a Saturday morning or two evenings, and a trade I know from the supplier showed me it actually got him extra paying jobs.",
+  "price_too_cheap": 300,
+  "price_cheap": 800,
+  "price_expensive": 1500,
+  "price_too_expensive": 2500
+}

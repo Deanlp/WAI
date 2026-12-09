@@ -1,0 +1,13 @@
+{
+  "id": "P015",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I've paid an agency before that promised me more bookings and I got nothing but a monthly bill, so R1,450 to a stranger for 'automatic replies' sounds like the same story. And an appliance repairer setting up a lash and nail business? My clients book because they know me, not because a bot answered them.",
+  "objection": "WhatsApp Business already gives me free auto-replies and a catalogue, and Meta is adding its own AI for free, so I can't see what I'd get for R1,450 that I can't do myself on a quiet Monday. Plus there's that R249 a month waiting at the end, which is how these things always hook you.",
+  "would_change_my_mind": "Another salon or lash owner I actually know telling me it got them more bookings, or sitting in on the free workshop and seeing a beauty business's real WhatsApp running it, not just his repair jobs.",
+  "price_too_cheap": 200,
+  "price_cheap": 450,
+  "price_expensive": 900,
+  "price_too_expensive": 1500
+}

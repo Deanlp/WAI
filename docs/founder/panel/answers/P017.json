@@ -1,0 +1,13 @@
+{
+  "id": "P017",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Saturday is fine and the pay-nothing guarantee is decent, but I've paid a so-called marketing guy before and got nothing. An automatic reply sending messages to my customers for me, from someone I don't know, sounds like the same story with a new name.",
+  "objection": "I don't trust a stranger setting up automatic messages on my phone and talking to my customers. If it sends the wrong thing, it's my name that gets damaged, and then there's the R249 a month waiting behind it.",
+  "would_change_my_mind": "Seeing it working on the phone of another tradesman I actually know, who tells me himself it got him jobs and didn't cost him more later.",
+  "price_too_cheap": 300,
+  "price_cheap": 700,
+  "price_expensive": 1200,
+  "price_too_expensive": 1800
+}

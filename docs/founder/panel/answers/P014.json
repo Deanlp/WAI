@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "R1,450 plus giving up a Saturday morning, when callouts actually come in, is a lot for me. And my phone is old and I'm not good with tech, so I don't believe I'll keep it running once I'm back on the job and nobody is there to help.",
+  "objection": "I pay R1,450 and lose a Saturday's work, it works in the room, then a week later something breaks on my old phone and I'm back to answering WhatsApp late like before.",
+  "would_change_my_mind": "If a tradie I know used it and told me it got them jobs, and I could pay in two parts, I would give it a go.",
+  "price_too_cheap": 200,
+  "price_cheap": 500,
+  "price_expensive": 900,
+  "price_too_expensive": 1400
+}

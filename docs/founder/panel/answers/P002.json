@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "I get enough work from word of mouth and I answer my WhatsApps myself, so I don't see what I'm losing. R1,450 plus a Saturday morning in Bellville, when Saturday is often a paying callout for me, is a lot to spend on fixing a problem I don't think I have.",
+  "objection": "I don't believe I'm actually dropping jobs. My customers know me and call me back, and an automatic reply might make me sound like a call centre instead of the guy they trust.",
+  "would_change_my_mind": "Another plumber or sparky I know telling me it got them extra paid jobs in the first month that they would have missed.",
+  "price_too_cheap": 200,
+  "price_cheap": 500,
+  "price_expensive": 1000,
+  "price_too_expensive": 1500
+}

@@ -1,0 +1,88 @@
+{
+ "business": "MAI Academy Saturday Setup Morning (Cape Town)",
+ "unit": "setup seat",
+ "price": 1450,
+ "variable": [
+  {
+   "label": "Coffee, tea and something to eat (estimate)",
+   "cost": 60
+  },
+  {
+   "label": "Printed workbook and templates (estimate)",
+   "cost": 50
+  },
+  {
+   "label": ".co.za domain, first year, in client's name (estimate)",
+   "cost": 120
+  },
+  {
+   "label": "Payfast card fee, ~3.5% of price (estimate; check Payfast's published rate)",
+   "cost": 51
+  },
+  {
+   "label": "Guarantee refunds: 10% of seats refunded in full (assumption)",
+   "cost": 145
+  }
+ ],
+ "fixed_monthly": [
+  {
+   "label": "Venue, 2 Saturday mornings at ~R1,800 (estimate)",
+   "cost": 3600
+  },
+  {
+   "label": "Marketing: boosted posts, flyers at suppliers, workshop promotion (estimate)",
+   "cost": 2000
+  },
+  {
+   "label": "Software: Google Workspace, Supabase, email (estimate)",
+   "cost": 700
+  },
+  {
+   "label": "Liability insurance (estimate; get a quote)",
+   "cost": 400
+  }
+ ],
+ "startup": [
+  {
+   "label": "Terms and POPIA operator clause reviewed by an attorney (estimate)",
+   "cost": 4000
+  },
+  {
+   "label": "Portable Wi-Fi router, data, charging station, extension leads (estimate)",
+   "cost": 2700
+  },
+  {
+   "label": "Workbook design and first print run (estimate)",
+   "cost": 1500
+  },
+  {
+   "label": "Dry-run morning with 3 test owners on older phones (estimate)",
+   "cost": 600
+  },
+  {
+   "label": "Venue deposit (estimate)",
+   "cost": 1000
+  },
+  {
+   "label": "Launch marketing for the first two workshops (estimate)",
+   "cost": 2000
+  }
+ ],
+ "days_per_month": 2,
+ "capacity_per_day": 8,
+ "plan_per_day": 6,
+ "ramp_per_day": [
+  2,
+  3,
+  3,
+  4,
+  4,
+  4,
+  5,
+  5,
+  5,
+  5,
+  6,
+  6
+ ]
+}

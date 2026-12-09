@@ -1,0 +1,13 @@
+{
+  "id": "P017",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I've paid an agency before and got nothing for it, and this smells like the same thing with WhatsApp on top. R1,950 plus a whole weekday off the tools in the Northern Suburbs is too much to risk on a stranger's system.",
+  "objection": "A whole day lost is maybe R1,300 of work gone on top of the fee, and then they want R449 a month after. My work already comes by WhatsApp and word of mouth, so I don't see what I'm really missing.",
+  "would_change_my_mind": "A tradesman I actually know telling me it got him more jobs, and being able to do it on a Saturday or in a couple of hours instead of a full weekday.",
+  "price_too_cheap": 200,
+  "price_cheap": 500,
+  "price_expensive": 1200,
+  "price_too_expensive": 2000
+}

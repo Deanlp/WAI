@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "I already set up WhatsApp Business and a Facebook page and let them die, so paying R1,950 and losing a full weekday of work for another system I probably won't keep up feels like money down the drain. My phone is old and I'm not a tech guy.",
+  "objection": "My phone is old and I'm slow with this stuff. I'm scared I'll sit there all day, it won't work properly on my phone, and two weeks later my wife and I are back to answering messages the old way.",
+  "would_change_my_mind": "If the free online workshop showed me it actually runs on a cheap old Android, and a plumber or sparky like me said it brought in real jobs, I might book it, but only on a Saturday so I don't lose a day's work.",
+  "price_too_cheap": 300,
+  "price_cheap": 800,
+  "price_expensive": 1500,
+  "price_too_expensive": 2500
+}

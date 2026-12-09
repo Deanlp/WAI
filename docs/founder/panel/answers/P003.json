@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "Saturday morning is when people are home and I do call-outs, so that's a paying job or two gone on top of the R1,450. I'd go to the free workshop first and see your real jobs before I hand over a morning and the money.",
+  "objection": "It's not a day lost, but it's still my best half-day of work, plus R1,450, for something I'm not sure I'll keep using when I'm flat out. And that R249 a month later smells like where the real money is.",
+  "would_change_my_mind": "If a guy I know at the supplier did it and showed me jobs he got from it, or if you'd set it up at my place in an evening, I'd do it with him at the R1,200 bring-a-friend price.",
+  "price_too_cheap": 300,
+  "price_cheap": 700,
+  "price_expensive": 1200,
+  "price_too_expensive": 1800
+}

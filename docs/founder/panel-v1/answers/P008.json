@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "R1,950 plus a whole weekday off the road is really closer to R5,000 once I count the jobs I'm not doing. And WhatsApp is putting its own AI in for free, so why pay for a setup that might be old news in six months? I'd go to the free online workshop first and see what I can copy myself.",
+  "objection": "Losing a full day of work on top of the fee, for something WhatsApp Business may soon do for free. And that R449 a month afterwards is exactly the kind of subscription I don't want.",
+  "would_change_my_mind": "Seeing it work on a real trade business's phone in the free workshop with numbers, like how many extra jobs it brought in a month, or a half-day Saturday option so I don't lose a working weekday.",
+  "price_too_cheap": 300,
+  "price_cheap": 800,
+  "price_expensive": 1500,
+  "price_too_expensive": 2500
+}

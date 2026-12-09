@@ -1,0 +1,103 @@
+{
+ "n": 20,
+ "seed": 2027,
+ "customer": {
+  "business": "MAI Academy WhatsApp Lead System Setup Day (Cape Town)",
+  "target": "Owner-operators of small service businesses in Cape Town (0 to 5 staff) who get most work through WhatsApp and word of mouth. All money is South African rand (ZAR).",
+  "where": "Cape Town, mainly Northern Suburbs (Bellville, Durbanville, Parow, Brackenfell, Kuils River, Milnerton)",
+  "age": [
+   26,
+   58
+  ],
+  "segments": [
+   {
+    "name": "Sole-trader tradesperson (plumber, electrician, handyman, appliance or aircon repair)",
+    "share": 0.35,
+    "income": [
+     180000,
+     420000
+    ]
+   },
+   {
+    "name": "Trade or service owner with 2 to 5 staff",
+    "share": 0.25,
+    "income": [
+     350000,
+     900000
+    ]
+   },
+   {
+    "name": "Salon, nail, lash or beauty owner (home-based or small shop)",
+    "share": 0.25,
+    "income": [
+     120000,
+     360000
+    ]
+   },
+   {
+    "name": "Mobile or informal service (car wash, gardening, cleaning, tutoring)",
+    "share": 0.15,
+    "income": [
+     80000,
+     220000
+    ]
+   }
+  ],
+  "behaviours": [
+   {
+    "name": "Always on the job",
+    "share": 0.22,
+    "how": "Answers WhatsApp between jobs, often hours later; knows they lose enquiries but has no time to fix it."
+   },
+   {
+    "name": "Rand-counter",
+    "share": 0.18,
+    "how": "Compares every spend to what one job earns; hates subscriptions and anything priced in dollars."
+   },
+   {
+    "name": "Tried DIY tech before",
+    "share": 0.15,
+    "how": "Has set up WhatsApp Business, a Facebook page or a Wix site and half-abandoned it."
+   },
+   {
+    "name": "Word-of-mouth loyal",
+    "share": 0.15,
+    "how": "Gets enough work from referrals and doubts they need anything new; trusts other tradespeople, not marketers."
+   },
+   {
+    "name": "Growth-minded",
+    "share": 0.12,
+    "how": "Wants to hire or add a van this year and is actively looking for ways to get more jobs."
+   },
+   {
+    "name": "Wary of AI and scams",
+    "share": 0.1,
+    "how": "Has been burned by a marketing agency or a 'get rich' course; suspicious of anything called AI."
+   },
+   {
+    "name": "Needs to see a friend use it first",
+    "share": 0.08,
+    "how": "Only buys what a peer in the same trade already uses and recommends."
+   }
+  ],
+  "objections": [
+   "I can't lose a whole day of work",
+   "R1,950 is a lot when I don't know if it works",
+   "WhatsApp is getting its own AI for free, why pay?",
+   "My phone is old and I'm not good with tech",
+   "I get enough work from word of mouth",
+   "Who is this guy and has anyone actually used it?",
+   "I don't want another monthly subscription",
+   "AI will say the wrong thing to my customers"
+  ],
+  "habits": [
+   "you check WhatsApp at red robots and after each job",
+   "you get most new customers from a neighbourhood Facebook group or a referral",
+   "you do your quotes and invoices at night on your phone",
+   "load-shedding and data costs make you careful with your phone",
+   "your spouse or partner helps with bookings and the books",
+   "you buy parts at the same supplier every week and chat to other trades there"
+  ]
+ },
+ "pitch": "WhatsApp Lead System Setup Day, run by a Cape Town appliance repairer who uses the same system in his own business.\nOne weekday in February, 09:00 to 16:00, Northern Suburbs, maximum 10 people. Bring your phone.\nYou leave with it working on your own phone: a lead form that collects the job details, an automatic WhatsApp confirmation, a notification so you see every enquiry while you're on a job, follow-up and review-request messages, and a one-page website with your WhatsApp button.\nFounding-group price R1,950 once-off (normal price R3,450), in exchange for an honest testimonial after the day.\nOptional after the day: hosting and a 20-minute monthly check-in for R449 a month, first month free, cancel any time.\nNot sure yet? Start with the free 75-minute live online workshop."
+}

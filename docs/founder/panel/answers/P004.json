@@ -1,0 +1,13 @@
+{
+  "id": "P004",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I don't know anyone in beauty using this. The guy running it fixes fridges, not nails. R1,450 is a big chunk of my month, and I'm not giving up a Saturday morning, which is when my clients come, for something no other salon girl has told me works.",
+  "objection": "My phone is old and I'm not good with tech. Even if it works at 12:30 in Bellville, I'm scared it breaks at home and I can't fix it myself, and then I've lost a Saturday's bookings for nothing.",
+  "would_change_my_mind": "A nail or lash tech I know using it and telling me it brought her more bookings, and booking with her so we both pay R1,200.",
+  "price_too_cheap": 200,
+  "price_cheap": 500,
+  "price_expensive": 1000,
+  "price_too_expensive": 1500
+}

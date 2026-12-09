@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "I already set up WhatsApp Business and a Wix site and left them half done, and my wife handles the bookings anyway. R1,450 plus a Saturday morning I could be doing a call-out is a lot for something I'll probably stop using after a month.",
+  "objection": "My phone is old and I'm not good with tech. Even if it works at 12:30, I'm the one who has to keep it going on a job site, and I know myself, I'll go back to just answering messages like before.",
+  "would_change_my_mind": "If my wife could come with me for the same price, since she's the one who actually does the bookings, and I saw at the free workshop that it really runs on a phone like mine.",
+  "price_too_cheap": 300,
+  "price_cheap": 700,
+  "price_expensive": 1200,
+  "price_too_expensive": 2000
+}

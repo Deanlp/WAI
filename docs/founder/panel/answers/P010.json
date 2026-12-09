@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "I've already set up WhatsApp Business, the Facebook page and a Wix site, and they all died within a month because I'm on jobs all day and nobody keeps them going. Paying R1,450 and giving up a Saturday morning, which is often a work morning for me, to set up one more thing I'll half-use doesn't sit right.",
+  "objection": "WhatsApp is bringing in its own AI for free, so why pay someone to build what Meta will hand me anyway? And honestly the setup was never my problem, keeping it going was.",
+  "would_change_my_mind": "If one of the guys I chat to at the parts supplier showed me it on his phone, still working months later and bringing him jobs, I'd go to the free workshop and probably book.",
+  "price_too_cheap": 300,
+  "price_cheap": 650,
+  "price_expensive": 1500,
+  "price_too_expensive": 2500
+}

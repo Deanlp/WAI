@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "R1,950 is about four of my jobs, and on top of that I lose a whole weekday of work to sit in the Northern Suburbs. I already get my work on WhatsApp, so I'd do the free online workshop first and see if I can set some of it up myself at night.",
+  "objection": "Paying close to two grand plus a lost day's earnings, and then they push the R449 a month on me afterwards. I don't want another monthly thing, and I'm not sure the extra enquiries would cover it.",
+  "would_change_my_mind": "If it was on a Saturday or a weeknight and under R1,000 with no monthly needed, or if I could see it actually bring someone like me more jobs first.",
+  "price_too_cheap": 200,
+  "price_cheap": 500,
+  "price_expensive": 1200,
+  "price_too_expensive": 2000
+}

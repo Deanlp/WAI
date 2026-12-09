@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "R1,950 plus a whole weekday off the tools is close to R3,000 gone for me, and my phone is old and I battle with apps. I'd maybe watch the free online thing, but I'm not paying for the day now.",
+  "objection": "I'm not good with tech and my phone is old, so I'm scared I pay R1,950, lose a day's work, and then the thing stops working the moment I'm alone with it and there's nobody to phone.",
+  "would_change_my_mind": "Seeing another tradie like me, with an old phone, actually getting more jobs from it, and the day being on a Saturday so I don't lose a working day.",
+  "price_too_cheap": 300,
+  "price_cheap": 750,
+  "price_expensive": 1500,
+  "price_too_expensive": 2500
+}
