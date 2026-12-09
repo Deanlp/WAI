@@ -1,0 +1,23 @@
+{"round": 4, "cluster": "C4", "agents": [
+  {"id": "P001",
+    "state": "considering",
+    "attend_workshop": false,
+    "books": false,
+    "facebook_post": "",
+    "tells": [{"to": "P006", "message": "Thanks Elle, R1,200 and only paying the rest if it works, that I can do. But Saturday morning is my busiest washing, I can't drop four hours on the 6th. Can we do the 20th together? I'll block it now so I don't book clients."}],
+    "thought": "R1,200 with someone I know and nothing to pay if it doesn't work takes away most of my excuses, but giving up a Saturday morning of washes this close is too much, so the 20th it is if Elle will wait."},
+  {"id": "P006",
+    "state": "considering",
+    "attend_workshop": false,
+    "books": false,
+    "facebook_post": "",
+    "tells": [{"to": "P001", "message": "Rhys, did you get my message? Bookings for the 6th close Thursday. I'm not paying R1,450 alone when it's R1,200 if we go together, so let me know yes or no and I'll book us both."}],
+    "thought": "I answered Rhys and he still hasn't said yes, and I'm not paying R250 extra to go alone, so if he doesn't come back by Thursday I'll just aim for the 20th."},
+  {"id": "P012",
+    "state": "ignoring",
+    "attend_workshop": false,
+    "books": false,
+    "facebook_post": "",
+    "tells": [],
+    "thought": "So two people booked out of eight, that's still not anyone I know, and my regulars still phone me."}
+]}
