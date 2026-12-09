@@ -1,37 +1,56 @@
-{"round": 1, "cluster": "C2", "agents": [
-  {"id": "P003",
-    "state": "attended_workshop",
-    "attend_workshop": true,
-    "books": false,
-    "facebook_post": "",
-    "tells": [{"to": "P010", "message": "Farah, did you see that poster at the counter? I sat in on his online thing Tuesday. The logging part is clever, but a whole Saturday morning in Bellville is a job I'm not doing. Still thinking."}],
-    "thought": "It's free and he's one of us so I'll look, but R1,450 plus a Saturday morning has to beat what one geyser job earns, and I'm not sure it does."},
-  {"id": "P007",
-    "state": "attended_workshop",
-    "attend_workshop": true,
-    "books": false,
-    "facebook_post": "",
-    "tells": [],
-    "thought": "If it actually catches the jobs we miss while I'm on site, that's the second van paid for, but I want to know if that R249 a month becomes compulsory before I put money down."},
-  {"id": "P008",
-    "state": "curious",
-    "attend_workshop": false,
-    "books": false,
-    "facebook_post": "",
-    "tells": [],
-    "thought": "Nice of him to message, but Meta is putting AI into WhatsApp Business anyway, so why would I pay someone for what's coming free."},
-  {"id": "P010",
-    "state": "ignoring",
-    "attend_workshop": false,
-    "books": false,
-    "facebook_post": "",
-    "tells": [],
-    "thought": "I set up WhatsApp Business auto-replies two years ago and never touched them again, so another system on my phone isn't going to change how I work."},
-  {"id": "P016",
-    "state": "ignoring",
-    "attend_workshop": false,
-    "books": false,
-    "facebook_post": "",
-    "tells": [],
-    "thought": "Good on him, but my work comes from referrals and the Facebook group and I answer when I answer, so I don't see what I'd be fixing."}
-]}
+{
+ "round": 1,
+ "cluster": "C2",
+ "agents": [
+  {
+   "id": "P003",
+   "state": "attended_workshop",
+   "attend_workshop": true,
+   "books": false,
+   "facebook_post": "",
+   "tells": [
+    {
+     "to": "P010",
+     "message": "Farah, did you see that poster at the counter? I sat in on his online thing Tuesday. The logging part is clever, but a whole Saturday morning in Bellville is a job I'm not doing. Still thinking."
+    }
+   ],
+   "thought": "It's free and he's one of us so I'll look, but R1,450 plus a Saturday morning has to beat what one geyser job earns, and I'm not sure it does."
+  },
+  {
+   "id": "P007",
+   "state": "attended_workshop",
+   "attend_workshop": true,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "If it actually catches the jobs we miss while I'm on site, that's the second van paid for, but I want to know if that R249 a month becomes compulsory before I put money down."
+  },
+  {
+   "id": "P008",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Nice of him to message, but Meta is putting AI into WhatsApp Business anyway, so why would I pay someone for what's coming free."
+  },
+  {
+   "id": "P010",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "I set up WhatsApp Business auto-replies two years ago and never touched them again, so another system on my phone isn't going to change how I work."
+  },
+  {
+   "id": "P016",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Good on him, but my work comes from referrals and the Facebook group and I answer when I answer, so I don't see what I'd be fixing."
+  }
+ ]
+}

@@ -1,37 +1,51 @@
-{"round": 1, "cluster": "C3", "agents": [
-  {"id": "P004",
-    "state": "curious",
-    "attend_workshop": false,
-    "books": false,
-    "facebook_post": "",
-    "tells": [],
-    "thought": "Nadine tried it, but she only said she tried it, not that it works, and a repair guy's online session at 7pm on a Tuesday is when I'm doing my invoices on a phone that barely copes as it is."},
-  {"id": "P011",
-    "state": "ignoring",
-    "attend_workshop": false,
-    "books": false,
-    "facebook_post": "",
-    "tells": [],
-    "thought": "Free session means there's a price coming later, and I'm not giving up a Tuesday evening to find out how many manicures it costs."},
-  {"id": "P013",
-    "state": "ignoring",
-    "attend_workshop": false,
-    "books": false,
-    "facebook_post": "",
-    "tells": [],
-    "thought": "That post is for plumbers under sinks, not for me; if Nadine actually ends up using it and likes it, I'll hear about it."},
-  {"id": "P015",
-    "state": "ignoring",
-    "attend_workshop": false,
-    "books": false,
-    "facebook_post": "",
-    "tells": [],
-    "thought": "Another free online session that ends in a sales pitch, and WhatsApp will probably do this itself soon anyway."},
-  {"id": "P019",
-    "state": "curious",
-    "attend_workshop": false,
-    "books": false,
-    "facebook_post": "",
-    "tells": [],
-    "thought": "The missed-WhatsApps line stung because it's true for me too, but I'm booked till late on Tuesday and my clients find me through word of mouth anyway."}
-]}
+{
+ "round": 1,
+ "cluster": "C3",
+ "agents": [
+  {
+   "id": "P004",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Nadine tried it, but she only said she tried it, not that it works, and a repair guy's online session at 7pm on a Tuesday is when I'm doing my invoices on a phone that barely copes as it is."
+  },
+  {
+   "id": "P011",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Free session means there's a price coming later, and I'm not giving up a Tuesday evening to find out how many manicures it costs."
+  },
+  {
+   "id": "P013",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "That post is for plumbers under sinks, not for me; if Nadine actually ends up using it and likes it, I'll hear about it."
+  },
+  {
+   "id": "P015",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Another free online session that ends in a sales pitch, and WhatsApp will probably do this itself soon anyway."
+  },
+  {
+   "id": "P019",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "The missed-WhatsApps line stung because it's true for me too, but I'm booked till late on Tuesday and my clients find me through word of mouth anyway."
+  }
+ ]
+}
