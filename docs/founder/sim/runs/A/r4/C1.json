@@ -1,0 +1,74 @@
+{
+ "round": 4,
+ "cluster": "C1",
+ "agents": [
+  {
+   "id": "P002",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Seats closing Thursday and people asking about websites switching off, none of it changes that my regulars still phone me."
+  },
+  {
+   "id": "P005",
+   "state": "considering",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Seven seats left means nobody from the counter has booked the Saturday yet, so I'm still waiting, and Elle's question about the website dying is a fair one he hasn't answered."
+  },
+  {
+   "id": "P009",
+   "state": "considering",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Seven of eight seats still open tells me nobody has used it yet, and I'm not going to be the first one to test a guy's system with my second-van money."
+  },
+  {
+   "id": "P014",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Tomas says he checks your phone before you book, so maybe I'll send him a message one evening, but this week I'm too flat out to deal with it before Thursday."
+  },
+  {
+   "id": "P017",
+   "state": "ignoring",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Bookings close Thursday, only so many seats: the same hurry-up line every one of these people uses."
+  },
+  {
+   "id": "P018",
+   "state": "considering",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [
+    {
+     "to": "P005",
+     "message": "Sat in on his Tuesday thing. The reply is just a line you write yourself, it doesn't make stuff up, that was my worry. I'm thinking about the 20th, not this Saturday. Want to know first if the website stays up without the R249, Elle asked and nobody's said."
+    }
+   ],
+   "thought": "The reply is my own words so it can't embarrass me, and leaving with it already working beats another half-done WhatsApp Business setup, but I want Elle's website question answered before I pay half."
+  },
+  {
+   "id": "P020",
+   "state": "curious",
+   "attend_workshop": false,
+   "books": false,
+   "facebook_post": "",
+   "tells": [],
+   "thought": "Bookings close Thursday and I still haven't even shown my wife, so if anything it'll be one of the later groups."
+  }
+ ]
+}
