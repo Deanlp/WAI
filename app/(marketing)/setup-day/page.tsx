@@ -93,17 +93,19 @@ export default function SetupDayPage() {
 
           <section aria-labelledby="care-h" className="rounded-xl border bg-secondary/50 p-6">
             <h2 id="care-h" className="text-xl font-medium">
-              After the day: hosting and a monthly check-in (optional)
+              After the day (optional)
             </h2>
             <p className="mt-2 text-muted-foreground">
-              Your first month of hosting is free. After that it&apos;s {formatRand(setupDay.careMonthlyZar)} a month. That covers
-              hosting, security, backups, your domain renewal, two small changes a month, and a 20-minute call each month to
-              look at how your enquiries are going. There&apos;s no contract, so you can cancel when you like.
-            </p>
-            <p className="mt-2 text-sm text-muted-foreground">
-              <strong className="text-foreground">Your domain and your website belong to you.</strong> If you stop, I&apos;ll
-              send you the files and the domain details. The site goes offline at the end of your free month unless you move
-              it somewhere else.
+              I can host and look after your website for {formatRand(setupDay.careMonthlyZar)} a month, and the first month is
+              free. See{" "}
+              <Link href="/studio/websites#care" className="font-medium text-primary underline underline-offset-2">
+                Website care
+              </Link>{" "}
+              and the{" "}
+              <Link href="/terms" className="font-medium text-primary underline underline-offset-2">
+                terms
+              </Link>
+              .
             </p>
           </section>
 

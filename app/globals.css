@@ -4,30 +4,42 @@
 
 @layer base {
   :root {
-    /* Warm paper ramp (tinted neutrals) with the brand blue as the only accent.
-       #0b63bf is 6.2:1 on white and 5.7:1 on the page background (passes AA). */
-    --background: 40 36% 95%; /* #f7f4ee page */
-    --foreground: 33 17% 10%; /* #1f1b16 primary text */
-    --card: 40 60% 98%; /* #fdfbf7 */
-    --card-foreground: 33 17% 10%;
-    --primary: 211 89% 40%; /* #0b63bf */
+    /* Shared black and grey base (lib/brand.ts → neutrals). Each side only
+       changes the accent: see the [data-side] blocks below. */
+    --background: 60 8% 95%; /* #F4F4F2 page */
+    --foreground: 0 0% 8%; /* #141414 primary text, 16.7:1 on page */
+    --card: 60 11% 98%; /* #FBFBFA */
+    --card-foreground: 0 0% 8%;
+    --primary: 216 41% 18%; /* Skills navy #1B2A41 (default) */
     --primary-foreground: 0 0% 100%;
-    --secondary: 38 33% 91%; /* #efe9df raised */
-    --secondary-foreground: 33 17% 10%;
-    --muted: 38 33% 91%;
-    --muted-foreground: 30 12% 33%; /* #5e554a secondary text, 6.6:1 on page */
-    --subtle-foreground: 34 9% 44%; /* #7b7266 meta only */
-    --accent: 38 33% 91%;
-    --accent-foreground: 33 17% 10%;
+    --secondary: 60 6% 91%; /* #E9E9E6 raised */
+    --secondary-foreground: 0 0% 8%;
+    --muted: 60 6% 91%;
+    --muted-foreground: 0 0% 35%; /* #5A5A5A secondary text, 6.3:1 on page */
+    --subtle-foreground: 0 0% 38%; /* #626262 meta only, 4.5:1+ on raised */
+    --accent: 60 6% 91%;
+    --accent-foreground: 0 0% 8%;
     --destructive: 0 72% 42%;
     --destructive-foreground: 0 0% 100%;
     --success: 142 72% 29%; /* #15803d */
     --success-foreground: 0 0% 100%;
-    --border: 36 20% 86%;
-    --input: 36 14% 76%;
-    --ring: 211 89% 40%;
+    --border: 60 5% 85%; /* #DCDCD8 */
+    --input: 60 3% 68%; /* #B0B0AB */
+    --ring: 216 41% 18%;
     --radius: 0.75rem;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Accent per side. Set on the layout wrapper (and on portalled menus) so
+     buttons, links and focus rings follow the side you're on.
+     Keep in step with lib/brand.ts (tests/brand.test.ts checks this). */
+  [data-side="skills"] {
+    --primary: 216 41% 18%; /* navy #1B2A41, white text 14.4:1 */
+    --ring: 216 41% 18%;
+  }
+  [data-side="studio"] {
+    --primary: 18 41% 21%; /* chocolate #4A2C1F, white text 12.6:1 */
+    --ring: 18 41% 21%;
   }
 
   * {
@@ -78,18 +90,19 @@
    templates, notes, upsells, code blocks).
    --------------------------------------------------------------------- */
 .lesson-content {
-  --lc-primary: #0b63bf;
-  --lc-surface: #f7f4ee;
-  --lc-text: #1f1b16;
-  --lc-muted: #5e554a;
+  /* Follows the side accent (navy on Skills) and the shared grey base. */
+  --lc-primary: hsl(var(--primary));
+  --lc-surface: #f4f4f2;
+  --lc-text: #141414;
+  --lc-muted: #5a5a5a;
   --lc-success: #15803d;
-  --lc-border: #e4ded4;
+  --lc-border: #dcdcd8;
   color: var(--lc-text);
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
 .lesson-content .card {
-  background: #fdfbf7;
+  background: #fbfbfa;
   border: 1px solid var(--lc-border);
   border-radius: 12px;
   padding: clamp(1rem, 2.5vw, 1.5rem);
@@ -175,7 +188,7 @@
 }
 .lesson-content .badge {
   display: inline-block;
-  background: #efe9df;
+  background: #e9e9e6;
   color: var(--lc-muted);
   padding: 0.25rem 0.5rem;
   border-radius: 6px;
@@ -209,15 +222,15 @@
   transition: background-color 150ms var(--ease), transform 120ms var(--ease);
 }
 .lesson-content .btn.secondary {
-  background: #fdfbf7;
+  background: #fbfbfa;
   color: var(--lc-text);
   border: 1px solid var(--lc-border);
 }
 .lesson-content .btn:hover {
-  background: #0a58aa;
+  background: color-mix(in srgb, var(--lc-primary) 88%, #fff);
 }
 .lesson-content .btn.secondary:hover {
-  background: #efe9df;
+  background: #e9e9e6;
 }
 .lesson-content .btn:active {
   transform: scale(0.98);
@@ -227,8 +240,8 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 .lesson-content pre {
-  background: #1f1b16;
-  color: #efe9de;
+  background: #141414;
+  color: #f4f4f2;
   padding: 1rem;
   border-radius: 12px;
   overflow-x: auto;
@@ -241,13 +254,13 @@
 }
 .lesson-content .template {
   background: var(--lc-surface);
-  border: 1px dashed #d6cdbf;
+  border: 1px dashed #c9c9c4;
   border-radius: 12px;
   padding: 1rem;
   margin: 0 0 0.75rem;
 }
 .lesson-content .upsell {
-  background: #fdfbf7;
+  background: #fbfbfa;
   border: 1px solid var(--lc-border);
   border-left: 3px solid var(--lc-primary);
 }

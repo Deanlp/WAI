@@ -150,9 +150,16 @@ export default function HomePage() {
             ))}
           </ol>
           <p className="mt-8 max-w-3xl text-muted-foreground">
-            After the Setup Day, I can host your website for {formatRand(setupDay.careMonthlyZar)} a month. That includes a
-            20-minute call each month to look at how many enquiries came in. The first month is free and you can stop
-            whenever you like.
+            After the Setup Day, I can host and look after your website for {formatRand(setupDay.careMonthlyZar)} a month, and
+            the first month is free. See{" "}
+            <Link href="/studio/websites#care" className="font-medium text-primary underline underline-offset-2">
+              Website care
+            </Link>{" "}
+            and the{" "}
+            <Link href="/terms" className="font-medium text-primary underline underline-offset-2">
+              terms
+            </Link>
+            .
           </p>
         </div>
       </section>

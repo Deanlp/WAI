@@ -49,6 +49,27 @@ export const eventRegistrationSchema = z.object({
 
 export type EventRegistrationValues = z.infer<typeof eventRegistrationSchema>;
 
+/** Keep in step with STUDIO_NEEDS / HEARD_FROM in lib/studio.ts and the checks in the studio_enquiries migration. */
+export const STUDIO_NEED_VALUES = ["website", "automation", "software", "marketing", "not_sure"] as const;
+export const HEARD_FROM_VALUES = ["free_course", "paid_course", "workshop", "setup_day", "google", "referral", "other"] as const;
+
+export const studioEnquirySchema = z.object({
+  fullName: fullNameSchema,
+  email: emailSchema,
+  whatsapp: z
+    .string()
+    .trim()
+    .refine((v) => normaliseSaPhone(v) !== null, "Please enter a South African number, e.g. 082 123 4567."),
+  businessName: z.string().trim().max(120, "That's too long.").optional().or(z.literal("")),
+  needs: z.array(z.enum(STUDIO_NEED_VALUES)).min(1, "Tick at least one, or \"Not sure yet\"."),
+  message: z.string().trim().max(1000, "Please keep it under 1000 characters.").optional().or(z.literal("")),
+  heardFrom: z.enum(HEARD_FROM_VALUES, { errorMap: () => ({ message: "Please choose one." }) }),
+  /** Honeypot – real people leave it empty. */
+  website: z.string().max(0).optional().or(z.literal("")),
+});
+
+export type StudioEnquiryValues = z.infer<typeof studioEnquirySchema>;
+
 export type LoginValues = z.infer<typeof loginSchema>;
 export type MagicLinkValues = z.infer<typeof magicLinkSchema>;
 export type SignupValues = z.infer<typeof signupSchema>;

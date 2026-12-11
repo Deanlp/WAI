@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProsePage } from "@/components/layout/prose-page";
+import { brand } from "@/lib/brand";
 import { siteConfig as s } from "@/lib/site-config";
 
-export const metadata: Metadata = { title: "Terms of Service", description: "The simple terms for using MAI Academy courses." };
+export const metadata: Metadata = { title: "Terms of Service", description: `The simple terms for using ${brand.skills.name} courses.` };
 
 export default function TermsPage() {
   return (

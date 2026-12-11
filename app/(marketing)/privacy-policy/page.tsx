@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { ProsePage } from "@/components/layout/prose-page";
+import { brand } from "@/lib/brand";
 import { siteConfig as s } from "@/lib/site-config";
 
-export const metadata: Metadata = { title: "Privacy Policy", description: "How MAI Academy collects, uses and protects your personal information under POPIA." };
+export const metadata: Metadata = { title: "Privacy Policy", description: `How ${brand.skills.name} collects, uses and protects your personal information under POPIA.` };
 
 export default function PrivacyPolicyPage() {
   return (

@@ -93,6 +93,23 @@ export type EventRegistrationRow = {
   notes: string | null;
 } & Timestamps;
 
+export type StudioNeed = "website" | "automation" | "software" | "marketing" | "not_sure";
+export type StudioHeardFrom = "free_course" | "paid_course" | "workshop" | "setup_day" | "google" | "referral" | "other";
+export type StudioEnquiryStatus = "new" | "contacted" | "call_booked" | "quoted" | "won" | "lost" | "closed";
+/** Table added by supabase/migrations/20261211000000_studio_enquiries.sql (not applied yet). */
+export type StudioEnquiryRow = {
+  id: string;
+  full_name: string;
+  email: string;
+  whatsapp: string;
+  business_name: string | null;
+  needs: StudioNeed[];
+  message: string | null;
+  heard_from: StudioHeardFrom;
+  status: StudioEnquiryStatus;
+  notes: string | null;
+} & Timestamps;
+
 type Optional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;
 type Table<Row, Insert, Rels extends unknown[] = []> = {
   Row: Row;
@@ -194,6 +211,10 @@ export type Database = {
           | "created_at"
           | "updated_at"
         >
+      >;
+      studio_enquiries: Table<
+        StudioEnquiryRow,
+        Optional<StudioEnquiryRow, "id" | "business_name" | "message" | "status" | "notes" | "created_at" | "updated_at">
       >;
     };
     Views: {

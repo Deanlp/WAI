@@ -94,7 +94,7 @@ export function SignupForm({ redirectTo }: { redirectTo: string }) {
           <input
             id="consent"
             type="checkbox"
-            className="mt-1 h-5 w-5 shrink-0 rounded border-input accent-[#0b63bf]"
+            className="mt-1 h-5 w-5 shrink-0 rounded border-input accent-primary"
             aria-invalid={errors.consent ? true : undefined}
             aria-describedby={errors.consent ? "consent-error" : undefined}
             {...register("consent")}
