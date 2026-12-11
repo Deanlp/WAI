@@ -4,7 +4,7 @@
 -- RLS is on with NO policies, so the anon/authenticated roles can't read
 -- or write the table directly (same pattern as event_registrations).
 --
--- ⚠️ NOT APPLIED. Dean applies this to the production project himself.
+-- Applied to the WAI Supabase project on 11 Dec 2026 (Dean's go-ahead).
 --
 -- POPIA: collect only what's needed to reply and set up the call
 -- (s10 minimality; processing is needed to act on the person's own

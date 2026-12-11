@@ -96,7 +96,7 @@ export type EventRegistrationRow = {
 export type StudioNeed = "website" | "automation" | "software" | "marketing" | "not_sure";
 export type StudioHeardFrom = "free_course" | "paid_course" | "workshop" | "setup_day" | "google" | "referral" | "other";
 export type StudioEnquiryStatus = "new" | "contacted" | "call_booked" | "quoted" | "won" | "lost" | "closed";
-/** Table added by supabase/migrations/20261211000000_studio_enquiries.sql (not applied yet). */
+/** Table added by supabase/migrations/20261211000000_studio_enquiries.sql. */
 export type StudioEnquiryRow = {
   id: string;
   full_name: string;
@@ -109,6 +109,35 @@ export type StudioEnquiryRow = {
   status: StudioEnquiryStatus;
   notes: string | null;
 } & Timestamps;
+
+export type ReceptionistTrade =
+  | "plumber"
+  | "electrician"
+  | "appliance_repair"
+  | "handyman"
+  | "pest_control"
+  | "cleaning"
+  | "other";
+export type ReceptionistMissedCalls = "0-5" | "6-15" | "16+" | "not_sure";
+export type ReceptionistWaitlistStatus = "waiting" | "invited" | "onboarded" | "not_interested" | "removed";
+/** Tables added by supabase/migrations/20261212000000_receptionist_waitlist.sql. */
+export type ReceptionistWaitlistRow = {
+  id: string;
+  full_name: string;
+  business_name: string;
+  trade: ReceptionistTrade;
+  trade_other: string | null;
+  area: string;
+  email: string;
+  mobile: string;
+  missed_calls: ReceptionistMissedCalls;
+  wants: string | null;
+  consent_at: string;
+  status: ReceptionistWaitlistStatus;
+  notes: string | null;
+} & Timestamps;
+export type ReceptionistEventKind = "page_view" | "cta_click" | "submit";
+export type ReceptionistEventRow = { id: number; kind: ReceptionistEventKind; source: string | null; created_at: string };
 
 type Optional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;
 type Table<Row, Insert, Rels extends unknown[] = []> = {
@@ -216,6 +245,14 @@ export type Database = {
         StudioEnquiryRow,
         Optional<StudioEnquiryRow, "id" | "business_name" | "message" | "status" | "notes" | "created_at" | "updated_at">
       >;
+      receptionist_waitlist: Table<
+        ReceptionistWaitlistRow,
+        Optional<
+          ReceptionistWaitlistRow,
+          "id" | "trade_other" | "wants" | "consent_at" | "status" | "notes" | "created_at" | "updated_at"
+        >
+      >;
+      receptionist_events: Table<ReceptionistEventRow, Optional<ReceptionistEventRow, "id" | "source" | "created_at">>;
     };
     Views: {
       lesson_outlines: { Row: LessonOutlineRow; Relationships: [] };

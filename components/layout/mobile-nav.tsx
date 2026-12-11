@@ -3,12 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import type { Side } from "@/lib/brand";
 
 type Props = {
-  links: { href: string; label: string }[];
+  links: { href: string; label: string; badge?: string }[];
+  /** Width from which the desktop nav takes over and this menu button hides. */
+  hideFrom?: "md" | "lg";
   /** The menu is portalled outside the page wrapper, so it needs the side for its accent colour. */
   side?: Side;
 } & (
@@ -17,11 +20,11 @@ type Props = {
   | { cta: { href: string; label: string }; isLoggedIn?: never; signOutAction?: never }
 );
 
-export function MobileNav({ isLoggedIn = false, links, signOutAction, cta, side = "skills" }: Props) {
+export function MobileNav({ isLoggedIn = false, links, signOutAction, cta, side = "skills", hideFrom = "md" }: Props) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
-  const allLinks = [
+  const allLinks: { href: string; label: string; badge?: string }[] = [
     ...links,
     ...(isLoggedIn
       ? [
@@ -34,7 +37,7 @@ export function MobileNav({ isLoggedIn = false, links, signOutAction, cta, side 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="outline" size="icon" className="md:hidden" aria-label="Open menu">
+        <Button variant="outline" size="icon" className={hideFrom === "lg" ? "lg:hidden" : "md:hidden"} aria-label="Open menu">
           <Menu className="h-5 w-5" aria-hidden="true" />
         </Button>
       </SheetTrigger>
@@ -49,9 +52,10 @@ export function MobileNav({ isLoggedIn = false, links, signOutAction, cta, side 
               key={l.href}
               href={l.href}
               onClick={close}
-              className="rounded-md px-3 py-3 text-base font-medium hover:bg-accent focus-visible:bg-accent"
+              className="flex items-center gap-2 rounded-md px-3 py-3 text-base font-medium hover:bg-accent focus-visible:bg-accent"
             >
               {l.label}
+              {l.badge && <Badge variant="secondary">{l.badge}</Badge>}
             </Link>
           ))}
         </nav>

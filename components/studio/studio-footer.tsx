@@ -25,6 +25,7 @@ export function StudioFooter() {
               <li key={l.href}>
                 <Link className={link} href={l.href}>
                   {l.label}
+                  {l.badge && <span className="text-subtle"> ({l.badge.toLowerCase()})</span>}
                 </Link>
               </li>
             ))}

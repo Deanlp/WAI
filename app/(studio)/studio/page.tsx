@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Bot, Code2, Globe, Megaphone } from "lucide-react";
+import { ArrowRight, Bot, Code2, Globe, Megaphone, Smartphone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { StudioCta, h1Class, h2Class } from "@/components/studio/sections";
@@ -21,12 +21,20 @@ const services = [
     cta: "See automation",
   },
   {
+    icon: Smartphone,
+    title: "AI receptionist",
+    text: "Answers your business calls when you can't, takes the job details and books it into your calendar.",
+    href: "/studio/ai-receptionist",
+    cta: "Join the waitlist",
+    badge: "Coming soon",
+  },
+  {
     icon: Code2,
     title: "Software",
     text: "Small tools built around how your business actually works.",
     href: bookACallHref("software"),
     cta: "Ask us",
-    soon: true,
+    badge: "Ask us",
   },
   {
     icon: Megaphone,
@@ -34,7 +42,7 @@ const services = [
     text: "Help getting found locally and asking happy customers for reviews.",
     href: bookACallHref("marketing"),
     cta: "Ask us",
-    soon: true,
+    badge: "Ask us",
   },
 ];
 
@@ -91,7 +99,7 @@ export default function StudioHomePage() {
               <li key={s.title} className="flex flex-col rounded-xl border bg-card p-6">
                 <div className="flex items-center justify-between gap-3">
                   <s.icon className="h-6 w-6 text-primary" strokeWidth={1.75} aria-hidden="true" />
-                  {s.soon && <Badge variant="secondary">Ask us</Badge>}
+                  {s.badge && <Badge variant="secondary">{s.badge}</Badge>}
                 </div>
                 <h3 className="mt-4 text-xl font-medium">{s.title}</h3>
                 <p className="mt-2 flex-1 text-muted-foreground">{s.text}</p>

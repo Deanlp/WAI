@@ -41,9 +41,12 @@ export const HEARD_FROM = [
 ] as const;
 export type HeardFrom = (typeof HEARD_FROM)[number]["value"];
 
-export const STUDIO_NAV = [
+export type NavItem = { href: string; label: string; /** Small tag shown next to the link, e.g. "Coming soon". */ badge?: string };
+
+export const STUDIO_NAV: NavItem[] = [
   { href: "/studio/websites", label: "Websites" },
   { href: "/studio/automation", label: "Automation" },
+  { href: "/studio/ai-receptionist", label: "AI receptionist", badge: "Coming soon" },
   { href: "/studio/work", label: "Work" },
   { href: "/studio/how-we-work", label: "How we work" },
 ];

@@ -70,6 +70,61 @@ export const studioEnquirySchema = z.object({
 
 export type StudioEnquiryValues = z.infer<typeof studioEnquirySchema>;
 
+/** SA mobile number (06x, 07x or 08x) → +27XXXXXXXXX, or null for landlines and anything else. */
+export function normaliseSaMobile(raw: string) {
+  const n = normaliseSaPhone(raw);
+  return n && /^\+27[678]/.test(n) ? n : null;
+}
+
+/**
+ * AI receptionist waitlist (/studio/ai-receptionist).
+ * Keep in step with RECEPTIONIST_TRADES / MISSED_CALLS in lib/receptionist.ts and
+ * the checks in the receptionist_waitlist migration (tests/receptionist.test.ts checks both).
+ */
+export const RECEPTIONIST_TRADE_VALUES = [
+  "plumber",
+  "electrician",
+  "appliance_repair",
+  "handyman",
+  "pest_control",
+  "cleaning",
+  "other",
+] as const;
+export const MISSED_CALLS_VALUES = ["0-5", "6-15", "16+", "not_sure"] as const;
+/** Counts the browser may record. "submit" is recorded by the server only, after a sign-up is saved. */
+export const RECEPTIONIST_CLIENT_EVENTS = ["page_view", "cta_click"] as const;
+
+export const receptionistWaitlistSchema = z
+  .object({
+    fullName: fullNameSchema,
+    businessName: z.string().trim().min(2, "Please enter your business name.").max(120, "That's too long."),
+    trade: z.enum(RECEPTIONIST_TRADE_VALUES, { errorMap: () => ({ message: "Please choose your trade." }) }),
+    tradeOther: z.string().trim().max(80, "Please keep it under 80 characters.").optional().or(z.literal("")),
+    area: z.string().trim().min(2, "Please enter your suburb or city.").max(120, "That's too long."),
+    email: emailSchema,
+    mobile: z
+      .string()
+      .trim()
+      .refine(
+        (v) => normaliseSaMobile(v) !== null,
+        "Please enter a South African mobile number, e.g. 082 123 4567 or +27 82 123 4567."
+      ),
+    missedCalls: z.enum(MISSED_CALLS_VALUES, { errorMap: () => ({ message: "Please choose one." }) }),
+    wants: z.string().trim().max(1000, "Please keep it under 1000 characters.").optional().or(z.literal("")),
+    consent: z.literal(true, {
+      errorMap: () => ({ message: "Please tick the box so we can contact you about the launch." }),
+    }),
+    /** Honeypot – real people leave it empty. */
+    website: z.string().max(0).optional().or(z.literal("")),
+  })
+  .superRefine((v, ctx) => {
+    if (v.trade === "other" && (v.tradeOther ?? "").length < 2) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["tradeOther"], message: "Please tell us your trade." });
+    }
+  });
+
+export type ReceptionistWaitlistValues = z.infer<typeof receptionistWaitlistSchema>;
+
 export type LoginValues = z.infer<typeof loginSchema>;
 export type MagicLinkValues = z.infer<typeof magicLinkSchema>;
 export type SignupValues = z.infer<typeof signupSchema>;
