@@ -44,7 +44,7 @@ export default function PrivacyPolicyPage() {
           be contacted about the launch.
         </li>
         <li>
-          <strong>Purchase records:</strong> order number, course, amount, date and the payment reference Payfast gives us.
+          <strong>Purchase records:</strong> order number, the course or business kit you bought, amount, date and the payment reference Payfast gives us.
         </li>
       </ul>
       <p>

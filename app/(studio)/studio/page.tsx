@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Bot, Code2, Globe, Megaphone, Smartphone } from "lucide-react";
+import { ArrowRight, Bot, Code2, FileText, Globe, Megaphone, Smartphone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { StudioCta, h1Class, h2Class } from "@/components/studio/sections";
@@ -43,6 +43,13 @@ const services = [
     href: bookACallHref("marketing"),
     cta: "Ask us",
     badge: "Ask us",
+  },
+  {
+    icon: FileText,
+    title: "Ready-made kits",
+    text: "Step-by-step procedures, checklists and message templates for your type of business, to do it yourself.",
+    href: "/kits",
+    cta: "See the kits",
   },
 ];
 

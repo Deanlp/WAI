@@ -163,6 +163,20 @@ Run a tunnel such as ngrok, set `PAYFAST_NOTIFY_URL=https://<tunnel>/api/payfast
 
 ---
 
+### Business kits (/kits)
+
+Ready-made SOP packs sold as digital downloads on the Skills side. Same PayFast checkout, ITN and demo mode as courses; an order now holds a course **or** a kit (`orders_one_product_chk`).
+
+Before a kit can be bought:
+
+1. Apply `supabase/migrations/20261213000000_business_kits.sql` (adds `kits`, `kit_purchases`, `orders.kit_id`; seeds five kits **off sale** at estimate prices).
+2. Upload each kit's file to the private `course-assets` bucket at the `file_path` in the `kits` table (e.g. `kits/tutor.zip`).
+3. Check the kit's page copy in `lib/kits.ts` lists exactly what is in that file (CPA s41).
+4. Set the final price, then `update public.kits set on_sale = true where slug = '...'`.
+5. Have the Terms "Business kits" section and section 5 checked (marked `LAWYER CHECK` in `app/(marketing)/terms/page.tsx`).
+
+Buyers download from Dashboard → My kits via `/api/kits/<slug>/download`, which checks `kit_purchases` and redirects to a 5-minute signed URL.
+
 ## 4. Access control
 | Who | Course pages | Free lessons | Paid lessons | Progress / orders |
 |---|---|---|---|---|

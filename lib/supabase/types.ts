@@ -59,7 +59,9 @@ export type OrderRow = {
   id: string;
   order_id: string;
   user_id: string | null;
-  course_id: string;
+  /** Exactly one of course_id and kit_id is set (orders_one_product_chk). */
+  course_id: string | null;
+  kit_id: string | null;
   amount_zar: number;
   status: OrderStatus;
   payfast_payment_id: string | null;
@@ -139,6 +141,25 @@ export type ReceptionistWaitlistRow = {
 export type ReceptionistEventKind = "page_view" | "cta_click" | "submit";
 export type ReceptionistEventRow = { id: number; kind: ReceptionistEventKind; source: string | null; created_at: string };
 
+/** Tables added by supabase/migrations/20261213000000_business_kits.sql. */
+export type KitRow = {
+  id: string;
+  slug: string;
+  title: string;
+  price_zar: number;
+  on_sale: boolean;
+  file_path: string | null;
+  sort_order: number;
+} & Timestamps;
+export type KitPurchaseRow = {
+  id: string;
+  user_id: string;
+  kit_id: string;
+  order_id: string | null;
+  amount_zar: number;
+  purchased_at: string;
+};
+
 type Optional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;
 type Table<Row, Insert, Rels extends unknown[] = []> = {
   Row: Row;
@@ -199,7 +220,16 @@ export type Database = {
         OrderRow,
         Optional<
           OrderRow,
-          "id" | "user_id" | "status" | "payfast_payment_id" | "payfast_signature" | "raw_payload" | "created_at" | "updated_at"
+          | "id"
+          | "user_id"
+          | "course_id"
+          | "kit_id"
+          | "status"
+          | "payfast_payment_id"
+          | "payfast_signature"
+          | "raw_payload"
+          | "created_at"
+          | "updated_at"
         >,
         [
           {
@@ -207,6 +237,27 @@ export type Database = {
             columns: ["course_id"];
             isOneToOne: false;
             referencedRelation: "courses";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "orders_kit_id_fkey";
+            columns: ["kit_id"];
+            isOneToOne: false;
+            referencedRelation: "kits";
+            referencedColumns: ["id"];
+          },
+        ]
+      >;
+      kits: Table<KitRow, Optional<KitRow, "id" | "on_sale" | "file_path" | "sort_order" | "created_at" | "updated_at">>;
+      kit_purchases: Table<
+        KitPurchaseRow,
+        Optional<KitPurchaseRow, "id" | "order_id" | "purchased_at">,
+        [
+          {
+            foreignKeyName: "kit_purchases_kit_id_fkey";
+            columns: ["kit_id"];
+            isOneToOne: false;
+            referencedRelation: "kits";
             referencedColumns: ["id"];
           },
         ]

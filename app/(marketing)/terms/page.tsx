@@ -71,10 +71,27 @@ export default function TermsPage() {
         </li>
       </ul>
 
+      {/* LAWYER CHECK before any kit goes on sale: the refund wording and the licence in section 5. */}
+      <h3 id="kits" className="mt-6 scroll-mt-24 font-medium text-foreground">
+        Business kits
+      </h3>
+      <p>
+        Business kits are digital downloads. As with courses, you can download a kit as soon as your payment is confirmed,
+        so we don&apos;t offer refunds if you change your mind, and the ECTA cooling-off period doesn&apos;t apply for the same
+        reason (section 42(2)). Each kit&apos;s page lists exactly what is in the download. If the file won&apos;t download,
+        is damaged, or is materially different from that list, email us with your order number and we&apos;ll fix it or
+        refund you.
+      </p>
+      <p>
+        Kits are general procedures and templates, not legal, tax or food-safety advice. Check them against the rules that
+        apply to your business before you rely on them.
+      </p>
+
       <h2>5. Using the content</h2>
       <ul>
         <li>You may use the templates, prompts and blueprints in your own business.</li>
-        <li>You may not copy, resell or publicly share the course content.</li>
+        <li>You may change a business kit and share it with the people who work in your business.</li>
+        <li>You may not copy, resell or publicly share the course content or the kits.</li>
       </ul>
 
       <h2>6. Results and responsibility</h2>

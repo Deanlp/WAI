@@ -34,6 +34,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link className="transition-colors hover:text-foreground" href="/kits">
+                Business kits
+              </Link>
+            </li>
+            <li>
               <Link className="transition-colors hover:text-foreground" href="/privacy-policy">
                 Privacy policy
               </Link>

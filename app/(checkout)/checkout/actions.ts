@@ -5,7 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient, getUser } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { getPayfastConfig } from "@/lib/payfast/config";
-import { fulfilPaidOrder } from "@/lib/payments/fulfil";
+import { fulfilPaidOrder, PAID_ORDER_COLUMNS } from "@/lib/payments/fulfil";
 import { isDemoPayments } from "@/lib/payments/mode";
 import {
   formatPayfastAmount,
@@ -20,10 +20,20 @@ export type CreateOrderResult =
   | { ok: false; error: string; redirectTo?: string };
 
 const inputSchema = z.object({ courseSlug: z.string().min(1).max(100) });
+const kitInputSchema = z.object({ kitSlug: z.string().min(1).max(100) });
+
+type CheckoutProduct = {
+  kind: "course" | "kit";
+  id: string;
+  slug: string;
+  priceZar: number;
+  itemName: string;
+  itemDescription: (orderId: string) => string;
+};
 
 /**
- * Creates a pending order and returns the signed Payfast form fields.
- * The browser then POSTs those fields to Payfast's hosted checkout.
+ * Creates a pending order for a course or a kit and returns the signed Payfast
+ * form fields. The browser then POSTs those fields to Payfast's hosted checkout.
  *
  * Price is ALWAYS read from the database – never trusted from the client.
  */
@@ -52,6 +62,53 @@ export async function createPayfastOrder(input: { courseSlug: string }): Promise
     .maybeSingle();
   if (existing) return { ok: false, error: "You already have this course.", redirectTo: `/courses/${course.slug}` };
 
+  return startCheckout(user, {
+    kind: "course",
+    id: course.id,
+    slug: course.slug,
+    priceZar: course.price_zar,
+    itemName: `MAI Academy: ${course.title}`,
+    itemDescription: (orderId) => `Lifetime access to the ${course.title} online course (order ${orderId})`,
+  });
+}
+
+/** Same as createPayfastOrder, for a business kit (digital download). */
+export async function createKitOrder(input: { kitSlug: string }): Promise<CreateOrderResult> {
+  const parsed = kitInputSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "Unknown kit." };
+
+  const user = await getUser();
+  if (!user)
+    return { ok: false, error: "Please log in first.", redirectTo: `/login?redirect=/checkout/kits/${input.kitSlug}` };
+
+  const supabase = await createClient();
+  const { data: kit } = await supabase
+    .from("kits")
+    .select("id, slug, title, price_zar, on_sale")
+    .eq("slug", parsed.data.kitSlug)
+    .maybeSingle();
+  if (!kit) return { ok: false, error: "Unknown kit." };
+  if (!kit.on_sale) return { ok: false, error: "This kit isn't on sale yet.", redirectTo: `/kits/${kit.slug}` };
+
+  const { data: existing } = await supabase
+    .from("kit_purchases")
+    .select("id")
+    .eq("user_id", user.id)
+    .eq("kit_id", kit.id)
+    .maybeSingle();
+  if (existing) return { ok: false, error: "You already have this kit.", redirectTo: "/dashboard#my-kits" };
+
+  return startCheckout(user, {
+    kind: "kit",
+    id: kit.id,
+    slug: kit.slug,
+    priceZar: kit.price_zar,
+    itemName: `Future Forward kit: ${kit.title}`,
+    itemDescription: (orderId) => `Digital download: ${kit.title} (order ${orderId})`,
+  });
+}
+
+async function startCheckout(user: { id: string; email?: string }, product: CheckoutProduct): Promise<CreateOrderResult> {
   const demo = isDemoPayments();
   let config: ReturnType<typeof getPayfastConfig> | null = null;
   if (!demo) {
@@ -63,6 +120,7 @@ export async function createPayfastOrder(input: { courseSlug: string }): Promise
     }
   }
 
+  const supabase = await createClient();
   const { data: profile } = await supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle();
 
   // Insert the pending order (service role – orders are not user-writable).
@@ -80,8 +138,9 @@ export async function createPayfastOrder(input: { courseSlug: string }): Promise
     const { error } = await admin.from("orders").insert({
       order_id: orderId,
       user_id: user.id,
-      course_id: course.id,
-      amount_zar: course.price_zar,
+      course_id: product.kind === "course" ? product.id : null,
+      kit_id: product.kind === "kit" ? product.id : null,
+      amount_zar: product.priceZar,
       status: "pending",
     });
     if (!error) break;
@@ -105,10 +164,11 @@ export async function createPayfastOrder(input: { courseSlug: string }): Promise
     name_first: profile?.full_name?.split(" ")[0]?.slice(0, 100) || undefined,
     email_address: user.email ?? undefined,
     m_payment_id: orderId,
-    amount: formatPayfastAmount(course.price_zar),
-    item_name: `MAI Academy: ${course.title}`.slice(0, 100),
-    item_description: `Lifetime access to the ${course.title} online course (order ${orderId})`.slice(0, 255),
-    custom_str1: course.slug,
+    amount: formatPayfastAmount(product.priceZar),
+    item_name: product.itemName.slice(0, 100),
+    item_description: product.itemDescription(orderId).slice(0, 255),
+    custom_str1: product.slug,
+    custom_str2: product.kind,
   };
 
   const signature = generateCheckoutSignature(data, config.passphrase);
@@ -150,7 +210,7 @@ export async function completeDemoPayment(formData: FormData) {
   const admin = createAdminClient();
   const { data: order } = await admin
     .from("orders")
-    .select("id, order_id, user_id, course_id, amount_zar, status")
+    .select(PAID_ORDER_COLUMNS)
     .eq("order_id", orderId)
     .eq("user_id", user.id)
     .maybeSingle();

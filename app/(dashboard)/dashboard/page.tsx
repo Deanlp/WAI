@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { CourseProgress } from "@/components/course/course-progress";
 import { getCourses, lessonHref } from "@/lib/courses/queries";
+import { getMyKits } from "@/lib/kits-queries";
 import { createClient, getUser } from "@/lib/supabase/server";
 import { formatZAR, percent } from "@/lib/utils";
 
@@ -17,11 +18,12 @@ export default async function DashboardPage() {
   if (!user) redirect("/login?redirect=/dashboard");
 
   const supabase = await createClient();
-  const [courses, { data: enrollments }, { data: progressRows }, { data: outlines }] = await Promise.all([
+  const [courses, { data: enrollments }, { data: progressRows }, { data: outlines }, myKits] = await Promise.all([
     getCourses(),
     supabase.from("enrollments").select("course_id").eq("user_id", user.id).eq("status", "active"),
     supabase.from("user_progress").select("lesson_id, course_id").eq("user_id", user.id),
     supabase.from("lesson_outlines").select("id, course_id, slug, order").order("order"),
+    getMyKits(),
   ]);
 
   const enrolled = new Set((enrollments ?? []).map((e) => e.course_id));
@@ -81,6 +83,36 @@ export default async function DashboardPage() {
           })}
         </ul>
       </section>
+
+      {myKits.length > 0 && (
+        <section id="my-kits" aria-labelledby="my-kits-h" className="mt-12 scroll-mt-24">
+          <h2 id="my-kits-h" className="text-xl font-semibold">
+            My kits
+          </h2>
+          <ul className="mt-4 grid gap-4 md:grid-cols-2">
+            {myKits.map((kit) => (
+              <li key={kit.slug}>
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">{kit.title}</CardTitle>
+                    <CardDescription>Bought {new Date(kit.purchasedAt).toLocaleDateString("en-ZA", { dateStyle: "medium" })}</CardDescription>
+                  </CardHeader>
+                  <CardFooter className="flex flex-wrap gap-2">
+                    <Button asChild>
+                      <a href={`/api/kits/${kit.slug}/download`}>
+                        <Download aria-hidden="true" /> Download
+                      </a>
+                    </Button>
+                    <Button asChild variant="outline">
+                      <Link href={`/kits/${kit.slug}`}>What&apos;s inside</Link>
+                    </Button>
+                  </CardFooter>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {otherCourses.length > 0 && (
         <section aria-labelledby="more-courses" className="mt-12">

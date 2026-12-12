@@ -29,7 +29,7 @@ export default async function DemoPayPage(props: { searchParams: Promise<{ order
   const supabase = await createClient();
   const { data: order } = await supabase
     .from("orders")
-    .select("order_id, status, amount_zar, courses(slug, title)")
+    .select("order_id, status, amount_zar, courses(slug, title), kits(slug, title)")
     .eq("order_id", orderId)
     .eq("user_id", user.id)
     .maybeSingle();
@@ -37,6 +37,7 @@ export default async function DemoPayPage(props: { searchParams: Promise<{ order
   if (order.status !== "pending") redirect(`/checkout/success?order=${order.order_id}`);
 
   const course = order.courses as { slug: string; title: string } | null;
+  const kit = order.kits as { slug: string; title: string } | null;
 
   return (
     <div className="container flex justify-center py-8 sm:py-12">
@@ -49,14 +50,14 @@ export default async function DemoPayPage(props: { searchParams: Promise<{ order
             <FlaskConical className="h-4 w-4" aria-hidden="true" />
             <AlertTitle>Early access – nothing is charged</AlertTitle>
             <AlertDescription>
-              Payments aren&apos;t switched on yet, so you won&apos;t be asked for card details. Confirming unlocks the
-              course straight away.
+              Payments aren&apos;t switched on yet, so you won&apos;t be asked for card details. Confirming unlocks the{" "}
+              {kit ? "kit download" : "course"} straight away.
             </AlertDescription>
           </Alert>
           <dl className="space-y-2 text-sm">
             <div className="flex justify-between gap-4">
-              <dt className="text-muted-foreground">Course</dt>
-              <dd className="text-right font-medium">{course?.title ?? "Course"}</dd>
+              <dt className="text-muted-foreground">{kit ? "Kit" : "Course"}</dt>
+              <dd className="text-right font-medium">{kit?.title ?? course?.title ?? "Course"}</dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt className="text-muted-foreground">Order</dt>

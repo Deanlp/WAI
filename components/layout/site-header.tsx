@@ -9,6 +9,7 @@ export const NAV_LINKS = [
   { href: "/courses/get-1-lead-this-week", label: "Free course" },
   { href: "/workshop", label: "Free workshop" },
   { href: "/setup-day", label: "Setup Day" },
+  { href: "/kits", label: "Business kits" },
 ];
 
 const navLink = "rounded-sm text-muted-foreground transition-colors hover:text-foreground";
@@ -26,7 +27,7 @@ export async function SiteHeader() {
       <div className="container flex h-16 items-center justify-between gap-4">
         <Logo side="skills" />
 
-        <nav aria-label="Main" className="hidden items-center gap-6 text-sm md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-6 text-sm lg:flex">
           {NAV_LINKS.map((l) => (
             <Link key={l.href} href={l.href} className={navLink}>
               {l.label}
@@ -58,7 +59,7 @@ export async function SiteHeader() {
           )}
         </nav>
 
-        <MobileNav side="skills" isLoggedIn={Boolean(user)} links={NAV_LINKS} signOutAction={signOut} />
+        <MobileNav side="skills" isLoggedIn={Boolean(user)} links={NAV_LINKS} signOutAction={signOut} hideFrom="lg" />
       </div>
     </header>
   );

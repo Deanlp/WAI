@@ -21,7 +21,7 @@ export default async function AccountPage() {
   const supabase = await createClient();
   const [{ data: profile }, { data: orders }] = await Promise.all([
     supabase.from("profiles").select("full_name, email").eq("id", user.id).maybeSingle(),
-    supabase.from("orders").select("order_id, amount_zar, status, created_at, courses(title)").eq("user_id", user.id).order("created_at", { ascending: false }),
+    supabase.from("orders").select("order_id, amount_zar, status, created_at, courses(title), kits(title)").eq("user_id", user.id).order("created_at", { ascending: false }),
   ]);
 
   return (
@@ -60,7 +60,7 @@ export default async function AccountPage() {
               {orders.map((o) => (
                 <li key={o.order_id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
                   <div>
-                    <p className="font-medium">{(o.courses as { title: string } | null)?.title ?? "Course"}</p>
+                    <p className="font-medium">{(o.courses as { title: string } | null)?.title ?? (o.kits as { title: string } | null)?.title ?? "Order"}</p>
                     <p className="text-muted-foreground">
                       {o.order_id} · {new Date(o.created_at).toLocaleDateString("en-ZA", { dateStyle: "medium" })}
                     </p>
