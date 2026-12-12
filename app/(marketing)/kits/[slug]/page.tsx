@@ -5,15 +5,14 @@ import { ArrowRight, CheckCircle2, Download } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
-import { KITS, KIT_DOCS_ONLY_NOTE } from "@/lib/kits";
+import { KIT_DOCS_ONLY_NOTE } from "@/lib/kits";
 import { getKit } from "@/lib/kits-queries";
 import { formatZAR } from "@/lib/utils";
 
-export const revalidate = 600;
-
-export function generateStaticParams() {
-  return KITS.map((k) => ({ slug: k.slug }));
-}
+// Rendered per request: there is no incremental cache on Cloudflare (see
+// open-next.config.ts), so a prerendered page would never pick up a new price
+// or on_sale switch.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;

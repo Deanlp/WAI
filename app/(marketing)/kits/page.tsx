@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "Ready-made step-by-step procedures (SOPs), checklists and message templates for South African small businesses. Once-off prices in rand, download straight away.",
 };
 
-export const revalidate = 600;
+export const dynamic = "force-dynamic";
 
 export default async function KitsPage() {
   const kits = await getKits();
