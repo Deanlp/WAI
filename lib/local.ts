@@ -3,9 +3,10 @@
  *
  * ⚠️ TEST AND REVIEW ONLY. "Pinelands Local" is a WORKING NAME. Plan prices are
  * draft estimates, not researched or signed off. Every fictional business is
- * marked as a sample. The two real businesses (Happy Appliances and Exquisite
- * Styling) use only facts from their own websites, and Exquisite Styling needs
- * the salon's written permission before anything here goes live.
+ * marked as a sample. The real business here (Happy Appliances) uses only facts
+ * from its own website. Exquisite Styling's page is held back on the branch
+ * feature/micro-sites-exquisite until the salon gives written permission; a
+ * client's page must never be merged to main without it.
  *
  * Moving to its own domain later: every link in the section is built with
  * localPath(), so the only change is LOCAL.basePath (to "") plus a host rule in
@@ -443,52 +444,6 @@ export const BUSINESSES: Business[] = [
       email: "info@happyappliances.co.za",
     },
     sourceNote: `Details from Happy Appliances' own website data, ${LOCAL.copiedOn}.`,
-  },
-  {
-    slug: "exquisite-styling",
-    name: "Exquisite Styling",
-    kind: "client",
-    plan: "starter",
-    category: "hair-beauty",
-    suburbs: [],
-    areaText: "Cape Town and surrounds. Home visits by request.",
-    summary: "A private hair salon for ladies, gents and children, with over 15 years' experience.",
-    heroLine: "Hair, crafted with over 15 years of artistry.",
-    heroSub: "Cuts, colour and blow-dries for ladies, gents and children, in a private salon in Cape Town.",
-    trust: ["15+ years' experience", "Ladies, gents and children", "Home visits by request"],
-    services: [
-      { name: "Ladies Cut", detail: "Consultation, wash and a precision cut.", price: "R385" },
-      { name: "Ladies Cut & Blow-Dry", detail: "Consultation, wash, precision cut and blow-dry.", price: "R605" },
-      { name: "Blow-Dry", detail: "Wash and finish. Includes flat iron.", price: "R275" },
-      { name: "Gents Haircut", detail: "Scissor or clipper cut, finished and styled.", price: "R290" },
-      { name: "Kiddies Cut", detail: "School-ready cuts for boys and girls.", price: "R220" },
-      { name: "Root Tint", price: "R825" },
-      { name: "Full Head Highlights", price: "R1,210" },
-      { name: "Balayage", detail: "Half head or full head.", price: "R1,100 or R1,485" },
-    ],
-    servicesNote:
-      "Every service includes a personal consultation. Prices may vary depending on hair length, density and product usage. The salon's full menu has more colour and treatment options.",
-    about: [
-      "For over 15 years, Exquisite Styling has been trusted by families who expect more from their hairdresser. Every appointment begins with listening, because the right style should suit your face, your hair and the way you live.",
-      "Appointments take place in a private salon. For special occasions or clients who can't travel, home visits are available on request, with Mondays kept for home visits.",
-    ],
-    photoCaptions: ["The salon's own photos go here, with permission", "A finished colour", "A blow-dry finish"],
-    reviews: [],
-    hours: ["Home visits by request", "09:00 to 17:00", "09:00 to 17:00", "09:00 to 17:00", "09:00 to 17:00", "09:00 to 17:00", "Closed"],
-    faq: [
-      { q: "Do you do home visits?", a: "Yes, by request and subject to availability. Mondays are kept for home visits, and a travel fee may apply, quoted upfront." },
-      { q: "Do you cut children's hair?", a: "Yes. Kiddies cuts are for boys and girls, from R220." },
-      { q: "Do you do upstyles for events?", a: "Yes, for weddings, matric dances and events. These are priced on consultation." },
-    ],
-    phoneDisplay: "071 499 4433",
-    footer: {
-      legalName: "Exquisite Styling",
-      registration: "To be confirmed with the salon",
-      address: "Cape Town, private salon (address given when booking)",
-      email: "Xquisitestyling@gmail.com",
-      extra: "Instagram @xquisite_styling",
-    },
-    sourceNote: `Details from Exquisite Styling's own website, ${LOCAL.copiedOn}. Not to go live without the salon's written permission.`,
   },
 ];
 

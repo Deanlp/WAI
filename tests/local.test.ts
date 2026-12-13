@@ -97,18 +97,15 @@ test("fictional businesses are labelled as samples everywhere", () => {
   }
 });
 
-test("the two real businesses are present and sourced", () => {
+test("Happy Appliances is present and sourced; no client page without written permission", () => {
   const happy = BUSINESSES.find((b) => b.slug === "happy-appliances");
-  const salon = BUSINESSES.find((b) => b.slug === "exquisite-styling");
   assert.equal(happy?.kind, "own");
-  assert.equal(salon?.kind, "client");
-  assert.match(salon!.sourceNote ?? "", /written permission/);
   assert.match(happy!.sourceNote ?? "", /own website/);
   // Happy Appliances' WhatsApp number must never be printed on a page.
   assert.doesNotMatch(JSON.stringify(happy), /555|703-4293|15557034293/);
-  // The salon's own photos and reviews are not copied.
-  assert.equal(salon!.reviews.length, 0);
-  assert.equal(salon!.rating, undefined);
+  // Exquisite Styling waits on feature/micro-sites-exquisite for the salon's written permission.
+  assert.equal(BUSINESSES.filter((b) => b.kind === "client").length, 0);
+  assert.equal(BUSINESSES.find((b) => b.slug === "exquisite-styling"), undefined);
 });
 
 test("business copy avoids overclaiming words", () => {
@@ -131,14 +128,14 @@ test("listings: paid plans first, then free; filter keeps wider Cape Town busine
   const firstFree = all.findIndex((b) => b.plan === "listing");
   assert.ok(firstFree > 0);
   assert.ok(all.slice(firstFree).every((b) => b.plan === "listing"));
-  const hair = listBusinesses({ category: "hair-beauty", suburb: "pinelands" });
+  assert.deepEqual(listBusinesses({ category: "hair-beauty", suburb: "pinelands" }), []);
   assert.deepEqual(
-    hair.map((b) => b.slug),
-    ["exquisite-styling"]
+    listBusinesses({ category: "hair-beauty", suburb: "thornton" }).map((b) => b.slug),
+    ["thatch-and-comb"]
   );
   assert.deepEqual(
-    listBusinesses({ category: "hair-beauty", suburb: "thornton" }).map((b) => b.slug).sort(),
-    ["exquisite-styling", "thatch-and-comb"]
+    listBusinesses({ category: "appliance-repair", suburb: "pinelands" }).map((b) => b.slug),
+    ["happy-appliances"]
   );
 });
 

@@ -55,7 +55,7 @@ export default function LocalHome() {
         <div className="pl-wrap pl-stack">
           <h2 id="listings">Businesses in this preview</h2>
           <p className="pl-muted pl-small">
-            Five made-up samples show each look, plus two real businesses shown with details from their own websites.
+            Made-up samples show each look. Happy Appliances is a real business, shown with details from its own website.
           </p>
           <ul className="pl-grid pl-grid-3" role="list">
             {listBusinesses().map((b) => (
