@@ -41,6 +41,10 @@
     --primary: 18 41% 21%; /* chocolate #4A2C1F, white text 12.6:1 */
     --ring: 18 41% 21%;
   }
+  [data-side="local"] {
+    --primary: 221 51% 16%; /* Pinelands Local brand ink #14213D (test section /local) */
+    --ring: 221 51% 16%;
+  }
 
   * {
     @apply border-border;

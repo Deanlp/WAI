@@ -141,6 +141,22 @@ export type ReceptionistWaitlistRow = {
 export type ReceptionistEventKind = "page_view" | "cta_click" | "submit";
 export type ReceptionistEventRow = { id: number; kind: ReceptionistEventKind; source: string | null; created_at: string };
 
+/** Table added by supabase/migrations/20261214000000_local_interest.sql (not yet applied). */
+export type LocalInterestRow = {
+  id: string;
+  business_name: string;
+  full_name: string;
+  mobile: string;
+  email: string | null;
+  category: "trade" | "beauty" | "learning" | "pets" | "food" | "other";
+  suburb: "pinelands" | "thornton" | "other";
+  plan_interest: "not_sure" | "listing" | "starter" | "pro" | "plus";
+  message: string | null;
+  consent_at: string;
+  status: "new" | "contacted" | "founding_member" | "not_interested" | "removed";
+  notes: string | null;
+} & Timestamps;
+
 /** Tables added by supabase/migrations/20261213000000_business_kits.sql. */
 export type KitRow = {
   id: string;
@@ -304,6 +320,10 @@ export type Database = {
         >
       >;
       receptionist_events: Table<ReceptionistEventRow, Optional<ReceptionistEventRow, "id" | "source" | "created_at">>;
+      local_interest: Table<
+        LocalInterestRow,
+        Optional<LocalInterestRow, "id" | "email" | "message" | "consent_at" | "status" | "notes" | "created_at" | "updated_at">
+      >;
     };
     Views: {
       lesson_outlines: { Row: LessonOutlineRow; Relationships: [] };

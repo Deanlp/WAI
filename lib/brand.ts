@@ -53,6 +53,20 @@ export const brand = {
 
 export const SIDES: Side[] = ["skills", "studio"];
 
+/**
+ * Tabs in the switcher bar: the two sides plus test sections. A test section
+ * (like "local", the Pinelands Local micro sites at /local, see lib/local.ts)
+ * gets a tab for review only. It isn't a "side": no hub card, no error chrome,
+ * and it moves to its own domain at go-live.
+ */
+export type Tab = Side | "local";
+export const TABS: { key: Tab; label: string; href: string }[] = [
+  { key: "skills", label: brand.skills.label, href: brand.skills.basePath },
+  { key: "studio", label: brand.studio.label, href: brand.studio.basePath },
+  // Keep href in step with LOCAL.basePath in lib/local.ts (tests check it).
+  { key: "local", label: "Local", href: "/local" },
+];
+
 /** /studio and anything under it is Studio. Everything else is Skills. */
 export function sideFromPath(pathname: string | null | undefined): Side {
   if (!pathname) return "skills";

@@ -125,6 +125,37 @@ export const receptionistWaitlistSchema = z
 
 export type ReceptionistWaitlistValues = z.infer<typeof receptionistWaitlistSchema>;
 
+// --- Pinelands Local founding-member interest (/local/join) ------------------
+// Keep in step with INTEREST_* in lib/local.ts and the CHECKs in
+// supabase/migrations/20261214000000_local_interest.sql (tests check both).
+export const LOCAL_CATEGORY_VALUES = ["trade", "beauty", "learning", "pets", "food", "other"] as const;
+export const LOCAL_SUBURB_VALUES = ["pinelands", "thornton", "other"] as const;
+export const LOCAL_PLAN_VALUES = ["not_sure", "listing", "starter", "pro", "plus"] as const;
+
+export const localInterestSchema = z.object({
+  businessName: z.string().trim().min(2, "Please enter your business name.").max(120, "That's too long."),
+  fullName: fullNameSchema,
+  mobile: z
+    .string()
+    .trim()
+    .refine(
+      (v) => normaliseSaMobile(v) !== null,
+      "Please enter a South African mobile number, e.g. 082 123 4567 or +27 82 123 4567."
+    ),
+  email: emailSchema.optional().or(z.literal("")),
+  category: z.enum(LOCAL_CATEGORY_VALUES, { errorMap: () => ({ message: "Please choose what your business does." }) }),
+  suburb: z.enum(LOCAL_SUBURB_VALUES, { errorMap: () => ({ message: "Please choose where you work." }) }),
+  plan: z.enum(LOCAL_PLAN_VALUES, { errorMap: () => ({ message: "Please choose one." }) }),
+  message: z.string().trim().max(1000, "Please keep it under 1000 characters.").optional().or(z.literal("")),
+  consent: z.literal(true, {
+    errorMap: () => ({ message: "Please tick the box so we can contact you about your reservation." }),
+  }),
+  /** Honeypot – real people leave it empty. */
+  website: z.string().max(0).optional().or(z.literal("")),
+});
+
+export type LocalInterestValues = z.infer<typeof localInterestSchema>;
+
 export type LoginValues = z.infer<typeof loginSchema>;
 export type MagicLinkValues = z.infer<typeof magicLinkSchema>;
 export type SignupValues = z.infer<typeof signupSchema>;
