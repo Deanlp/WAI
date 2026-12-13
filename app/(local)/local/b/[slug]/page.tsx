@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlertTriangle, CheckCircle2, Info, MapPin, Phone, Star } from "lucide-react";
-import { BUSINESSES, LOCAL, getBusiness, getCategory, localPath, sectionsFor, skinFor, type Business } from "@/lib/local";
+import { LOCAL, getBusiness, getCategory, localPath, sectionsFor, skinFor, type Business } from "@/lib/local";
 import { SkinIconView, WhatsAppIcon } from "@/components/local/icons";
 import { PreviewButton } from "@/components/local/preview-button";
 import { HoursTable } from "@/components/local/hours-table";
@@ -11,10 +11,9 @@ import { DemoEnquiryForm } from "@/components/local/demo-enquiry-form";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return BUSINESSES.map((b) => ({ slug: b.slug }));
-}
+// Rendered per request like the rest of the site: prerendered pages break the
+// Cloudflare build here (no incremental cache), as the kits pages showed.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const b = getBusiness((await params).slug);
