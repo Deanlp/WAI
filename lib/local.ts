@@ -492,6 +492,74 @@ export function todayIndex(date = new Date()): number {
   return Math.max(0, DAYS.indexOf(name as (typeof DAYS)[number]));
 }
 
+// ---------------------------------------------------------------------------
+// Looks under review (13 Dec 2026). Each business page can be shown in any of
+// these, picked with the switcher bar; "matched" gives each business the look
+// meant for its kind. The choice is kept in a cookie, or set with ?look=.
+// ---------------------------------------------------------------------------
+
+export const LOOKS = [
+  { key: "trust", letter: "A", label: "Trust first", forWhat: "trades" },
+  { key: "menu", letter: "B", label: "Menu and book", forWhat: "salons and tutors" },
+  { key: "story", letter: "C", label: "Neighbour story", forWhat: "home food and pets" },
+  { key: "card", letter: "D", label: "Free listing card", forWhat: "free listings" },
+  { key: "original", letter: "", label: "Original", forWhat: "the first version" },
+] as const;
+export type LookKey = (typeof LOOKS)[number]["key"];
+export type LookChoice = LookKey | "matched";
+export const LOOK_COOKIE = "pl_look";
+
+export function parseLookChoice(value?: string | null): LookChoice {
+  return LOOKS.some((l) => l.key === value) ? (value as LookKey) : "matched";
+}
+
+/** The look meant for a business's kind: free listings get the card. */
+export function matchedLook(b: Business): Exclude<LookKey, "original"> {
+  if (b.plan === "listing") return "card";
+  const skin = getCategory(b.category)?.skin;
+  if (skin === "trade") return "trust";
+  if (skin === "beauty" || skin === "learning") return "menu";
+  return "story";
+}
+
+export function resolveLook(b: Business, choice: LookChoice): LookKey {
+  return choice === "matched" ? matchedLook(b) : choice;
+}
+
+/** Only a path inside the section may be sent back to (no other sites). */
+export function safeBackPath(value?: string | null): string {
+  const base = LOCAL.basePath || "/";
+  if (!value || !value.startsWith("/") || /\\|\/\/|:|%2f|%5c/i.test(value)) return localPath();
+  if (value !== base && !value.startsWith(`${base}/`)) return localPath();
+  return value;
+}
+
+/** Today's hours line, in South African time. */
+export function hoursToday(b: Business, date = new Date()): string {
+  return b.hours[todayIndex(date)] ?? "Closed";
+}
+
+/** The next open days after today, for a slot picker: weekday, day of month and hours. */
+export function nextOpenDays(b: Business, count: number, date = new Date()) {
+  const fmt = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Africa/Johannesburg" });
+  const out: { key: string; weekday: string; day: string; month: string; hours: string }[] = [];
+  for (let i = 1; i <= 14 && out.length < count; i++) {
+    const d = new Date(date.getTime() + i * 86_400_000);
+    const hours = b.hours[todayIndex(d)];
+    if (!hours || hours === "Closed") continue;
+    const parts = Object.fromEntries(fmt.formatToParts(d).map((p) => [p.type, p.value]));
+    out.push({ key: `${parts.day}-${parts.month}`, weekday: parts.weekday, day: parts.day, month: parts.month, hours });
+  }
+  return out;
+}
+
+/** Other businesses to show under a free card: same category first, then the rest. */
+export function nearbyBusinesses(b: Business, count = 2) {
+  const others = listBusinesses().filter((o) => o.slug !== b.slug);
+  const same = others.filter((o) => o.category === b.category);
+  return [...same, ...others.filter((o) => o.category !== b.category)].slice(0, count);
+}
+
 /** Words the design guide bans from business copy (overclaiming, CPA s41). */
 export const BANNED_WORDS = ["best", "number one", "cheapest", "guaranteed", "verified"];
 

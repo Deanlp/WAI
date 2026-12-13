@@ -1,15 +1,31 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
-import { AlertTriangle, CheckCircle2, Info, MapPin, Phone, Star } from "lucide-react";
-import { LOCAL, getBusiness, getCategory, localPath, sectionsFor, skinFor, type Business } from "@/lib/local";
+import { CheckCircle2, MapPin, Phone, Star } from "lucide-react";
+import {
+  LOCAL,
+  LOOK_COOKIE,
+  getBusiness,
+  getCategory,
+  parseLookChoice,
+  resolveLook,
+  sectionsFor,
+  skinFor,
+  type Business,
+} from "@/lib/local";
 import { SkinIconView, WhatsAppIcon } from "@/components/local/icons";
 import { PreviewButton } from "@/components/local/preview-button";
 import { HoursTable } from "@/components/local/hours-table";
 import { MapFacade } from "@/components/local/map-facade";
 import { DemoEnquiryForm } from "@/components/local/demo-enquiry-form";
+import { LookSwitcher } from "@/components/local/looks/look-switcher";
+import { PhotoTile, PreviewNotice, SiteFooter } from "@/components/local/looks/shared";
+import { TrustLook } from "@/components/local/looks/trust-look";
+import { MenuLook } from "@/components/local/looks/menu-look";
+import { StoryLook } from "@/components/local/looks/story-look";
+import { CardLook } from "@/components/local/looks/card-look";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ look?: string }> };
 
 // Rendered per request like the rest of the site: prerendered pages break the
 // Cloudflare build here (no incremental cache), as the kits pages showed.
@@ -25,19 +41,41 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/** The micro site template: one page per business, in its category's colours. */
-export default async function MicroSite({ params }: Props) {
+/**
+ * One page per business. While the looks are under review, the page shows the
+ * look picked in the review bar (kept in a cookie, or ?look= for a shared link);
+ * "matched" gives each business the look meant for its kind.
+ */
+export default async function MicroSite({ params, searchParams }: Props) {
   const b = getBusiness((await params).slug);
   if (!b) notFound();
-  const cat = getCategory(b.category);
+  const fromLink = (await searchParams).look;
+  const choice = parseLookChoice(fromLink ?? (await cookies()).get(LOOK_COOKIE)?.value);
+  const look = resolveLook(b, choice);
   const skin = skinFor(b);
-  const show = sectionsFor(b);
   const skinVars = { "--skin-dark": skin.dark, "--skin-light": skin.light } as React.CSSProperties;
 
   return (
     <div className="pl-site flex flex-1 flex-col" style={skinVars}>
       <PreviewNotice business={b} />
+      <LookSwitcher choice={choice} shown={look} slug={b.slug} />
+      {look === "trust" && <TrustLook business={b} />}
+      {look === "menu" && <MenuLook business={b} />}
+      {look === "story" && <StoryLook business={b} />}
+      {look === "card" && <CardLook business={b} />}
+      {look === "original" && <OriginalLook business={b} />}
+    </div>
+  );
+}
 
+/** The first version of the template, kept for comparison. */
+function OriginalLook({ business: b }: { business: Business }) {
+  const cat = getCategory(b.category);
+  const skin = skinFor(b);
+  const show = sectionsFor(b);
+
+  return (
+    <>
       <header className="pl-site-header">
         <div className="pl-wrap">
           <div>
@@ -222,41 +260,7 @@ export default async function MicroSite({ params }: Props) {
         )}
       </main>
 
-      <footer className="pl-site-footer">
-        <div className="pl-wrap pl-stack">
-          <dl>
-            <dt>Business</dt>
-            <dd>{b.footer.legalName}</dd>
-            <dt>Registration</dt>
-            <dd>{b.footer.registration}</dd>
-            <dt>Address</dt>
-            <dd>{b.footer.address}</dd>
-            <dt>Phone</dt>
-            <dd className="pl-num">{b.phoneDisplay}</dd>
-            {b.footer.email && (
-              <>
-                <dt>Email</dt>
-                <dd>{b.footer.email}</dd>
-              </>
-            )}
-            {b.footer.extra && (
-              <>
-                <dt>Also</dt>
-                <dd>{b.footer.extra}</dd>
-              </>
-            )}
-          </dl>
-          {b.sourceNote && <p className="pl-caption">{b.sourceNote}</p>}
-          <p className="flex flex-wrap gap-x-4 gap-y-1">
-            <Link className="pl-link" href={localPath("privacy")}>
-              Privacy notice
-            </Link>
-            <Link className="pl-link" href={localPath()}>
-              Listed on {LOCAL.name}
-            </Link>
-          </p>
-        </div>
-      </footer>
+      <SiteFooter business={b} />
 
       <nav className="pl-actionbar" aria-label="Contact">
         <PreviewButton className="pl-btn pl-btn-wa" label="WhatsApp">
@@ -272,58 +276,6 @@ export default async function MicroSite({ params }: Props) {
           Directions
         </PreviewButton>
       </nav>
-    </div>
-  );
-}
-
-function PreviewNotice({ business: b }: { business: Business }) {
-  if (b.kind === "client") {
-    return (
-      <aside className="pl-banner pl-banner-warn" aria-label="About this preview">
-        <div className="pl-wrap">
-          <AlertTriangle aria-hidden="true" className="mt-0.5 h-5 w-5 flex-none" />
-          <p>
-            <strong>Preview only.</strong> {b.name} is a real business. Its written permission is needed before this page goes live.
-            Buttons don&apos;t contact anyone.{" "}
-            <Link className="underline" href={localPath()}>
-              Back to the directory
-            </Link>
-          </p>
-        </div>
-      </aside>
-    );
-  }
-  return (
-    <aside className="pl-banner" aria-label="About this preview">
-      <div className="pl-wrap">
-        <Info aria-hidden="true" className="mt-0.5 h-5 w-5 flex-none" />
-        <p>
-          {b.kind === "sample" ? (
-            <>
-              <strong>Sample page.</strong> {b.name} is a made-up business, and its prices, reviews and number are examples.
-            </>
-          ) : (
-            <>
-              <strong>Preview.</strong> This is how {b.name}&apos;s page could look.
-            </>
-          )}{" "}
-          Buttons don&apos;t contact anyone.{" "}
-          <Link className="underline" href={localPath()}>
-            Back to the directory
-          </Link>
-        </p>
-      </div>
-    </aside>
-  );
-}
-
-function PhotoTile({ caption, kind, square }: { caption: string; kind: Business["kind"]; square?: boolean }) {
-  return (
-    <figure className={square ? "pl-photo pl-photo-square" : "pl-photo"}>
-      <figcaption>
-        {caption}
-        <span className="sr-only">{kind === "sample" ? " (sample placeholder, no photo)" : " (placeholder, no photo yet)"}</span>
-      </figcaption>
-    </figure>
+    </>
   );
 }

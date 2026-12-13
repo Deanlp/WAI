@@ -19,6 +19,7 @@ import {
   SKINS,
   getCategory,
   listBusinesses,
+  getBusiness,
   localPath,
   sectionsFor,
   todayIndex,
@@ -169,4 +170,50 @@ test("interest form options match the migration, and the table is service-role o
   assert.match(sql, /enable row level security/);
   assert.doesNotMatch(sql, /create policy/i);
   assert.match(sql, /mobile ~ '\^\\\+27\[0-9\]\{9\}\$'/);
+});
+
+test("each business gets a matched look; the switch only accepts known looks", async () => {
+  const { matchedLook, parseLookChoice, resolveLook, LOOKS } = await import("../lib/local.ts");
+  const want: Record<string, string> = {
+    "happy-appliances": "trust",
+    "bluegum-plumbing": "trust",
+    "thatch-and-comb": "menu",
+    "square-root-tutoring": "menu",
+    "crumb-and-co": "story",
+    "two-paws-dog-walking": "card",
+  };
+  for (const [slug, look] of Object.entries(want)) {
+    const b = getBusiness(slug);
+    assert.ok(b, slug);
+    assert.equal(matchedLook(b), look, slug);
+    assert.equal(resolveLook(b, "matched"), look);
+  }
+  assert.equal(LOOKS.length, 5);
+  assert.equal(parseLookChoice("story"), "story");
+  assert.equal(parseLookChoice("original"), "original");
+  assert.equal(parseLookChoice("nonsense"), "matched");
+  assert.equal(parseLookChoice(undefined), "matched");
+  const b = getBusiness("happy-appliances")!;
+  assert.equal(resolveLook(b, "card"), "card");
+});
+
+test("the look switch only sends people back inside the Local section", async () => {
+  const { safeBackPath } = await import("../lib/local.ts");
+  const home = localPath();
+  assert.equal(safeBackPath(localPath("b/happy-appliances")), localPath("b/happy-appliances"));
+  for (const bad of ["//evil.com", "https://x", "/other", "/local\\x", "/local/%2f%2fevil.com", "", null, undefined]) {
+    assert.equal(safeBackPath(bad as string | null | undefined), home, String(bad));
+  }
+});
+
+test("booking days skip closed days; nearby listings never include the business itself", async () => {
+  const { nextOpenDays, nearbyBusinesses } = await import("../lib/local.ts");
+  for (const b of BUSINESSES) {
+    const days = nextOpenDays(b, 5, new Date("2026-12-14T08:00:00Z"));
+    assert.ok(days.length <= 5);
+    for (const d of days) assert.notEqual(d.hours, "Closed", `${b.slug} ${d.key}`);
+    const near = nearbyBusinesses(b, 2);
+    assert.ok(near.every((n) => n.slug !== b.slug));
+    assert.ok(near.length <= 2);
+  }
 });
