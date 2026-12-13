@@ -9,7 +9,8 @@ type Props = { params: Promise<{ category: string }>; searchParams: Promise<{ ar
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const cat = getCategory((await params).category);
-  const area = SUBURBS.find((s) => s.value === (await searchParams).area);
+  const areaKey = (await searchParams).area;
+  const area = SUBURBS.find((s) => s.value === areaKey);
   if (!cat) return {};
   return { title: `${cat.name} in ${area?.label ?? LOCAL.areaLine}` };
 }
@@ -19,7 +20,8 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const { category } = await params;
   const cat = getCategory(category);
   if (!cat) notFound();
-  const area = SUBURBS.find((s) => s.value === (await searchParams).area);
+  const areaKey = (await searchParams).area;
+  const area = SUBURBS.find((s) => s.value === areaKey);
   const list = listBusinesses({ category: cat.slug, suburb: area?.value });
   const others = CATEGORIES.filter((c) => c.slug !== cat.slug);
 
