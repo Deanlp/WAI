@@ -141,7 +141,7 @@ export type ReceptionistWaitlistRow = {
 export type ReceptionistEventKind = "page_view" | "cta_click" | "submit";
 export type ReceptionistEventRow = { id: number; kind: ReceptionistEventKind; source: string | null; created_at: string };
 
-/** Table added by supabase/migrations/20261214000000_local_interest.sql (not yet applied). */
+/** Table added by supabase/migrations/20261214000000_local_interest.sql. */
 export type LocalInterestRow = {
   id: string;
   business_name: string;

@@ -10,9 +10,7 @@ export type InterestResult = { ok: true } | { ok: false; error: string };
  * joinReceptionistWaitlist). Service-role upsert into local_interest (RLS on,
  * no policies). Mobile is unique, so reserving again updates the details.
  * Optionally pings LOCAL_NOTIFY_WEBHOOK_URL, falling back to EVENT_NOTIFY_WEBHOOK_URL.
- *
- * Until supabase/migrations/20261214000000_local_interest.sql is applied, the
- * insert fails and the visitor sees a friendly "not open yet" message.
+ * If the insert fails, the visitor sees a friendly "try again later" message.
  */
 export async function reserveLocalSpot(input: LocalInterestValues): Promise<InterestResult> {
   const parsed = localInterestSchema.safeParse(input);

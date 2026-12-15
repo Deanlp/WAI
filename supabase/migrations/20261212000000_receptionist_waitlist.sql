@@ -60,3 +60,8 @@ create index if not exists receptionist_events_kind_idx on public.receptionist_e
 
 alter table public.receptionist_events enable row level security;
 -- No policies on purpose: service role only.
+
+-- The project doesn't grant API roles access to new tables automatically,
+-- so the server needs this explicitly (applied live on 15 Dec 2026).
+grant all on public.receptionist_waitlist to service_role;
+grant all on public.receptionist_events to service_role;

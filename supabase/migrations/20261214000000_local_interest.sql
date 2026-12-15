@@ -9,7 +9,7 @@
 -- person agreed to be contacted by WhatsApp about their reservation
 -- (s11(1)(a), s69). Re-joining with the same mobile updates the row.
 --
--- NOT YET APPLIED to the live project. Apply only once Dean says yes.
+-- Applied to the live project on 15 Dec 2026.
 -- =====================================================================
 
 create table if not exists public.local_interest (
@@ -39,3 +39,8 @@ create trigger local_interest_set_updated_at
 
 alter table public.local_interest enable row level security;
 -- No policies on purpose: service role only.
+
+-- The project doesn't grant API roles access to new tables automatically,
+-- so the server needs this explicitly (same as kits / kit_purchases).
+-- anon and authenticated get no grants at all.
+grant all on public.local_interest to service_role;
