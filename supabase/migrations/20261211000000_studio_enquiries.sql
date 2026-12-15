@@ -42,3 +42,7 @@ create trigger studio_enquiries_set_updated_at
 
 alter table public.studio_enquiries enable row level security;
 -- No policies on purpose: service role only.
+
+-- The project doesn't grant API roles access to new tables automatically,
+-- so the server needs this explicitly (applied live on 15 Dec 2026).
+grant all on public.studio_enquiries to service_role;
