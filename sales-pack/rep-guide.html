@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAI Studio sales guide</title>
+<meta name="claude:search" content="A field guide for commission sales reps of a done-for-you AI and automation studio for small businesses. It explains what is sold, how reps are paid, who to visit, how to run a visit, word-for-word scripts, objection answers, rules and short video scripts. Blue and white handbook with an illustrated phone, an earnings calculator and copy buttons; also called a sales playbook or rep onboarding pack.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1626);--ink:light-dark(#111827,#e8eef6);--mute:light-dark(#4b5563,#a9b6c7);
+--blue:#0b63bf;--deep:light-dark(#084b91,#06325f);--pale:light-dark(#eaf3fd,#10233b);--line:light-dark(#d9e2ec,#22364f);
+--hot:light-dark(#e2421f,#ff7a59);--card:light-dark(#ffffff,#0f1e33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.alt{background:var(--pale)}
+.lead{font-size:clamp(17px,1.8vw,20px)}
+.small{font-size:14px;color:var(--mute)}
+/* hero */
+.hero{background:var(--blue);color:#fff;padding-bottom:0}
+:root[data-theme=dark] .hero{background:#084b91}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero p{color:#eaf3ff}
+.tag{display:inline-block;background:#fff;color:#084b91;border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px;margin-bottom:16px}
+.pay{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 clamp(28px,4vw,56px)}
+.pay div{background:#fff;color:#111827;border-radius:14px;padding:12px 18px}
+.pay b{display:block;font:800 30px/1 Archivo,sans-serif;font-stretch:112%;color:var(--hot)}
+:root[data-theme=dark] .pay b{color:#e2421f}
+.pay span{font-size:14px}
+.hero svg{width:100%;height:auto;display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1340px;margin-inline:auto}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--pale)}
+.scroll{overflow-x:auto}
+/* steps */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0 8px;padding:0;list-style:none;counter-reset:s}
+.flow li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;counter-increment:s}
+.flow li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;margin-bottom:10px}
+.flow b{display:block;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.pk.main{border:2px solid var(--blue)}
+.pk .price{font:800 34px/1 Archivo,sans-serif;font-stretch:112%;margin:6px 0 2px}
+.pk .mo{font-weight:700;color:var(--blue)}
+:root[data-theme=dark] .pk .mo{color:#7fb8f5}
+.pk ul{padding-left:20px;margin:14px 0 0}
+.pk li{margin-bottom:6px}
+.note{border-left:4px solid var(--hot);padding:10px 16px;background:var(--card);margin:20px 0;border-radius:0 10px 10px 0}
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start;margin-top:20px}
+label{display:block;font-weight:600;margin:0 0 6px}
+input[type=number]{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px;margin-bottom:14px}
+input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.big{display:flex;flex-wrap:wrap;gap:24px;margin-bottom:14px}
+.big b{display:block;font:800 clamp(30px,4vw,44px)/1 Archivo,sans-serif;font-stretch:112%}
+.big .h{color:var(--hot)}
+.bars{display:grid;gap:3px}
+.bar{display:grid;grid-template-columns:42px minmax(0,1fr) 84px;gap:8px;align-items:center;font-size:13px}
+.bar i{display:block;height:14px;border-radius:4px;background:linear-gradient(90deg,var(--hot) var(--u),var(--blue) var(--u))}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.key{display:flex;gap:16px;font-size:14px;margin:8px 0 10px;flex-wrap:wrap}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* lists */
+.yes,.no{list-style:none;padding:0;margin:0}
+.yes li,.no li{padding:8px 0 8px 30px;border-bottom:1px solid var(--line);position:relative}
+.yes li::before{content:"✓";position:absolute;left:4px;color:var(--blue);font-weight:800}
+.no li::before{content:"✕";position:absolute;left:4px;color:var(--hot);font-weight:800}
+:root[data-theme=dark] .yes li::before{color:#7fb8f5}
+.visit{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.visit li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.visit .t{font-weight:800;color:var(--blue)}
+:root[data-theme=dark] .visit .t{color:#7fb8f5}
+.visit p{margin:0}
+/* scripts */
+.sc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.sc header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.sc h3{margin:0}
+.sc blockquote{margin:0;white-space:pre-line}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;flex:none}
+button.ok{background:var(--hot);border-color:var(--hot)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:17px;min-height:44px}
+details p{margin:0 0 16px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px}
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.kit div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+footer{background:var(--deep);color:#dbe9fb}
+footer p{max-width:none}
+@media(max-width:900px){.hero .in,.grid2,.calc{grid-template-columns:minmax(0,1fr)}.flow,.kit{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.flow,.kit{grid-template-columns:minmax(0,1fr)}.visit li{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media print{nav,button{display:none}.band{padding-block:20px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="in">
+  <div>
+   <span class="tag">Sales rep field guide</span>
+   <h1>Find businesses that miss enquiries. We fix it. You get paid every month.</h1>
+   <p class="lead">MAI Studio builds small businesses a simple system that answers every WhatsApp and website enquiry in seconds, follows up quotes and asks for reviews. Your job is to find the owners who need it and book them a 20-minute chat.</p>
+   <div class="pay">
+    <div><b>R500</b><span>for every new client</span></div>
+    <div><b>R100</b><span>every month they keep paying hosting</span></div>
+   </div>
+  </div>
+  <svg viewBox="0 0 520 420" role="img" aria-label="A phone receiving a customer enquiry, sending an instant reply and alerting the owner">
+   <ellipse cx="250" cy="412" rx="190" ry="14" fill="#084b91"/>
+   <rect x="140" y="20" width="220" height="400" rx="34" fill="#0d1b2e"/>
+   <rect x="152" y="32" width="196" height="388" rx="24" fill="#f4f8fd"/>
+   <rect x="152" y="32" width="196" height="54" rx="24" fill="#e2ecf8"/>
+   <rect x="152" y="62" width="196" height="24" fill="#e2ecf8"/>
+   <circle cx="180" cy="60" r="13" fill="#0b63bf"/>
+   <text x="200" y="57" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#111827">Thabo's Plumbing</text>
+   <text x="200" y="72" font-family="Inter,sans-serif" font-size="10" fill="#4b5563">online</text>
+   <rect x="164" y="100" width="150" height="58" rx="12" fill="#fff" stroke="#d9e2ec"/>
+   <text x="174" y="120" font-family="Inter,sans-serif" font-size="11" fill="#111827">Hi, my geyser is</text>
+   <text x="174" y="135" font-family="Inter,sans-serif" font-size="11" fill="#111827">leaking. Can someone</text>
+   <text x="174" y="150" font-family="Inter,sans-serif" font-size="11" fill="#111827">come today?</text>
+   <rect x="186" y="172" width="150" height="88" rx="12" fill="#0b63bf"/>
+   <text x="196" y="192" font-family="Inter,sans-serif" font-size="11" fill="#fff">Thanks! Sorry about the</text>
+   <text x="196" y="207" font-family="Inter,sans-serif" font-size="11" fill="#fff">geyser. Please send a</text>
+   <text x="196" y="222" font-family="Inter,sans-serif" font-size="11" fill="#fff">photo and your suburb.</text>
+   <text x="196" y="237" font-family="Inter,sans-serif" font-size="11" fill="#fff">Thabo will call you</text>
+   <text x="196" y="252" font-family="Inter,sans-serif" font-size="11" fill="#fff">within 15 minutes.</text>
+   <text x="286" y="276" font-family="Inter,sans-serif" font-size="10" fill="#4b5563">8 sec later</text>
+   <rect x="164" y="290" width="172" height="40" rx="12" fill="#fff" stroke="#d9e2ec"/>
+   <text x="174" y="314" font-family="Inter,sans-serif" font-size="11" fill="#111827">Follow-up sent: day 3 ✓</text>
+   <rect x="164" y="342" width="172" height="40" rx="12" fill="#fff" stroke="#d9e2ec"/>
+   <text x="174" y="366" font-family="Inter,sans-serif" font-size="11" fill="#111827">Review request sent ✓</text>
+   <g>
+    <rect x="344" y="282" width="172" height="78" rx="16" fill="#fff" stroke="#e2421f" stroke-width="3"/>
+    <circle cx="366" cy="306" r="11" fill="#e2421f"/>
+    <text x="362" y="311" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#fff">!</text>
+    <text x="384" y="304" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#111827">New lead: geyser</text>
+    <text x="384" y="319" font-family="Inter,sans-serif" font-size="10" fill="#4b5563">Claremont · photo</text>
+    <text x="358" y="345" font-family="Inter,sans-serif" font-size="10.5" fill="#0b63bf" font-weight="700">Alert to owner's phone</text>
+   </g>
+   <g>
+    <rect x="6" y="110" width="150" height="62" rx="14" fill="#fff"/>
+    <text x="20" y="134" font-family="Inter,sans-serif" font-size="11" fill="#4b5563">Customer messages</text>
+    <text x="20" y="154" font-family="Inter,sans-serif" font-size="11" fill="#4b5563">at 21:47, owner busy</text>
+    <path d="M156 140 L164 132 L164 148 Z" fill="#fff"/>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+ <a href="#what">What we sell</a><a href="#pay">Your pay</a><a href="#who">Who to visit</a><a href="#visit">The visit</a><a href="#scripts">Scripts</a><a href="#objections">Objections</a><a href="#rules">Rules</a><a href="#videos">Videos</a><a href="#kit">Your kit</a>
+</div></nav>
+
+<main>
+<section class="band" id="what"><div class="in">
+ <h2>We sell one thing: no more missed customers</h2>
+ <p class="lead">Most small business owners are on a job, under a car or with a client when a new customer messages. By the time they reply, that customer has booked someone else. We set up a system that does the first reply, the reminders and the admin for them, then we host it and look after it every month.</p>
+ <ol class="flow">
+  <li><b>Customer enquires</b>From the website, Google or WhatsApp, day or night.</li>
+  <li><b>Instant reply</b>A friendly message in the owner's voice goes out in seconds and asks for the right details.</li>
+  <li><b>Owner is alerted</b>The owner gets the lead on their phone with everything needed to quote.</li>
+  <li><b>Nothing slips</b>Quote follow-ups go out on day 1, 3 and 7. After the job, the customer is asked for a Google review.</li>
+ </ol>
+ <p class="small">The owner doesn't learn any tech. We build it, they use their phone like always.</p>
+
+ <h3 style="margin-top:36px">The three packages</h3>
+ <div class="grid3">
+  <div class="pk"><h3>Never Miss a Lead</h3><div class="price">R2 950</div><div class="mo">+ R399 a month</div>
+   <ul><li>One-page mobile website on their own .co.za</li><li>Enquiry form with instant auto-reply</li><li>New-lead alert to their WhatsApp or email</li><li>Google Business Profile set up and tidied</li></ul></div>
+  <div class="pk main"><h3>Lead to Paid</h3><div class="price">R5 950</div><div class="mo">+ R599 a month</div>
+   <ul><li>Everything in Never Miss a Lead</li><li>AI-drafted quotes from each enquiry, in their template</li><li>Quote follow-ups on day 1, 3 and 7</li><li>Review request after every job</li><li>All leads in one simple Google Sheet</li></ul></div>
+  <div class="pk"><h3>Business on Autopilot</h3><div class="price">R9 950</div><div class="mo">+ R899 a month</div>
+   <ul><li>Everything in Lead to Paid</li><li>WhatsApp Business set up with smart quick replies and catalogue</li><li>Website up to 5 pages</li><li>4 Google and Facebook posts written for them each month</li><li>Monthly 30-minute check-in</li></ul></div>
+ </div>
+ <div class="note"><b>Monthly fee covers:</b> hosting, domain renewal, the automation tools, fixing anything that breaks, and small changes. No long contract: clients cancel with 30 days' notice and keep their domain and Google profile. Setup is 50% deposit, 50% on go-live, and most clients are live within 7 working days. <b>Never discount.</b> Only Dean can change a price.</div>
+</div></section>
+
+<section class="band alt" id="pay"><div class="in">
+ <h2>R500 now, R100 every month after</h2>
+ <div class="grid2">
+  <div>
+   <p>You earn the same on every package, so sell the one that fits the client, not the biggest one.</p>
+   <table class="stack">
+    <thead><tr><th>You get</th><th>When it is earned</th><th>When it is paid</th></tr></thead>
+    <tbody>
+     <tr><td>R500 once-off</td><td>Client has paid their setup in full and the 5-business-day cooling-off period has passed</td><td>By the 7th of the next month</td></tr>
+     <tr><td>R100 a month</td><td>For each month the client's hosting payment is received</td><td>By the 7th of the next month</td></tr>
+    </tbody>
+   </table>
+   <p style="margin-top:16px"><b>The lead is yours</b> for 60 days from the day you register it with Dean. If two reps bring the same business, the first one registered gets it. A client who was already talking to us before you registered them is not a new client.</p>
+   <p class="small">Your monthly R100 stops if the client cancels or stops paying, and starts again when they pay. Everything here is a summary: your signed agent agreement is what counts.</p>
+  </div>
+  <div>
+   <h3>Work out what you could earn</h3>
+   <div class="calc">
+    <div>
+     <label for="n">New clients you sign each month</label><input id="n" type="number" min="0" max="100" value="4" inputmode="numeric">
+     <label for="m">Months you keep going</label><input id="m" type="number" min="1" max="36" value="12" inputmode="numeric">
+     <label for="c">Clients who cancel each month (%)</label><input id="c" type="number" min="0" max="50" value="3" inputmode="numeric">
+    </div>
+    <div>
+     <div class="big"><div><b class="h" id="last">R0</b><span class="small">paid to you in the last month</span></div><div><b id="tot">R0</b><span class="small">total over the period</span></div></div>
+     <div class="key"><span><i style="background:var(--hot)"></i>R500 sign-ups</span><span><i style="background:var(--blue)"></i>R100 monthly</span></div>
+     <div class="bars" id="bars"></div>
+    </div>
+   </div>
+   <p class="small">An example to plan with, not a promise. Your real earnings depend on clients you sign and how long they stay.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="who"><div class="in">
+ <h2>Visit owner-run businesses that get customers by phone</h2>
+ <p class="lead">The best client is a busy owner with a van, a chair or a counter, who gets work through WhatsApp and admits they sometimes reply late.</p>
+ <div class="grid2">
+  <div>
+   <h3>Good fits</h3>
+   <ul class="yes">
+    <li>Plumbers, electricians, solar and gate installers, appliance repairers, handymen</li>
+    <li>Hair and nail salons, barbers, beauticians, spas</li>
+    <li>Mechanics, panel beaters, tyre shops, mobile car washes</li>
+    <li>Pest control, pool, garden and cleaning services</li>
+    <li>Tutors, driving schools, caterers, small guesthouses</li>
+   </ul>
+   <h3 style="margin-top:24px">Signs they need us</h3>
+   <ul class="yes">
+    <li>No website, or one that's broken or years old</li>
+    <li>Google listing with few reviews, no hours or no photos</li>
+    <li>Phone number painted on a van or a board outside</li>
+    <li>Owner says "I'm always on a job" or "I miss calls"</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Skip these</h3>
+   <ul class="no">
+    <li>Franchises and chains: head office decides</li>
+    <li>Businesses that are clearly battling to pay rent</li>
+    <li>Owners who don't use WhatsApp at all</li>
+    <li>Anyone you have to talk into a problem they don't have</li>
+   </ul>
+   <h3 style="margin-top:24px">Where to find them</h3>
+   <ul class="yes">
+    <li>Google Maps: search "plumber Bellville" or "salon Mitchells Plain" and look for listings with under 15 reviews or no website</li>
+    <li>Walk the shops in your area, industrial parks and strip malls, mid-morning or after 14:00</li>
+    <li>Builders' merchants and parts counters early in the morning, where tradespeople queue</li>
+    <li>Local Facebook community groups where people ask for recommendations</li>
+    <li>People you already know: your own plumber, hairdresser and mechanic</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="visit"><div class="in">
+ <h2>A visit takes 10 minutes. Your goal is a booked chat, not a hard sell.</h2>
+ <p>You don't need to know how the tech works. You need to show the owner the problem on their own phone, then book them a 20-minute call or visit with Dean. If they're ready to sign on the spot, use the order form.</p>
+ <ol class="visit">
+  <li><span class="t">1 · Open</span><p>Say who you are and ask one question about their busiest time. Ask, "Is now OK, or should I come back?" Respect a no.</p></li>
+  <li><span class="t">2 · Free check-up</span><p>Do the 3-minute lead check-up with them on their phone: (a) Google their business name and suburb: what shows up? (b) Count their Google reviews. (c) Ask, "If I WhatsApp you now, when would I hear back?" Write the answers on the visit sheet.</p></li>
+  <li><span class="t">3 · Pitch</span><p>Give the 2-minute pitch below, using what you just found. Point to the package that fits. Leave the brochure.</p></li>
+  <li><span class="t">4 · Book</span><p>Ask for a time, not for permission: "Dean can do 20 minutes on Tuesday or Thursday. Which suits you?" Get their OK to share their name and number with MAI Studio and tick the consent box.</p></li>
+  <li><span class="t">5 · Register</span><p>Within 24 hours, send Dean a photo of the visit sheet on WhatsApp. That registers the lead in your name. No photo, no registration.</p></li>
+ </ol>
+</div></section>
+
+<section class="band" id="scripts"><div class="in">
+ <h2>Say it like this</h2>
+ <p>Use your own words once you're comfortable. Keep the order. Tap Copy to paste a message into WhatsApp.</p>
+ <div id="scr"></div>
+</div></section>
+
+<section class="band alt" id="objections"><div class="in">
+ <h2>When they push back, agree first, then answer</h2>
+ <div id="obj"></div>
+</div></section>
+
+<section class="band" id="rules"><div class="in">
+ <h2>The rules that keep you, the client and us out of trouble</h2>
+ <div class="grid2">
+  <div>
+   <h3>Always</h3>
+   <ul class="yes">
+    <li>Say clearly that you are an independent agent for MAI Studio</li>
+    <li>Get the owner's OK before you pass their details on, and tick the consent box on the visit sheet</li>
+    <li>Tell them they can cancel within 5 business days of signing, with a full refund of the deposit</li>
+    <li>Quote only the prices on the price sheet</li>
+    <li>Keep visit sheets safe and hand them to Dean. Don't keep client details on your phone afterwards</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Never</h3>
+   <ul class="no">
+    <li>Promise results, like "you'll get 20 more jobs a month"</li>
+    <li>Give discounts, free months or extras</li>
+    <li>Take cash, bank details, ID numbers or passwords</li>
+    <li>Send cold WhatsApps, SMSes or emails to people who haven't said yes to hearing from us. Call or visit first</li>
+    <li>Say we are Google, Meta or WhatsApp, or that we are "partners" of anyone</li>
+    <li>Make up reviews, client names or results</li>
+   </ul>
+  </div>
+ </div>
+ <h3 style="margin-top:32px">Why these rules exist</h3>
+ <table class="stack">
+  <thead><tr><th>Law</th><th>What it means for you</th></tr></thead>
+  <tbody>
+   <tr><td>POPIA, section 69</td><td>Electronic direct marketing (WhatsApp, SMS, email) needs the person's consent first. A phone call or walk-in is fine; message them only once they say yes.</td></tr>
+   <tr><td>Consumer Protection Act, section 16</td><td>A sale that starts with a rep's visit can be cancelled within 5 business days. That's why your R500 is only earned after that period.</td></tr>
+   <tr><td>Consumer Protection Act, section 41</td><td>No false or misleading claims. Stick to what's in this guide and the brochure.</td></tr>
+   <tr><td>Independent contractor</td><td>You choose your own hours and area and can do other work. You declare your commission to SARS yourself.</td></tr>
+  </tbody>
+ </table>
+</div></section>
+
+<section class="band alt" id="videos"><div class="in">
+ <h2>Three short videos to record on a phone</h2>
+ <p>Film upright, in good light, with the phone on something steady. Keep each one short. Send to reps on WhatsApp and post the client video on WhatsApp Status and Facebook.</p>
+ <div id="vid"></div>
+</div></section>
+
+<section class="band" id="kit"><div class="in">
+ <h2>What to carry on every visit</h2>
+ <div class="kit">
+  <div><h3>Client brochure</h3><p class="small">Two pages: the problem, how it works, the packages and prices. Leave one with every owner.</p></div>
+  <div><h3>Visit sheets</h3><p class="small">One per business: details, consent, check-up results and next step. Photo it to Dean within 24 hours.</p></div>
+  <div><h3>Pocket cheat-sheet</h3><p class="small">Opener, check-up, pitch, closing question and top objections on one page.</p></div>
+  <div><h3>Rep rules summary</h3><p class="small">Your pay, when you're paid, lead ownership and the dos and don'ts.</p></div>
+ </div>
+ <p class="small" style="margin-top:20px">Also bring: a charged phone with data, a pen, and your rep code written on every brochure you hand out.</p>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+ <p><b>Questions or a client ready to sign?</b> WhatsApp Dean on ______________ . Your rep code: ________ .</p>
+ <p class="small" style="color:#bcd3ee">MAI Studio is a done-for-you service. This guide summarises the agent agreement and does not replace it.</p>
+</div></footer>
+
+<script>
+{
+const scripts=[
+ {t:"Walk-in opener",s:"Hi, I'm [your name]. I work with MAI Studio, we help businesses like yours stop missing customers on WhatsApp.\nQuick question: when you're busy on a job, who answers new customers?\n[Let them answer.]\nCan I show you something on your phone? It takes three minutes and it's free."},
+ {t:"Phone opener",s:"Hi, is that the owner? My name is [your name], I'm an independent agent for MAI Studio.\nWe set up systems that answer new customer messages for you in seconds, even while you're on a job.\nDo you ever lose work because you couldn't reply fast enough?\n[If yes:] Could I pop in for 10 minutes this week, or book you a short call with Dean? Tuesday or Thursday?"},
+ {t:"The 2-minute pitch",s:"You told me you're usually on a job when customers message. Most people who don't get a reply in the first hour just message the next business on Google.\nWe set up three things for you. One: every enquiry gets a friendly reply in seconds, in your voice, asking for the right details. Two: you get an alert on your phone with everything you need to quote. Three: we follow up your quotes and ask happy customers for a Google review, automatically.\nYou don't learn any tech. We build it in about a week and look after it every month. It starts at R2 950 once-off and R399 a month, and you can cancel the monthly with 30 days' notice.\nDean can walk you through it in 20 minutes. Tuesday or Thursday?"},
+ {t:"WhatsApp after the visit (only once they said yes)",s:"Hi [name], it's [your name] from MAI Studio. Thanks for your time today.\nAs promised, Dean will call you on [day] at [time] for 20 minutes to show you how the auto-reply and follow-ups would work for [business].\nIf that time doesn't suit, just reply here with a better one."},
+ {t:"WhatsApp follow-up, 3 days later",s:"Hi [name], [your name] from MAI Studio again. Just checking you got the brochure and whether you'd still like that 20-minute chat with Dean. No pressure, a simple yes or no is perfect."}
+];
+const objections=[
+ ["\"I get all my work from word of mouth.\"","That's the best kind of work. Word of mouth still ends in a WhatsApp or a Google search, though. This makes sure those referrals get a quick, professional reply and leave you a review, so the word of mouth keeps growing."],
+ ["\"It's too expensive.\"","Fair. What's one job worth to you on average? If the system catches one extra job a month that you'd have missed, it has paid the monthly. Start with Never Miss a Lead and move up later if it works for you."],
+ ["\"I'm not good with tech.\"","You don't have to be. We build it, test it and look after it. You keep using WhatsApp the way you do now. If something breaks, you WhatsApp us and we fix it."],
+ ["\"I already have a website / Facebook page.\"","Great, that's a head start. The question is what happens after someone finds you there. If they message and you're busy, does anyone reply? We plug into what you have and make sure every enquiry is answered and followed up."],
+ ["\"My nephew can do this for me.\"","He might well be able to build it. The difference is we keep it running every month: when a tool changes or something stops working, it's our problem, not a family favour."],
+ ["\"Will a robot be talking to my customers?\"","Only for the first hello, and it's written in your words, which you approve before it goes live. It thanks them, asks for the details you need, and tells them when you'll be in touch. The real conversation is still with you."],
+ ["\"Just send me some info.\"","Happy to, here's the brochure. Most people find it quicker to see it working on their own business. Can I book 20 minutes with Dean, and if it's not for you, no hard feelings?"],
+ ["\"What's the monthly fee for? Can I cancel?\"","It pays for hosting, your domain, the tools that send the messages, fixes and small changes. There's no long contract: give 30 days' notice and you keep your domain and Google profile."]
+];
+const videos=[
+ {t:"Video 1 · Rep welcome, 60 seconds (Dean, for new reps)",s:"Hi, I'm Dean, and thanks for joining MAI Studio.\nHere's the whole job in one minute. Small business owners lose customers because they can't answer WhatsApp while they're working. We build them a system that replies in seconds, follows up quotes and asks for reviews.\nYour job is to find those owners, show them the problem on their own phone, and book them a 20-minute chat with me.\nYou earn R500 for every new client, and R100 every month for as long as they keep their hosting. Sign four a month and in a year that adds up.\nRead the guide, carry the brochure and visit sheets, and send me a photo of every visit sheet within 24 hours. Let's go."},
+ {t:"Video 2 · For clients, 45 seconds (Dean, sent to interested owners)",s:"If you run a small business, you know this: you're busy on a job, a new customer WhatsApps you, and by the time you reply, they've booked someone else.\nAt MAI Studio, we fix that. Every enquiry gets a friendly reply in seconds, in your words. You get an alert with everything you need to quote. Your quotes are followed up, and happy customers are asked for a Google review, all automatically.\nYou don't learn any tech. We build it in about a week and look after it every month.\nWant to see it working for your business? Reply to this message and we'll book a 20-minute chat."},
+ {t:"Video 3 · WhatsApp Status clip, 20 seconds (screen recording)",s:"[Record your phone screen. Send a test message to a demo business number and show the instant reply arriving.]\nOn-screen text: 21:47. Customer asks for a quote.\nOn-screen text: 8 seconds later. Reply sent, details collected, owner alerted.\nOn-screen text: Never miss a customer again. Message me to see it for your business."}
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const block=(x,i,p)=>`<article class="sc"><header><h3>${esc(x.t)}</h3><button type="button" data-c="${p}${i}">Copy</button></header><blockquote id="${p}${i}">${esc(x.s)}</blockquote></article>`;
+document.getElementById('scr').innerHTML=scripts.map((x,i)=>block(x,i,'s')).join('');
+document.getElementById('vid').innerHTML=videos.map((x,i)=>block(x,i,'v')).join('');
+document.getElementById('obj').innerHTML=objections.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-c]');if(!b)return;
+ try{await navigator.clipboard.writeText(document.getElementById(b.dataset.c).textContent);b.textContent='Copied';b.classList.add('ok')}
+ catch{b.textContent='Select and copy'}
+ setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1800);
+});
+const R=v=>'R'+Math.round(v).toLocaleString('en-ZA').replace(/,/g,' ');
+const num=(id,lo,hi)=>Math.min(hi,Math.max(lo,Number(document.getElementById(id).value)||0));
+function calc(){
+ const n=num('n',0,100),m=Math.round(num('m',1,36)),c=num('c',0,50)/100;
+ let active=0,tot=0,rows=[],max=1;
+ for(let k=1;k<=m;k++){
+  const up=n*500,trail=active*100;
+  rows.push({k,up,trail});tot+=up+trail;max=Math.max(max,up+trail);
+  active=active*(1-c)+n;
+ }
+ const L=rows[rows.length-1];
+ document.getElementById('last').textContent=R(L.up+L.trail);
+ document.getElementById('tot').textContent=R(tot);
+ document.getElementById('bars').innerHTML=rows.map(r=>{const t=r.up+r.trail,w=t/max*100,u=t?r.up/t*100:0;return `<div class="bar"><span>M${r.k}</span><span><i style="width:${w}%;--u:${u}%"></i></span><span>${R(t)}</span></div>`}).join('');
+}
+['n','m','c'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+calc();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
