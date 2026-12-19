@@ -507,7 +507,16 @@ export const LOOKS = [
 ] as const;
 export type LookKey = (typeof LOOKS)[number]["key"];
 export type LookChoice = LookKey | "matched";
-export const LOOK_COOKIE = "pl_look";
+/** Remembers the review pick across business pages. Not httpOnly: the page
+ * writes it in the browser, so switching never depends on a redirect. (The
+ * first version used an httpOnly "pl_look" cookie, which is now ignored.) */
+export const LOOK_COOKIE = "pl_review_look";
+export const LOOK_COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
+
+/** A review bar link: the business page itself with ?look=, so one tap is one page load. */
+export function lookHref(slug: string, choice: LookChoice): string {
+  return `${localPath(`b/${slug}`)}?look=${choice}`;
+}
 
 export function parseLookChoice(value?: string | null): LookChoice {
   return LOOKS.some((l) => l.key === value) ? (value as LookKey) : "matched";

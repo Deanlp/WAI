@@ -1,16 +1,20 @@
-import { NextResponse, type NextRequest } from "next/server";
-import { LOCAL, LOOK_COOKIE, parseLookChoice, safeBackPath } from "@/lib/local";
+import { type NextRequest } from "next/server";
+import { LOCAL, LOOK_COOKIE, LOOK_COOKIE_MAX_AGE, parseLookChoice, safeBackPath } from "@/lib/local";
 
-/** The review bar's links land here: keep the chosen look in a cookie, then go back. */
+/**
+ * Older review bar links land here. Keep the pick and go back with ?look= on a
+ * relative address, so the redirect can never switch host or lose the cookie.
+ */
 export function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
   const choice = parseLookChoice(params.get("set"));
-  const res = NextResponse.redirect(new URL(safeBackPath(params.get("back")), request.url), 303);
-  res.cookies.set(LOOK_COOKIE, choice, {
-    path: LOCAL.basePath || "/",
-    maxAge: 60 * 60 * 24 * 30,
-    sameSite: "lax",
-    httpOnly: true,
+  const back = safeBackPath(params.get("back")).split("?")[0];
+  return new Response(null, {
+    status: 303,
+    headers: {
+      Location: `${back}?look=${choice}`,
+      "Cache-Control": "no-store",
+      "Set-Cookie": `${LOOK_COOKIE}=${choice}; Path=${LOCAL.basePath || "/"}; Max-Age=${LOOK_COOKIE_MAX_AGE}; SameSite=Lax`,
+    },
   });
-  return res;
 }

@@ -217,3 +217,10 @@ test("booking days skip closed days; nearby listings never include the business 
     assert.ok(near.length <= 2);
   }
 });
+
+test("review bar links open the business page with ?look=, no redirect needed", async () => {
+  const { lookHref, LOOK_COOKIE } = await import("../lib/local.ts");
+  assert.equal(lookHref("happy-appliances", "menu"), "/local/b/happy-appliances?look=menu");
+  assert.equal(lookHref("crumb-and-co", "matched"), "/local/b/crumb-and-co?look=matched");
+  assert.notEqual(LOOK_COOKIE, "pl_look");
+});
