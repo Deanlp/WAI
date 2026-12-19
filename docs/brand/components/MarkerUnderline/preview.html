@@ -1,0 +1,6 @@
+<!-- @dsCard group="Brand" height=150 subtitle="The personal touch: one phrase per headline" -->
+<div class="wai" style="padding:24px;background:var(--surface)">
+  <h2 style="margin:0;font:700 34px/1.1 var(--font-display);letter-spacing:-0.02em">Your first <span class="wai-mark">lead system<span data-anim="wai-mark-anim"><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 6, 120 4, 197 10"/></svg></span></span> in under an hour</h2>
+  <div style="text-align:right;margin-top:10px"><button type="button" class="wai-btn wai-btn--ghost wai-btn--sm" id="replay">Replay motion</button></div>
+</div>
+<script>(function(){var b=document.getElementById("replay");var mq=matchMedia("(prefers-reduced-motion: reduce)");b.addEventListener("click",function(){if(mq.matches)return;var p=document.querySelector(".wai-mark path");p.style.animation="none";void p.getBoundingClientRect();p.style.animation="";});})();</script>
