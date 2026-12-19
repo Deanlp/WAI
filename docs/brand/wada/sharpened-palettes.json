@@ -1,0 +1,50 @@
+{
+ "2": {
+  "Ink": "#012137",
+  "Action": "#38688c",
+  "Spark": "#ffa83d",
+  "Paper": "#fef5ec"
+ },
+ "151": {
+  "Ink": "#012333",
+  "Action": "#016c96",
+  "Spark": "#ffa83d",
+  "Paper": "#fbf7e7"
+ },
+ "141": {
+  "Ink": "#012137",
+  "Action": "#f87000",
+  "Spark": "#a8d847",
+  "Paper": "#f3faea"
+ },
+ "166": {
+  "Ink": "#022522",
+  "Action": "#ff775b",
+  "Spark": "#ffe690",
+  "Paper": "#fcf7e7"
+ },
+ "232": {
+  "Ink": "#04194e",
+  "Action": "#ba012e",
+  "Spark": "#fcae64",
+  "Paper": "#fff5ec"
+ },
+ "211": {
+  "Ink": "#04194e",
+  "Action": "#ff863d",
+  "Spark": "#cac259",
+  "Paper": "#fef5f0"
+ },
+ "168": {
+  "Ink": "#012333",
+  "Action": "#964362",
+  "Spark": "#faed03",
+  "Paper": "#f8f8e7"
+ },
+ "149": {
+  "Ink": "#022522",
+  "Action": "#f87000",
+  "Spark": "#e2b90e",
+  "Paper": "#fcf7e7"
+ }
+}
