@@ -32,14 +32,14 @@ export default async function KitPage({ params }: { params: Promise<{ slug: stri
     <div className="container max-w-3xl py-10 sm:py-14">
       <Breadcrumb items={[{ label: "Business kits", href: "/kits" }, { label: kit.title }]} />
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <h1 className="text-3xl font-medium tracking-[-0.01em] sm:text-4xl">{kit.title}</h1>
+        <h1 className="text-3xl font-bold tracking-[-0.01em] sm:text-4xl">{kit.title}</h1>
         {!kit.on_sale && <Badge variant="outline">Coming soon</Badge>}
       </div>
       <p className="mt-3 text-lg text-muted-foreground">{kit.tagline}</p>
       <p className="mt-2 text-muted-foreground">{kit.forWho}</p>
 
       <section aria-labelledby="inside-h" className="mt-10">
-        <h2 id="inside-h" className="text-2xl font-medium tracking-[-0.01em]">
+        <h2 id="inside-h" className="text-2xl font-bold tracking-[-0.01em]">
           What&apos;s inside
         </h2>
         <ul className="mt-5 space-y-3">
@@ -98,7 +98,7 @@ export default async function KitPage({ params }: { params: Promise<{ slug: stri
       <p className="mt-8 text-sm text-muted-foreground">
         Want it set up for you?{" "}
         <Link href={`/studio/book-a-call?need=${kit.setupNeed}`} className="underline">
-          Book a call with Future Forward Studio
+          Book a call with withAI Studio
         </Link>
         .
       </p>

@@ -1,0 +1,13 @@
+<!-- @dsCard group="Brand" height=260 subtitle="Wordmark lockups and the signature slide-in" -->
+<div class="wai" style="display:grid;gap:16px;padding:20px;background:var(--surface)">
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:stretch">
+    <div style="flex:1 1 200px;display:grid;place-items:center;padding:28px;border:1px solid var(--border);border-radius:var(--radius-lg)"><span class="wai-logo wai-logo--animate" data-anim="wai-logo--animate" style="font-size:40px">with<span class="wai-logo__ai">AI</span></span></div>
+    <div class="wai-night" style="flex:1 1 200px;display:grid;place-items:center;padding:28px;border-radius:var(--radius-lg)"><span class="wai-logo wai-logo--night wai-logo--animate" data-anim="wai-logo--animate" style="font-size:40px">with<span class="wai-logo__ai">AI</span></span></div>
+    <div style="flex:0 1 220px;display:flex;gap:16px;align-items:center;justify-content:center;padding:20px;border:1px solid var(--border);border-radius:var(--radius-lg)">
+      <span class="wai-logo wai-logo--mono" style="font-size:24px">with<span class="wai-logo__ai">AI</span></span>
+      <span class="wai-appicon" aria-label="withAI app icon">AI</span>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--ink-muted)"><span>Primary · Hero on night · Single colour + app icon</span><button type="button" class="wai-btn wai-btn--ghost wai-btn--sm" id="replay">Replay motion</button></div>
+</div>
+<script>(function(){var b=document.getElementById("replay");if(!b)return;var mq=matchMedia("(prefers-reduced-motion: reduce)");b.addEventListener("click",function(){if(mq.matches)return;document.querySelectorAll("[data-anim]").forEach(function(el){var c=el.getAttribute("data-anim");el.classList.remove(c);void el.offsetWidth;el.classList.add(c);});});})();</script>

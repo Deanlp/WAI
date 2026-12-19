@@ -52,7 +52,7 @@ export default async function CoursesPage() {
   return (
     <div className="container py-10 sm:py-14">
       <header className="max-w-2xl">
-        <h1 className="text-3xl font-medium tracking-[-0.01em] sm:text-4xl">Find the course for the problem you have today</h1>
+        <h1 className="text-3xl font-bold tracking-[-0.01em] sm:text-4xl">Find the course for the problem you have today</h1>
         <p className="mt-3 text-lg text-muted-foreground">
           Every course ends with something working on your phone, not just notes. Pick the problem that&apos;s costing you
           the most and start there. Once-off prices in rand, no subscriptions.

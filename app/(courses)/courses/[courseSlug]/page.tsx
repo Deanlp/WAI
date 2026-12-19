@@ -77,7 +77,7 @@ export default async function CourseOverviewPage({ params }: Props) {
               {course.is_free ? <Badge variant="free">Free course</Badge> : <Badge variant="secondary">{formatZAR(course.price_zar)} once-off</Badge>}
               {access && !course.is_free && <Badge variant="success">Enrolled</Badge>}
             </div>
-            <h1 className="mt-3 text-3xl font-medium tracking-[-0.01em] sm:text-4xl">{course.title}</h1>
+            <h1 className="mt-3 text-3xl font-bold tracking-[-0.01em] sm:text-4xl">{course.title}</h1>
             {course.subtitle && <p className="mt-1 text-lg font-medium text-primary">{course.subtitle}</p>}
             <p className="mt-3 text-lg text-muted-foreground">{course.description}</p>
             {bestFor && (
@@ -109,7 +109,7 @@ export default async function CourseOverviewPage({ params }: Props) {
           {course.overview_html && <LessonContent html={course.overview_html} />}
 
           <section aria-labelledby="syllabus-heading">
-            <h2 id="syllabus-heading" className="text-2xl font-medium">
+            <h2 id="syllabus-heading" className="text-2xl font-bold">
               What&apos;s inside
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">

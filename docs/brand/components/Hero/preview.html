@@ -1,0 +1,14 @@
+<!-- @dsCard group="Layout" height=520 subtitle="Night band, signature motion, photo with lemon offset" -->
+<div class="wai on-night" style="padding:16px;background:var(--surface)">
+  <section class="wai-night wai-hero">
+    <div class="wai-reveal" data-anim="wai-reveal">
+      <span class="wai-logo wai-logo--night wai-logo--animate" data-anim="wai-logo--animate" style="font-size:26px">with<span class="wai-logo__ai">AI</span></span>
+      <h1 style="margin-top:28px">Stop losing <span class="wai-mark">leads<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 6, 120 4, 197 10"/></svg></span> in your WhatsApp DMs.</h1>
+      <p>Use free AI and simple automation to capture every enquiry. Plain language, on your phone, at your own pace.</p>
+      <div class="wai-hero__ctas"><a class="wai-btn wai-btn--spark wai-btn--lg" href="#">Get 1 lead this week – free <svg class="nudge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="wai-btn wai-btn--night-outline wai-btn--lg" href="#">See all courses</a></div>
+    </div>
+    <div class="wai-hero__photo"><div>Photo: a real SA owner at work, phone in hand (consent on file)</div></div>
+  </section>
+  <div style="text-align:right;margin-top:8px"><button type="button" class="wai-btn wai-btn--ghost wai-btn--sm" id="replay">Replay motion</button></div>
+</div>
+<script>(function(){var b=document.getElementById("replay");var mq=matchMedia("(prefers-reduced-motion: reduce)");b.addEventListener("click",function(){if(mq.matches)return;document.querySelectorAll("[data-anim]").forEach(function(el){var c=el.getAttribute("data-anim");el.classList.remove(c);void el.offsetWidth;el.classList.add(c);});var p=document.querySelector(".wai-mark path");p.style.animation="none";void p.getBoundingClientRect();p.style.animation="";});})();</script>

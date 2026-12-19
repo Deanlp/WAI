@@ -4,8 +4,20 @@ import { Button } from "@/components/ui/button";
 import { bookACallHref, type StudioNeed } from "@/lib/studio";
 
 export const h1Class =
-  "mt-4 max-w-3xl text-[36px] font-medium leading-[1.08] tracking-[-0.02em] sm:text-5xl sm:tracking-[-0.03em] lg:text-[56px]";
-export const h2Class = "text-[26px] font-medium leading-tight tracking-[-0.01em] sm:text-[32px]";
+  "mt-4 max-w-3xl font-display text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[52px] lg:text-[60px]";
+export const h2Class = "font-display text-[28px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[36px]";
+
+/** The hand-drawn underline (lemon on ink, side accent on paper) under one phrase per headline (draws once). */
+export function Mark({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="wai-mark">
+      {children}
+      <svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M3 14 C 50 6, 120 4, 197 10" />
+      </svg>
+    </span>
+  );
+}
 
 /** Page intro used on every Studio page. */
 export function StudioHero({
@@ -22,15 +34,23 @@ export function StudioHero({
   ctaLabel?: string;
 }) {
   return (
-    <section className="container pb-12 pt-12 sm:pb-16 sm:pt-16">
-      <p className="text-sm text-muted-foreground">{eyebrow}</p>
-      <h1 className={h1Class}>{title}</h1>
-      {children && <div className="mt-6 max-w-[38rem] space-y-4 text-lg leading-relaxed text-muted-foreground">{children}</div>}
-      <Button asChild size="lg" className="mt-8 w-full sm:w-auto">
-        <Link href={bookACallHref(need)}>
-          {ctaLabel} <ArrowRight aria-hidden="true" />
-        </Link>
-      </Button>
+    <section className="bg-night text-night-foreground" aria-label={eyebrow}>
+      <div className="container pb-14 pt-12 sm:pb-20 sm:pt-16">
+        <h1 className={`${h1Class} mt-0 text-night-foreground wai-rise`}>{title}</h1>
+        {children && (
+          <div
+            className="wai-rise mt-6 max-w-[38rem] space-y-4 text-lg leading-relaxed text-night-muted [&_.text-foreground]:text-night-foreground [&_a]:text-night-foreground"
+            style={{ "--i": 1 } as React.CSSProperties}
+          >
+            {children}
+          </div>
+        )}
+        <Button asChild size="lg" variant="spark" className="wai-rise mt-8 w-full sm:w-auto" style={{ "--i": 2 } as React.CSSProperties}>
+          <Link href={bookACallHref(need)}>
+            {ctaLabel} <ArrowRight className="wai-nudge" aria-hidden="true" />
+          </Link>
+        </Button>
+      </div>
     </section>
   );
 }
@@ -48,15 +68,15 @@ export function StudioCta({
   ctaLabel?: string;
 }) {
   return (
-    <section className="border-t bg-secondary/50" aria-labelledby="studio-cta-heading">
-      <div className="container py-16 text-center sm:py-20">
-        <h2 id="studio-cta-heading" className={h2Class}>
+    <section className="bg-night text-night-foreground" aria-labelledby="studio-cta-heading">
+      <div className="container py-16 text-center sm:py-24">
+        <h2 id="studio-cta-heading" className={`${h2Class} text-night-foreground`}>
           {title}
         </h2>
-        <p className="mx-auto mt-4 max-w-xl text-muted-foreground">{text}</p>
-        <Button asChild size="lg" className="mt-8 w-full sm:w-auto">
+        <p className="mx-auto mt-4 max-w-xl text-night-muted">{text}</p>
+        <Button asChild size="lg" variant="spark" className="mt-8 w-full sm:w-auto">
           <Link href={bookACallHref(need)}>
-            {ctaLabel} <ArrowRight aria-hidden="true" />
+            {ctaLabel} <ArrowRight className="wai-nudge" aria-hidden="true" />
           </Link>
         </Button>
       </div>

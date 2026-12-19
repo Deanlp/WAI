@@ -126,7 +126,8 @@ export default function HowWeWorkPage() {
               </li>
             </ul>
             <p>
-              All prices are in rand. You pay by card or Instant EFT through Payfast, using a payment link I send you on
+              All prices are in rand. A &ldquo;from&rdquo; price is for the simplest version of the job; your written quote
+              gives the exact price before any work starts. You pay by card or Instant EFT through Payfast, using a payment link I send you on
               WhatsApp or email.
             </p>
           </div>

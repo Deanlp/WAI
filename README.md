@@ -1,8 +1,14 @@
-# MAI Academy
+# withAI
 
-A mobile-first, text-first and data-friendly AI learning platform for South African small business owners. Built with Next.js 15 (App Router), Supabase (Auth, Postgres with RLS, Storage) and Payfast hosted checkout, and deployed to **Cloudflare Workers** via [OpenNext](https://opennext.js.org/cloudflare).
+The website for withAI, which builds websites, enquiry systems and automations for small South African service businesses (**withAI Studio**, `/studio`, the main business) and teaches owners who'd rather do it themselves (**withAI Skills**, `/`: mobile-first, text-first and data-friendly courses, workshops and Setup Days). Brand rules: [`docs/brand/BRAND-GUIDE.md`](docs/brand/BRAND-GUIDE.md); names and colours: `lib/brand.ts`; marketing context: `.agents/product-marketing.md`.
+
+> **Old names in technical places.** The project was called MAI Academy. The Cloudflare Worker is still named `mai-academy` (`wrangler.jsonc`) and order IDs still start with `MAI-` (a database check enforces it). Both are left as they are on purpose: renaming the Worker creates a new one, and changing the prefix needs a migration.
+
+The app is built with Next.js 15 (App Router), Supabase (Auth, Postgres with RLS, Storage) and Payfast hosted checkout, and deployed to **Cloudflare Workers** via [OpenNext](https://opennext.js.org/cloudflare).
 
 > **Why Next.js 15, not 14?** The Cloudflare adapter (`@opennextjs/cloudflare`) only supports Next.js ≥ 15.5. The older `next-on-pages` adapter that supported 14 is deprecated, and it forces the Edge runtime, which breaks the Payfast MD5 signature code.
+
+withAI Skills courses (seeded by `supabase/seed.sql`):
 
 | Course | Slug | Price | Lessons |
 |---|---|---|---|

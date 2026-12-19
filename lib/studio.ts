@@ -1,20 +1,23 @@
 /**
  * Studio offer settings: "from" prices and the enquiry form options.
  *
- * ⚠️ Prices are an open decision (Dean). Leave a value null and the page shows
- * "Quoted after a short call". Fill in a number (rand, incl. VAT if
- * registered) and it shows "From R…". Only show a "from" price you will honour
- * for the simplest version of the job (CPA s23 and s41: no misleading prices).
+ * "From" prices set by Dean on 19 Dec 2026. withAI is not VAT registered, so
+ * these are the full price. If it registers for VAT, the shown price must
+ * include VAT (CPA s23). Set a value to null and the page shows "Quoted after
+ * a short call". Each "from" price must be honoured for the simplest version
+ * of the job, as described on its page (CPA s23 and s41: no misleading prices):
+ * website = one-page site on the client's own .co.za with an enquiry form;
+ * automation = one automation, e.g. enquiry to spreadsheet with a WhatsApp alert.
  */
 // No relative imports here: tests/studio.test.ts imports this file directly.
 // Same output as formatRand in lib/events.ts.
 const rand = (amount: number) => `R${amount.toLocaleString("en-ZA").replace(/,/g, " ")}`;
 
 export const studioPricing = {
-  /** [placeholder] Website build, from. e.g. 4500 */
-  websiteFromZar: null as number | null,
-  /** [placeholder] Automation build, from. e.g. 2500 */
-  automationFromZar: null as number | null,
+  /** Website build, from: a one-page site with an enquiry form. Website care (R449/month) is extra. */
+  websiteFromZar: 4500 as number | null,
+  /** Automation build, from: one automation, set up and handed over. */
+  automationFromZar: 2500 as number | null,
 };
 
 export function fromPriceLabel(amount: number | null | undefined) {

@@ -49,7 +49,8 @@ export default function AutomationPage() {
           I connect the tools you already use, so the details are entered once and the next step happens on its own.
         </p>
         <p className="text-base">
-          <strong className="text-foreground">{fromPriceLabel(studioPricing.automationFromZar)}.</strong>
+          <strong className="text-foreground">{fromPriceLabel(studioPricing.automationFromZar)}</strong>
+          {studioPricing.automationFromZar ? " for one automation, set up and handed over. I'll confirm the exact price in a written quote after a short call." : "."}
         </p>
       </StudioHero>
 
