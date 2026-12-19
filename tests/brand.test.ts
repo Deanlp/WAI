@@ -50,18 +50,20 @@ test("globals.css accents match lib/brand.ts", () => {
 test("text contrast is at least 4.5:1", () => {
   const n = brand.neutrals;
   const pairs: [string, string, string][] = [
-    ["#FFFFFF", brand.skills.accent, "white on navy"],
-    ["#FFFFFF", brand.studio.accent, "white on chocolate"],
-    [brand.skills.accent, n.page, "navy on page"],
-    [brand.studio.accent, n.page, "chocolate on page"],
-    [brand.skills.accent, n.card, "navy on card"],
-    [brand.studio.accent, n.card, "chocolate on card"],
+    ["#FFFFFF", brand.skills.accent, "white on withAI Blue"],
+    ["#FFFFFF", brand.studio.accent, "white on night"],
+    [brand.spark, brand.studio.accent, "marigold on night"],
+    [n.ink, brand.spark, "ink on marigold button"],
+    [brand.skills.accent, n.page, "blue on page"],
+    [brand.studio.accent, n.page, "night on page"],
+    [brand.skills.accent, n.card, "blue on card"],
+    [brand.studio.accent, n.card, "night on card"],
     [n.ink, n.page, "ink on page"],
     [n.muted, n.page, "muted on page"],
     [n.muted, n.raised, "muted on raised"],
     [n.subtle, n.page, "subtle on page"],
     [n.subtle, n.raised, "subtle on raised"],
-    ["#FFFFFF", n.ink, "switcher bar text"],
+    ["#FFFFFF", brand.studio.accent, "switcher bar text"],
   ];
   for (const [fg, bg, label] of pairs) {
     assert.ok(contrast(fg, bg) >= 4.5, `${label}: ${contrast(fg, bg).toFixed(2)}:1`);

@@ -137,7 +137,7 @@ export default function AiReceptionistPage() {
           <div className="flex max-w-3xl items-start gap-3 rounded-xl border bg-card p-6">
             <Smartphone className="mt-0.5 h-5 w-5 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
             <div>
-              <h2 id="whatsapp-heading" className="text-lg font-medium">
+              <h2 id="whatsapp-heading" className="text-lg font-bold">
                 Also coming: WhatsApp receptionist
               </h2>
               <p className="mt-1 text-muted-foreground">We&apos;re piloting a WhatsApp version first.</p>

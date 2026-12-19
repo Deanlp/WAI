@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, Bot, Code2, FileText, Globe, Megaphone, Smartphone } from "lucide-react";
+import { ArrowRight, Bot, Check, Code2, FileText, Globe, Megaphone, Smartphone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { StudioCta, h1Class, h2Class } from "@/components/studio/sections";
+import { Mark, StudioCta, h1Class, h2Class } from "@/components/studio/sections";
 import { bookACallHref } from "@/lib/studio";
 
 const services = [
@@ -68,31 +68,71 @@ const steps = [
   },
 ];
 
+/** What gets built for a typical service business: the hero's focal sequence ticks these off in order. */
+const buildList = [
+  { title: "Website on your own .co.za", text: "With an enquiry form that lands on your phone" },
+  { title: "Every enquiry saved", text: "Name, number and the job, in one list" },
+  { title: "Quote follow-ups", text: "A friendly nudge if a quote goes quiet" },
+  { title: "Invoice reminders", text: "Sent for you, so you don't have to chase" },
+];
+
 export default function StudioHomePage() {
   return (
     <>
-      <section className="container pb-16 pt-12 sm:pt-16">
-        <p className="text-sm text-muted-foreground">For small service businesses in South Africa</p>
-        <h1 className={h1Class}>We build the website and the automations, so you can get on with the work.</h1>
-        <div className="mt-6 max-w-[38rem] space-y-4 text-lg leading-relaxed text-muted-foreground">
-          <p>
-            I run an appliance repair business in Cape Town. Customers used to message me while I was halfway through a
-            repair, and by the time I answered they&apos;d found someone else.
-          </p>
-          <p>
-            So I built a website and some simple automations for my own business first. Now I build the same kind of thing
-            for other small businesses.
-          </p>
-        </div>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Button asChild size="lg">
-            <Link href={bookACallHref()}>
-              Book a free 20-minute call <ArrowRight aria-hidden="true" />
-            </Link>
-          </Button>
-          <Button asChild size="lg" variant="outline">
-            <Link href="/studio/work">See what I built for my business</Link>
-          </Button>
+      <section className="overflow-hidden bg-night text-night-foreground">
+        <div className="container grid items-center gap-12 pb-16 pt-12 sm:pb-24 sm:pt-16 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+          <div>
+            <h1 className={`${h1Class} mt-0 text-night-foreground wai-rise`}>
+              We build the website and the automations, so you can <Mark>get on</Mark> with the work.
+            </h1>
+            <div className="wai-rise mt-6 max-w-[38rem] space-y-4 text-lg leading-relaxed text-night-muted" style={{ "--i": 1 } as React.CSSProperties}>
+              <p>
+                I run an appliance repair business in Cape Town. Customers used to message me while I was halfway through a
+                repair, and by the time I answered they&apos;d found someone else.
+              </p>
+              <p>
+                So I built a website and some simple automations for my own business first. Now I build the same kind of thing
+                for other small businesses.
+              </p>
+            </div>
+            <div className="wai-rise mt-8 flex flex-col gap-3 sm:flex-row" style={{ "--i": 2 } as React.CSSProperties}>
+              <Button asChild size="lg" variant="spark">
+                <Link href={bookACallHref()}>
+                  Book a free 20-minute call <ArrowRight className="wai-nudge" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="night-outline">
+                <Link href="/studio/work">See what I built for my business</Link>
+              </Button>
+            </div>
+            <p className="wai-rise mt-6 text-sm text-night-muted" style={{ "--i": 3 } as React.CSSProperties}>
+              For small service businesses in South Africa.
+            </p>
+          </div>
+
+          {/* Focal moment: the system gets built, one piece at a time. Static list for screen readers. */}
+          <div className="relative">
+            <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl bg-spark sm:translate-x-4 sm:translate-y-4" />
+            <div className="relative rounded-2xl bg-card p-6 text-foreground shadow-lift sm:p-7">
+              <p className="text-sm font-medium text-muted-foreground">What I set up for a typical business</p>
+              <ul className="mt-5 space-y-4">
+                {buildList.map((item, i) => (
+                  <li key={item.title} className="wai-build flex gap-3" style={{ "--i": i } as React.CSSProperties}>
+                    <span className="wai-build-tick mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-night text-spark">
+                      <Check className="h-4 w-4" strokeWidth={3} aria-hidden="true" />
+                    </span>
+                    <span>
+                      <span className="block font-semibold leading-snug">{item.title}</span>
+                      <span className="block text-sm text-muted-foreground">{item.text}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 border-t pt-4 text-sm text-muted-foreground">
+                Handed over on your phone. The domain and the files are yours.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -103,12 +143,14 @@ export default function StudioHomePage() {
           </h2>
           <ul className="mt-10 grid gap-6 sm:grid-cols-2">
             {services.map((s) => (
-              <li key={s.title} className="flex flex-col rounded-xl border bg-card p-6">
+              <li key={s.title} className="flex flex-col rounded-xl border bg-card p-6 transition-[border-color,box-shadow] duration-200 hover:border-primary/40 hover:shadow-lift">
                 <div className="flex items-center justify-between gap-3">
-                  <s.icon className="h-6 w-6 text-primary" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="grid h-11 w-11 place-items-center rounded-lg bg-night text-spark">
+                    <s.icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                  </span>
                   {s.badge && <Badge variant="secondary">{s.badge}</Badge>}
                 </div>
-                <h3 className="mt-4 text-xl font-medium">{s.title}</h3>
+                <h3 className="mt-4 font-display text-[22px] font-bold tracking-[-0.01em]">{s.title}</h3>
                 <p className="mt-2 flex-1 text-muted-foreground">{s.text}</p>
                 <Button asChild variant="outline" className="mt-5 h-11 w-full sm:w-auto sm:self-start">
                   <Link href={s.href}>
@@ -130,10 +172,10 @@ export default function StudioHomePage() {
           <ol className="mt-10 grid gap-6 lg:grid-cols-3">
             {steps.map((s, i) => (
               <li key={s.title} className="rounded-xl border bg-card p-6">
-                <span className="font-mono text-sm text-subtle tabular" aria-hidden="true">
+                <span className="font-display text-4xl font-extrabold leading-none text-primary tabular" aria-hidden="true">
                   {i + 1}
                 </span>
-                <h3 className="mt-2 text-xl font-medium">{s.title}</h3>
+                <h3 className="mt-3 font-display text-[22px] font-bold tracking-[-0.01em]">{s.title}</h3>
                 <p className="mt-2 text-muted-foreground">{s.text}</p>
               </li>
             ))}

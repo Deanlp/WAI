@@ -30,7 +30,7 @@ export default async function BookACallPage({ searchParams }: { searchParams: Pr
         <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted-foreground">
           Tell me a little about your business and what you need. There&apos;s no obligation and no sales pitch.
         </p>
-        <h2 className="mt-10 text-xl font-medium">What happens next</h2>
+        <h2 className="mt-10 text-xl font-bold">What happens next</h2>
         <ol className="mt-4 max-w-[34rem] list-decimal space-y-2 pl-5 text-muted-foreground">
           {whatHappens.map((w) => (
             <li key={w}>{w}</li>

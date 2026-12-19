@@ -67,7 +67,7 @@ export async function createPayfastOrder(input: { courseSlug: string }): Promise
     id: course.id,
     slug: course.slug,
     priceZar: course.price_zar,
-    itemName: `MAI Academy: ${course.title}`,
+    itemName: `withAI Skills: ${course.title}`,
     itemDescription: (orderId) => `Lifetime access to the ${course.title} online course (order ${orderId})`,
   });
 }
@@ -103,7 +103,7 @@ export async function createKitOrder(input: { kitSlug: string }): Promise<Create
     id: kit.id,
     slug: kit.slug,
     priceZar: kit.price_zar,
-    itemName: `Future Forward kit: ${kit.title}`,
+    itemName: `withAI kit: ${kit.title}`,
     itemDescription: (orderId) => `Digital download: ${kit.title} (order ${orderId})`,
   });
 }

@@ -1,9 +1,11 @@
 /**
- * Names, taglines, accents and base paths for Future Forward and its two sides.
+ * Names, taglines, accents and base paths for withAI and its two sides.
+ * Brand rules: docs/brand/BRAND-GUIDE.md.
  *
- * ⚠️ "Future Forward", "Skills" and "Studio" are WORKING NAMES, not signed off.
- * Change them here and they change everywhere (logo, switcher bar, page titles,
- * footers). Legal details stay in lib/site-config.ts.
+ * withAI Studio (the agency) is the main business; withAI Skills (courses,
+ * workshops, Setup Days) is the do-it-yourself option.
+ * Change names here and they change everywhere (logo, switcher bar, page
+ * titles, footers). Legal details stay in lib/site-config.ts.
  *
  * The accent hex values must match the [data-side] blocks in app/globals.css
  * (tests/brand.test.ts checks that they do, and checks text contrast).
@@ -15,7 +17,7 @@ export type Side = "skills" | "studio";
 
 export const brand = {
   parent: {
-    name: "Future Forward",
+    name: "withAI",
     /** Parent preview page, linked only from the wordmark in the switcher bar. */
     hubPath: "/hub",
   },
@@ -23,21 +25,23 @@ export const brand = {
     key: "skills",
     /** Short label used in the switcher toggle. */
     label: "Skills",
-    name: "Future Forward Skills",
-    tagline: "Helping small businesses stop missing jobs on WhatsApp",
-    /** Navy. White text on it is 14.4:1. */
-    accent: "#1B2A41",
+    name: "withAI Skills",
+    tagline: "Learn to stop missing jobs on WhatsApp",
+    /** withAI Blue. White text on it is 5.9:1; on page 5.4:1. */
+    accent: "#0B63BF",
     basePath: "/",
   },
   studio: {
     key: "studio",
     label: "Studio",
-    name: "Future Forward Studio",
-    tagline: "Websites and automation for small businesses",
-    /** Chocolate. White text on it is 12.6:1. */
-    accent: "#4A2C1F",
+    name: "withAI Studio",
+    tagline: "Websites and automation built for your business",
+    /** Night navy. White text on it is 16.4:1. */
+    accent: "#0B1F3F",
     basePath: "/studio",
   },
+  /** The spark: marigold fills only (AI tile, marker underline, CTAs on night). Never text on light grounds. */
+  spark: "#F2A81D",
   /** Shared black and grey base for both sides. */
   neutrals: {
     ink: "#141414",
@@ -45,7 +49,8 @@ export const brand = {
     card: "#FBFBFA",
     raised: "#E9E9E6",
     border: "#DCDCD8",
-    input: "#B0B0AB",
+    /** Control edges: 3:1 on page (WCAG 1.4.11). */
+    input: "#85857F",
     muted: "#5A5A5A",
     subtle: "#626262",
   },
@@ -61,8 +66,9 @@ export const SIDES: Side[] = ["skills", "studio"];
  */
 export type Tab = Side | "local";
 export const TABS: { key: Tab; label: string; href: string }[] = [
-  { key: "skills", label: brand.skills.label, href: brand.skills.basePath },
+  // Studio first: the agency is the main business.
   { key: "studio", label: brand.studio.label, href: brand.studio.basePath },
+  { key: "skills", label: brand.skills.label, href: brand.skills.basePath },
   // Keep href in step with LOCAL.basePath in lib/local.ts (tests check it).
   { key: "local", label: "Local", href: "/local" },
 ];

@@ -19,7 +19,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
     <div data-side={side} className="flex min-h-screen flex-col">
       <SideSwitcher active={side} />
       <main id="main" className="container flex max-w-lg flex-1 flex-col items-center gap-4 py-20 text-center">
-        <h1 className="text-2xl font-medium">Something went wrong</h1>
+        <h1 className="text-2xl font-bold">Something went wrong</h1>
         <p className="text-muted-foreground">
           This might be a connection hiccup. Your progress is saved – please try again.
         </p>

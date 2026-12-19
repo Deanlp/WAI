@@ -11,7 +11,7 @@ const FREE_COURSE = `/courses/${FREE_START_SLUG}`;
 // Next dates come from lib/events.ts; re-render hourly so past dates drop off.
 export const revalidate = 3600;
 
-const h2 = "text-[28px] font-medium leading-tight tracking-[-0.01em] sm:text-4xl";
+const h2 = "text-[28px] font-bold leading-tight tracking-[-0.01em] sm:text-4xl";
 
 const pain = [
   "A customer messages at 10am. You see it at 4pm. By then they've booked someone else.",
@@ -71,7 +71,7 @@ export default function HomePage() {
       <section className="container grid items-center gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-16">
         <div>
           <p className="text-sm text-muted-foreground">For tradespeople and small service businesses in South Africa</p>
-          <h1 className="mt-4 text-[40px] font-medium leading-[1.05] tracking-[-0.02em] sm:text-6xl sm:tracking-[-0.03em] lg:text-[64px]">
+          <h1 className="mt-4 text-[40px] font-bold leading-[1.05] tracking-[-0.02em] sm:text-6xl sm:tracking-[-0.03em] lg:text-[64px]">
             Stop losing jobs in your WhatsApp
           </h1>
           <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted-foreground sm:text-xl">

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { brand, TABS, type Tab } from "@/lib/brand";
 import { cn } from "@/lib/utils";
+import { Wordmark } from "./wordmark";
 
 /**
  * Thin bar above the site header on every page.
@@ -14,13 +15,14 @@ import { cn } from "@/lib/utils";
  */
 export function SideSwitcher({ active }: { active: Tab | null }) {
   return (
-    <div className="bg-[#141414] text-white">
+    <div className="bg-night text-white">
       <div className="container flex h-11 items-center justify-between gap-3">
         <Link
           href={brand.parent.hubPath}
-          className="inline-flex h-11 min-w-0 items-center truncate rounded-sm text-sm font-semibold tracking-[-0.01em] text-white focus-visible:outline-white focus-visible:outline-offset-[-3px]"
+          aria-label={`${brand.parent.name}: choose a section`}
+          className="inline-flex h-11 min-w-0 items-center rounded-sm focus-visible:outline-white focus-visible:outline-offset-[-3px]"
         >
-          {brand.parent.name}
+          <Wordmark tone="night" className="text-[17px]" />
         </Link>
         <nav aria-label="Choose a section" className="shrink-0">
           <ul className="relative flex items-center before:absolute before:inset-x-0 before:inset-y-1 before:rounded-full before:bg-white/10 before:content-['']">
@@ -36,7 +38,7 @@ export function SideSwitcher({ active }: { active: Tab | null }) {
                     <span
                       className={cn(
                         "inline-flex h-8 items-center rounded-full px-2.5 text-sm font-medium transition-colors sm:px-3.5",
-                        isActive ? "bg-white text-[#141414]" : "text-white/80 group-hover:text-white"
+                        isActive ? "bg-spark text-spark-foreground" : "text-white/80 group-hover:text-white"
                       )}
                     >
                       {tab.label}

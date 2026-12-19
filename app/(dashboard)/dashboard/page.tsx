@@ -36,7 +36,7 @@ export default async function DashboardPage() {
 
   return (
     <div className="container py-8 sm:py-12">
-      <h1 className="text-3xl font-medium tracking-[-0.01em]">Your courses</h1>
+      <h1 className="text-3xl font-bold tracking-[-0.01em]">Your courses</h1>
       <p className="mt-2 text-muted-foreground">Pick up where you left off. Your progress is saved after every lesson.</p>
 
       <section aria-labelledby="my-courses" className="mt-8">

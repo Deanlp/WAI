@@ -31,7 +31,7 @@ export default function WorkshopPage() {
           <p className="text-sm text-muted-foreground">
             Free · on {workshop.platform} · {workshop.durationMinutes} minutes
           </p>
-          <h1 className="mt-4 max-w-3xl text-[40px] font-medium leading-[1.05] tracking-[-0.02em] sm:text-6xl sm:tracking-[-0.03em]">
+          <h1 className="mt-4 max-w-3xl text-[40px] font-bold leading-[1.05] tracking-[-0.02em] sm:text-6xl sm:tracking-[-0.03em]">
             Turn more WhatsApp enquiries into booked jobs
           </h1>
           <p className="mt-6 max-w-[38rem] text-lg leading-relaxed text-muted-foreground sm:text-xl">
@@ -44,7 +44,7 @@ export default function WorkshopPage() {
       <div className="container grid gap-12 py-12 lg:grid-cols-[1fr_420px]">
         <div className="space-y-10">
           <section aria-labelledby="build-h">
-            <h2 id="build-h" className="text-2xl font-medium tracking-[-0.01em] sm:text-[28px]">
+            <h2 id="build-h" className="text-2xl font-bold tracking-[-0.01em] sm:text-[28px]">
               What we&apos;ll cover
             </h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -58,7 +58,7 @@ export default function WorkshopPage() {
           </section>
 
           <section aria-labelledby="who-h">
-            <h2 id="who-h" className="text-2xl font-medium tracking-[-0.01em] sm:text-[28px]">
+            <h2 id="who-h" className="text-2xl font-bold tracking-[-0.01em] sm:text-[28px]">
               Who should come
             </h2>
             <p className="mt-3 text-muted-foreground">
@@ -75,7 +75,7 @@ export default function WorkshopPage() {
           </section>
 
           <section aria-labelledby="how-h">
-            <h2 id="how-h" className="text-2xl font-medium tracking-[-0.01em] sm:text-[28px]">
+            <h2 id="how-h" className="text-2xl font-bold tracking-[-0.01em] sm:text-[28px]">
               What to expect
             </h2>
             <ul className="mt-6 space-y-4 text-muted-foreground">
@@ -113,7 +113,7 @@ export default function WorkshopPage() {
         </div>
 
         <aside aria-labelledby="register-h" className="h-fit rounded-xl border bg-card p-6 shadow-[0_8px_24px_rgba(31,27,22,0.06)] lg:sticky lg:top-24">
-          <h2 id="register-h" className="flex items-center gap-2 text-xl font-medium">
+          <h2 id="register-h" className="flex items-center gap-2 text-xl font-bold">
             <CalendarDays className="h-5 w-5 text-primary" aria-hidden="true" />
             {dates.length > 0 ? "Book a seat" : "No dates yet"}
           </h2>

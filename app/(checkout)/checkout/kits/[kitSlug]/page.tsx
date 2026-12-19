@@ -38,7 +38,7 @@ export default async function KitCheckoutPage({ params }: { params: Promise<{ ki
   return (
     <div className="container max-w-2xl py-8 sm:py-12">
       <Breadcrumb items={[{ label: "Business kits", href: "/kits" }, { label: kit.title, href: `/kits/${kit.slug}` }, { label: "Checkout" }]} />
-      <h1 className="mt-4 text-3xl font-medium tracking-[-0.01em]">Checkout</h1>
+      <h1 className="mt-4 text-3xl font-bold tracking-[-0.01em]">Checkout</h1>
 
       {demo ? (
         <Alert variant="warning" className="mt-4">

@@ -1,12 +1,24 @@
-withAI teaches South African small business owners to use free AI and simple automation to win and keep customers. Plain language, on a phone, on limited data, at their own pace. The name is the promise: you run the business, **with** AI beside you. AI is the helper, never the hero.
+withAI builds AI, websites and automation into small South African businesses, and teaches owners who'd rather do it themselves. The name is the promise: you run the business, **with** AI beside you. AI is the helper, never the hero.
+
+**Brand architecture.** One brand, two sides, agency first.
+
+| Name | What it is | Role | Accent |
+| --- | --- | --- | --- |
+| **withAI Studio** | The agency: websites, enquiry systems, automation, AI receptionist, built and handed over | Main business. Leads every shared surface (switcher, parent page, footers) | `night` |
+| **withAI Skills** | Courses, free workshop, in-person Setup Days, business kits | The do-it-yourself option and a feeder into Studio | `brand` (withAI Blue) |
+| withAI | The parent wordmark | Switcher bar and parent page only | `night` + `marigold` |
+
+Studio always comes first: in the switcher, on the parent page, and in any sentence that names both ("Have it built for you, or learn to do it yourself"). Skills pages end with a route to Studio ("Rather have us build it?"). Pinelands Local micro sites and client sites are not withAI-branded beyond a "Website by withAI Studio" credit.
 
 ## Brand foundations
 
-**Positioning.** For South African owner-operators who get customers through WhatsApp, Facebook and word of mouth, withAI is the practical AI course platform that gets you one working result per lesson, unlike generic AI courses that assume a laptop, a big data bundle and a tech vocabulary.
+**Positioning (Studio).** For owner-run South African service businesses that lose enquiries while they're on the job, withAI Studio builds the website, enquiry system and automations for you, by someone who runs a service business himself, and hands everything over on your phone. Unlike web agencies that sell a site and disappear, or software that you have to set up yourself, you get a working system, a written rand quote before anything starts, and you own the domain and the files.
+
+**Positioning (Skills).** For owners who'd rather do it themselves, withAI Skills teaches the same systems in short, text-first, phone-friendly lessons, a free live workshop and in-person Setup Days, with one working result per step.
 
 **Who we write for.** Plumbers, electricians, salons, mobile car washes, tutors, gardeners, spaza shops, appliance repairers. Busy, on a phone between jobs, sceptical of hype, careful with data and money.
 
-**Brand promise.** One real result, fast. Every course and lesson ends with something the owner can use today: a form, a message, a price list, a review link.
+**Brand promise.** A working system, not a pitch. Studio hands over something that already brings in or handles enquiries; every Skills lesson ends with something the owner can use today.
 
 **Personality.** Bold, inviting, trustworthy, personal. We look like a serious, well-run business and talk like a person who has stood behind a counter. Confident enough to be loud in a headline; careful enough to be exact about money and data.
 
@@ -29,16 +41,17 @@ withAI teaches South African small business owners to use free AI and simple aut
 | Personal: a named human voice | Faceless: "the team", stock smiles |
 | Light: text-first, small pages | Heavy: autoplay video, big hero images |
 
-**Taglines.** Primary: **Your business, with AI.** Secondary, for campaigns: *Do more with AI. Spend less time on admin.* Free-course hook: *Get 1 lead this week.* Use one tagline per surface.
+**Taglines.** Parent: **Your business, with AI.** Studio: *Websites and automation built for your business.* Skills: *Learn to stop missing jobs on WhatsApp.* Use one tagline per surface. Main Studio call to action: **Book a free 20-minute call**.
 
 ## Name and wordmark
 
 - Write the name as **withAI**: one word, lowercase *with*, capital *AI*, no space, no hyphen, no full stop. Keep that casing at the start of a sentence ("withAI courses are once-off…"). Never "WithAI", "With AI", "WITHAI", "Withai" or "W.AI".
 - In running text, the name takes no "the" ("Join withAI", not "Join the withAI"). Course titles keep their own words: "AI for Quotes & Proposals" is a withAI course.
 - In a URL, handle or file name use `withai` in lowercase.
+- Sides are written "withAI Studio" and "withAI Skills". After the first mention on a page, "Studio" or "Skills" alone is fine.
 - Legal and footer lines use the registered entity name (`siteConfig.legalEntity`), never the brand name alone.
 
-**Wordmark.** *with* set in `sans` at weight 700 in `ink`, followed by *AI* set at weight 800 in `on-brand` inside a `brand` tile with `radius-sm` corners. The tile is the brand idea in one shape: AI is a tool you hold, sitting beside your business. *with* uses the `display` family. See the Logo component for the exact build and every lockup.
+**Wordmark.** *with* set in `display` at weight 800 in `ink`, followed by *AI* set at weight 800 in `on-brand` inside a `brand` tile with `radius-sm` corners. The tile is the brand idea in one shape: AI is a tool you hold, sitting beside your business. *with* uses the `display` family. See the Logo component for the exact build and every lockup.
 
 - On `surface` or `surface-paper`: *with* in `ink`, tile in `brand`, *AI* in `on-brand`.
 - On `night` (hero and promo bands): *with* in `on-night`, tile in `marigold`, *AI* in `on-marigold`. This is the hero lockup.
@@ -57,7 +70,7 @@ Talk like a capable friend who runs a small business too. Short sentences. Secon
 - **Respect data and time.** "Videos are optional and only load if you tap play."
 - **Name the tool, not the technology.** "free AI (Copilot, ChatGPT or Gemini)", "Make.com emails you", "a Tally form". Never "an LLM" or "generative AI" in learner copy.
 - **Encourage, don't patronise.** "You don't need to code." not "Even a beginner can do it!"
-- **Add the personal touch.** Lessons open with a short first-person note from the instructor ("I'm [first name]. I run a repair business in Cape Town, and this is the exact form I use."). Sign off course overviews with a first name. Use the learner's first name in the dashboard ("Morning, Thandi. 2 lessons to go.").
+- **Add the personal touch.** Write in the first person, from the owner who runs an appliance repair business in Cape Town ("I built this for my own business first."). Skills lessons open with a short first-person note. Sign off course overviews with a first name. Use the learner's first name in the dashboard ("Morning, Thandi. 2 lessons to go.").
 - **Be honest about limits.** If AI can get it wrong, say so and tell the owner to check before sending.
 
 Tone shifts by moment:
@@ -98,7 +111,7 @@ Brand copy must survive a complaint to the National Consumer Commission or the I
 The look is **bold, warm and well-run**: heavy display headlines, deep `night` navy bands that say "established business", warm `surface-paper` sections, one marigold spark, real people, and motion that feels like someone guiding you through. It must still load fast on a small data bundle and read in sunlight on an entry-level phone.
 
 **Colour.**
-- Pages alternate three grounds for rhythm: `night` (hero, testimonials, closing CTA), `surface` (content) and `surface-paper` (warm feature bands). Start every marketing page on `night`; end it on `night` with the free-course CTA.
+- Pages alternate grounds for rhythm: `night` (Studio heroes, closing calls to action, the switcher bar), `surface` (content) and `surface-paper` (feature bands). Start every Studio page on `night` and end it on `night` with "Book a free 20-minute call". Skills pages stay light and use withAI Blue as their accent.
 - Text: `ink` and `ink-muted` on light grounds; `on-night` and `on-night-muted` on `night`.
 - `brand` is the action colour: the one primary button per view, links, progress, focus. Hover goes to `brand-deep`. On `night`, the primary button is `marigold` with `on-marigold` text.
 - `marigold` is the spark and the personal touch: the AI tile on `night`, the marker underline under one phrase per headline, the Free badge, the active step. One or two marigold moments per screen. Never marigold text on light grounds.
@@ -107,8 +120,8 @@ The look is **bold, warm and well-run**: heavy display headlines, deep `night` n
 
 **Type.**
 - Headlines in `display` (Bricolage Grotesque, weights 700–800): characterful, slightly hand-made grotesque that feels personal without losing authority. Set tight (`display` and `h1` at 1.0–1.05 line height, negative tracking). Load one variable woff2, subset to Latin, self-hosted, `font-display: swap`: about 30 KB, the only web font allowed. If it fails to load, the system stack takes over with no layout jump worth worrying about.
-- Everything else in `sans` (system stack): zero data, every script, native on each phone. `mono` only for prompts and code.
-- Use `eyebrow` above section titles ("FREE COURSE · 30–60 MIN") in `brand`, or `marigold` on `night`.
+- Everything else in `sans` (Instrument Sans, self-hosted variable Latin subset). `mono` only for prompts and code.
+- No kicker or eyebrow label above a heading: the heading carries its own weight. Put meta ("Free · 30–60 min") under the call to action or in a badge.
 - Body: `body` at 16px, 1.6 line height, within `measure`. Prices in `price`, meta in `small`, legal in `caption`.
 - Step headline sizes down on phones (`display` 64 → 40px, `h1` 44 → 32px, `h2` 34 → 26px). Do not go bolder than 800 or set body in `display`.
 
