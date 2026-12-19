@@ -5,8 +5,8 @@ withAI builds AI, websites and automation into small South African businesses, a
 | Name | What it is | Role | Accent |
 | --- | --- | --- | --- |
 | **withAI Studio** | The agency: websites, enquiry systems, automation, AI receptionist, built and handed over | Main business. Leads every shared surface (switcher, parent page, footers) | `night` |
-| **withAI Skills** | Courses, free workshop, in-person Setup Days, business kits | The do-it-yourself option and a feeder into Studio | `brand` (withAI Blue) |
-| withAI | The parent wordmark | Switcher bar and parent page only | `night` + `marigold` |
+| **withAI Skills** | Courses, free workshop, in-person Setup Days, business kits | The do-it-yourself option and a feeder into Studio | `brand` (plum) |
+| withAI | The parent wordmark | Switcher bar and parent page only | `night` + `lemon` |
 
 Studio always comes first: in the switcher, on the parent page, and in any sentence that names both ("Have it built for you, or learn to do it yourself"). Skills pages end with a route to Studio ("Rather have us build it?"). Pinelands Local micro sites and client sites are not withAI-branded beyond a "Website by withAI Studio" credit.
 
@@ -26,9 +26,9 @@ Studio always comes first: in the switcher, on the parent page, and in any sente
 
 | Trait | In words | In visuals | In motion |
 | --- | --- | --- | --- |
-| Bold | Short, punchy headlines that name the outcome | Big heavy `display` type, full-bleed `night` bands, one marigold spark | Confident entrances, not timid fades |
+| Bold | Short, punchy headlines that name the outcome | Big heavy `display` type, full-bleed `night` bands, one lemon spark | Confident entrances, not timid fades |
 | Inviting | "you", warm verbs, a free first step on every page | `surface-paper` warmth, `radius-2xl` soft corners, real faces | Elements rise to meet you; buttons nudge forward |
-| Trustworthy | Exact prices, once-off, POPIA notes, real testimonials only | Navy, generous whitespace, consistent grid, no gimmicks | Predictable, quick, never blocks reading |
+| Trustworthy | Exact prices, once-off, POPIA notes, real testimonials only | Ink, generous whitespace, consistent grid, no gimmicks | Predictable, quick, never blocks reading |
 | Personal | First-person notes from the founder and instructors, first names | Photos of real SA owners, a hand-drawn marker underline, signed notes | The underline draws itself once, like someone marking it for you |
 
 | We are | We are not |
@@ -54,7 +54,7 @@ Studio always comes first: in the switcher, on the parent page, and in any sente
 **Wordmark.** *with* set in `display` at weight 800 in `ink`, followed by *AI* set at weight 800 in `on-brand` inside a `brand` tile with `radius-sm` corners. The tile is the brand idea in one shape: AI is a tool you hold, sitting beside your business. *with* uses the `display` family. See the Logo component for the exact build and every lockup.
 
 - On `surface` or `surface-paper`: *with* in `ink`, tile in `brand`, *AI* in `on-brand`.
-- On `night` (hero and promo bands): *with* in `on-night`, tile in `marigold`, *AI* in `on-marigold`. This is the hero lockup.
+- On `night` (hero and promo bands): *with* in `on-night`, tile in `lemon`, *AI* in `on-lemon`. This is the hero lockup.
 - Single colour (stamps, embroidery, fax): *with* and the tile outline in `ink`, no fill.
 - App icon and favicon: the AI tile alone, `brand` square at `radius-lg` proportion, *AI* in `on-brand`.
 - Clear space: at least the height of the tile on every side. Minimum size: 20px tile height on screen.
@@ -108,13 +108,22 @@ Brand copy must survive a complaint to the National Consumer Commission or the I
 
 ## Visual foundations
 
-The look is **bold, warm and well-run**: heavy display headlines, deep `night` navy bands that say "established business", warm `surface-paper` sections, one marigold spark, real people, and motion that feels like someone guiding you through. It must still load fast on a small data bundle and read in sunlight on an entry-level phone.
+The look is **bold, warm and well-run**: heavy display headlines, deep `night` ink bands that say "established business", warm `surface-paper` sections, one lemon spark, real people, and motion that feels like someone guiding you through. It must still load fast on a small data bundle and read in sunlight on an entry-level phone.
 
-**Colour.**
-- Pages alternate grounds for rhythm: `night` (Studio heroes, closing calls to action, the switcher bar), `surface` (content) and `surface-paper` (feature bands). Start every Studio page on `night` and end it on `night` with "Book a free 20-minute call". Skills pages stay light and use withAI Blue as their accent.
+**Colour.** The palette is Sanzo Wada's combination #168 from *A Dictionary of Color Combinations* (1933), sharpened for screens (same hues, more chroma, lightness set by role): ink `#012333`, plum `#964362`, lemon `#FAED03` and paper `#F8F8E7`. The 1933 book is long out of copyright; reproductions are not, so credit the combination ("after Sanzo Wada, #168") rather than copying anyone's scans. The source and sharpening script are in `docs/brand/wada/`.
+
+| Role | Token | Hex | Where |
+|---|---|---|---|
+| Ink | `night` | `#012333` | Studio ground, switcher bar, Studio accent |
+| Plum | `brand` | `#964362` | Skills accent, links, buttons and focus on paper |
+| Lemon | `lemon` | `#FAED03` | The spark on ink: AI tile, primary button, marker |
+| Paper | `surface-paper` | `#F8F8E7` | Page ground for both sides |
+
+- Pages alternate grounds for rhythm: `night` (Studio heroes, closing calls to action, the switcher bar), `surface` (content) and `surface-paper` (feature bands). Start every Studio page on `night` and end it on `night` with "Book a free 20-minute call". Skills pages stay light and use plum as their accent.
 - Text: `ink` and `ink-muted` on light grounds; `on-night` and `on-night-muted` on `night`.
-- `brand` is the action colour: the one primary button per view, links, progress, focus. Hover goes to `brand-deep`. On `night`, the primary button is `marigold` with `on-marigold` text.
-- `marigold` is the spark and the personal touch: the AI tile on `night`, the marker underline under one phrase per headline, the Free badge, the active step. One or two marigold moments per screen. Never marigold text on light grounds.
+- `brand` is the action colour: the one primary button per view, links, progress, focus. Hover goes to `brand-deep`. On `night`, the primary button is `lemon` with `on-lemon` text.
+- `lemon` is the spark and the personal touch: the AI tile and the primary button on `night`, the marker underline on `night`, the Free badge. One or two lemon moments per screen. Lemon only ever sits on `night` or as a solid fill with `on-lemon` text: on paper it is 1.1:1, so never lemon text, lines or icons on light grounds.
+- Never set `brand` (plum) on `night`: 2.5:1. Plum lives on paper; lemon lives on ink.
 - Status colours always come with a word or icon: `success` with ✓ or "Completed", `danger` with an alert icon and a sentence.
 - No gradients, no glow, no glass. Boldness comes from size, weight and flat fields of colour.
 
@@ -130,8 +139,8 @@ The look is **bold, warm and well-run**: heavy display headlines, deep `night` n
 **Borders, radii and elevation.** Cards use `border` and `radius-lg`; lesson cards `radius-xl`; hero panels, photo frames and the founder note `radius-2xl`; buttons `radius-md`; badges `radius-pill`. Rest at `shadow-card`; lift to `shadow-lift` on hover. Controls use `input-border` (3:1).
 
 **Imagery: the personal touch.**
-- Real people, real places: photos of actual South African owners at work (with signed consent), the founder and instructors, phone-in-hand shots. Warm natural light, eye contact or hands doing the job. Framed in `radius-2xl`, optionally with a flat `marigold` or `brand-tint` block offset behind the photo.
-- A **hand-drawn marker underline** in `marigold` under one key phrase per headline ("Stop losing **leads**"). It is an inline SVG stroke, the only illustrative mark in the system.
+- Real people, real places: photos of actual South African owners at work (with signed consent), the founder and instructors, phone-in-hand shots. Warm natural light, eye contact or hands doing the job. Framed in `radius-2xl`, optionally with a flat `lemon` or `brand-tint` block offset behind the photo.
+- A **hand-drawn marker underline** under one key phrase per headline, `lemon` on `night` and `brand` (plum) on paper ("Stop losing **leads**"). It is an inline SVG stroke, the only illustrative mark in the system.
 - **Founder note**: a `surface-paper` card with a round headshot, a 2–3 sentence first-person note and a first-name sign-off, on the home page and each course overview.
 - Lesson screenshots: real phone screenshots, compressed WebP under 60 KB, alt text that says what the learner should see.
 - Never: robots, glowing brains, circuit boards, holograms, stock handshakes, AI-generated faces.
@@ -144,7 +153,7 @@ Motion makes withAI feel alive and guided, and it always means something: arriva
 | Pattern | What moves | Timing | Where |
 | --- | --- | --- | --- |
 | **Signature slide-in** | The AI tile slides in from the right and lands beside *with* with a small overshoot | `duration-signature`, `ease-spring`, once per page load | Header wordmark, hero lockup |
-| **Marker draw** | The marigold underline draws left to right under the key phrase | `duration-signature`, `ease-in-out`, 300ms after the headline lands | Hero and section headlines |
+| **Marker draw** | The underline (lemon on night, plum on paper) draws left to right under the key phrase | `duration-signature`, `ease-in-out`, 300ms after the headline lands | Hero and section headlines |
 | **Rise-in reveal** | Sections and cards rise 16px and fade in as they enter the viewport | `duration-reveal`, `ease-out`, `stagger` between siblings (max 6) | Marketing sections, course grid |
 | **Lift** | Cards rise 2px, border turns `brand`, shadow to `shadow-lift` | `duration-base`, `ease-out` | Course cards, feature tiles |
 | **Nudge** | The `ArrowRight` in a CTA slides 4px right | `duration-base`, `ease-out` | Every primary CTA |
@@ -157,15 +166,15 @@ Rules:
 - Under `prefers-reduced-motion: reduce`, every pattern jumps to its end state: tile in place, underline drawn, cards visible.
 - One signature moment per screen. If the hero has the slide-in and marker draw, the rest of the page uses only rise-in and lift.
 
-**States.** Hover: `brand` → `brand-deep`, cards lift. Focus: a 3px solid `focus-ring` outline with 2px offset on every focusable element (on `night`, the ring is `marigold`). Disabled: 50% opacity, no pointer events, a reason nearby. Loading: a text label ("Saving…") beside any spinner.
+**States.** Hover: `brand` → `brand-deep`, cards lift. Focus: a 3px solid `focus-ring` outline with 2px offset on every focusable element (on `night`, the ring is `lemon`). Disabled: 50% opacity, no pointer events, a reason nearby. Loading: a text label ("Saving…") beside any spinner.
 
-**Accessibility.** WCAG 2.2 AA is the floor. Every text pair in `tokens.json` notes its contrast. `marigold` is never text on light grounds. `success` and `danger` differ by hue only, so always pair them with a word or icon. Motion follows the reduced-motion rules above.
+**Accessibility.** WCAG 2.2 AA is the floor. Every text pair in `tokens.json` notes its contrast. `lemon` is never text on light grounds. `success` and `danger` differ by hue only, so always pair them with a word or icon. Motion follows the reduced-motion rules above.
 
 ## Iconography
 
 Use **Lucide** (`lucide-react`), the icon set already in the codebase. Outline style, 2px stroke, `currentColor`. Size 16px in meta rows, 20px in buttons, 24–28px as feature icons in `brand`. Icons are `aria-hidden="true"` and always sit beside a text label; an icon-only button needs an `aria-label`.
 
-Icons in use today: `ArrowRight` (primary CTAs), `Clock` (duration), `BookOpen` (lesson count), `ClipboardList`, `Smartphone`, `Sparkles`, `Bell` (free-course steps), `Wifi` (data-friendly), `MessageCircle` (WhatsApp-first), `ShieldCheck` (POPIA), `Zap` (data notice), `GraduationCap` (to be retired with the old MAI Academy logo). Feature icons sit in a 48px `brand-tint` square at `radius-lg` (on `night`: `marigold` icon, no square). Use `Sparkles` sparingly: it is the one icon that signals "AI", and it never replaces the wordmark. No emoji as icons.
+Icons in use today: `ArrowRight` (primary CTAs), `Clock` (duration), `BookOpen` (lesson count), `ClipboardList`, `Smartphone`, `Sparkles`, `Bell` (free-course steps), `Wifi` (data-friendly), `MessageCircle` (WhatsApp-first), `ShieldCheck` (POPIA), `Zap` (data notice), `GraduationCap` (to be retired with the old MAI Academy logo). Feature icons sit in a 48px `brand-tint` square at `radius-lg` (on `night`: `lemon` icon, no square). Use `Sparkles` sparingly: it is the one icon that signals "AI", and it never replaces the wordmark. No emoji as icons.
 
 ## Components
 

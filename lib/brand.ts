@@ -27,8 +27,8 @@ export const brand = {
     label: "Skills",
     name: "withAI Skills",
     tagline: "Learn to stop missing jobs on WhatsApp",
-    /** withAI Blue. White text on it is 5.9:1; on page 5.4:1. */
-    accent: "#0B63BF",
+    /** Plum (Wada #168, sharpened). White text on it is 6.4:1; on paper 6.0:1. Never on ink (2.5:1). */
+    accent: "#964362",
     basePath: "/",
   },
   studio: {
@@ -36,23 +36,23 @@ export const brand = {
     label: "Studio",
     name: "withAI Studio",
     tagline: "Websites and automation built for your business",
-    /** Night navy. White text on it is 16.4:1. */
-    accent: "#0B1F3F",
+    /** Ink (Wada #168, sharpened). White text on it is 16.3:1. */
+    accent: "#012333",
     basePath: "/studio",
   },
-  /** The spark: marigold fills only (AI tile, marker underline, CTAs on night). Never text on light grounds. */
-  spark: "#F2A81D",
-  /** Shared black and grey base for both sides. */
+  /** The spark: lemon fills only (AI tile, marker underline and CTAs on ink). Never text or lines on light grounds (1.1:1 on paper). */
+  spark: "#FAED03",
+  /** Shared warm paper base for both sides (Wada #168 paper, sharpened). */
   neutrals: {
     ink: "#141414",
-    page: "#F4F4F2",
-    card: "#FBFBFA",
-    raised: "#E9E9E6",
-    border: "#DCDCD8",
+    page: "#F8F8E7",
+    card: "#FDFDF6",
+    raised: "#ECEBD8",
+    border: "#DAD9C4",
     /** Control edges: 3:1 on page (WCAG 1.4.11). */
-    input: "#85857F",
-    muted: "#5A5A5A",
-    subtle: "#626262",
+    input: "#84836F",
+    muted: "#5A5A52",
+    subtle: "#62625A",
   },
 } as const;
 

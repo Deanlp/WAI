@@ -16,7 +16,7 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         success: "bg-success text-success-foreground hover:bg-success/90",
         /** Primary action on night bands only. */
-        spark: "bg-spark font-semibold text-spark-foreground hover:bg-[#f5b941] hover:shadow-lift",
+        spark: "bg-spark font-semibold text-spark-foreground hover:bg-[#fff35c] hover:shadow-lift",
         /** Secondary action on night bands. */
         "night-outline": "border border-night-muted/70 text-night-foreground hover:border-night-foreground hover:bg-white/5",
       },

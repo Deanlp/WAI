@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 /**
  * The withAI wordmark: "with" in the display face beside an "AI" tile.
  * Tile colours by ground (docs/brand/BRAND-GUIDE.md, Name and wordmark):
- * light grounds use the side accent; night grounds use marigold.
+ * light grounds use the side accent; ink grounds use lemon.
  * `animate` plays the signature slide-in once (reduced motion shows it in place).
  */
 export function Wordmark({

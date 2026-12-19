@@ -4,7 +4,7 @@ import { SiteFooter } from "./site-footer";
 
 /**
  * Page chrome for the Skills side (the learning site): switcher bar, header,
- * footer, and the navy accent via data-side. Used by every Skills route group
+ * footer, and the plum accent via data-side. Used by every Skills route group
  * layout and by the root not-found page.
  */
 export function SkillsShell({ children }: { children: React.ReactNode }) {

@@ -7,7 +7,7 @@ export const h1Class =
   "mt-4 max-w-3xl font-display text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[52px] lg:text-[60px]";
 export const h2Class = "font-display text-[28px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[36px]";
 
-/** The hand-drawn marigold underline under one phrase per headline (draws once). */
+/** The hand-drawn underline (lemon on ink, side accent on paper) under one phrase per headline (draws once). */
 export function Mark({ children }: { children: React.ReactNode }) {
   return (
     <span className="wai-mark">
