@@ -41,7 +41,7 @@ export function SignupForm({ redirectTo }: { redirectTo: string }) {
     }
     if (data.session) {
       // Email confirmation disabled in Supabase → logged in immediately.
-      toast.success("Account created – let's get you your first lead!");
+      toast.success("Your account is ready. Let's get you your first lead.");
       router.replace(redirectTo);
       router.refresh();
     } else {
@@ -94,7 +94,7 @@ export function SignupForm({ redirectTo }: { redirectTo: string }) {
           <input
             id="consent"
             type="checkbox"
-            className="mt-1 h-5 w-5 shrink-0 rounded border-input accent-[#0b63bf]"
+            className="mt-1 h-5 w-5 shrink-0 rounded border-input accent-primary"
             aria-invalid={errors.consent ? true : undefined}
             aria-describedby={errors.consent ? "consent-error" : undefined}
             {...register("consent")}

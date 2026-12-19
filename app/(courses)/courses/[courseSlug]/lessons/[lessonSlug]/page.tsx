@@ -126,7 +126,7 @@ export default async function LessonPage(props: Props) {
               {unit} {index + 1} of {outline.length}
               {lesson.duration_minutes ? ` · ${minutesLabel(lesson.duration_minutes)}` : ""}
             </p>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">{lesson.title}</h1>
+            <h1 className="mt-1 text-2xl font-medium tracking-[-0.01em] sm:text-3xl">{lesson.title}</h1>
           </header>
 
           {video && <VideoEmbed {...video} />}

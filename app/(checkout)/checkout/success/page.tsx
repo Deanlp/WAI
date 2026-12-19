@@ -30,7 +30,7 @@ export default async function CheckoutSuccessPage(props: { searchParams: Promise
   const { data: order } = /^MAI-\d{8}-\d{4}$/.test(orderId)
     ? await supabase
         .from("orders")
-        .select("order_id, status, amount_zar, course_id, courses(slug, title)")
+        .select("order_id, status, amount_zar, course_id, kit_id, courses(slug, title), kits(slug, title)")
         .eq("order_id", orderId)
         .eq("user_id", user.id)
         .maybeSingle()
@@ -56,8 +56,33 @@ export default async function CheckoutSuccessPage(props: { searchParams: Promise
   }
 
   const course = order.courses as { slug: string; title: string } | null;
+  const kit = order.kits as { slug: string; title: string } | null;
 
-  if (order.status === "paid" && course) {
+  if (order.status === "paid" && kit) {
+    return (
+      <Shell>
+        <CheckCircle2 className="h-12 w-12 text-success" aria-hidden="true" />
+        <CardTitle as="h1" className="text-2xl">{isDemoPayments() ? "Your kit is ready" : "Payment successful – your kit is ready"}</CardTitle>
+        <p className="text-muted-foreground">
+          Thank you. <strong className="text-foreground">{kit.title}</strong> is in your dashboard under My kits. Order{" "}
+          {order.order_id} ·{" "}
+          {isDemoPayments() ? "No payment was taken." : `${formatZAR(order.amount_zar)}. Payfast will email you a receipt.`}
+        </p>
+        <div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-center">
+          <Button asChild size="lg">
+            <a href={`/api/kits/${kit.slug}/download`}>
+              Download the kit <ArrowRight aria-hidden="true" />
+            </a>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <Link href="/dashboard#my-kits">Go to My kits</Link>
+          </Button>
+        </div>
+      </Shell>
+    );
+  }
+
+  if (order.status === "paid" && course && order.course_id) {
     const { data: first } = await supabase
       .from("lesson_outlines")
       .select("slug")
@@ -96,6 +121,11 @@ export default async function CheckoutSuccessPage(props: { searchParams: Promise
         {course && (
           <Button asChild>
             <Link href={`/checkout/${course.slug}`}>Try again</Link>
+          </Button>
+        )}
+        {kit && (
+          <Button asChild>
+            <Link href={`/checkout/kits/${kit.slug}`}>Try again</Link>
           </Button>
         )}
       </Shell>

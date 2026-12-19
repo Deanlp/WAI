@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<!--
+  MAI Lead Website template (one page)
+  ------------------------------------
+  Fill every {{PLACEHOLDER}} from the client's pre-day content form
+  (templates/lead-website/CONTENT-FORM.md). Delete any optional section
+  marked OPTIONAL if the client has nothing for it. Never invent reviews,
+  prices or registration numbers.
+
+  Accent colour: change --accent once (pick from the client's logo or van).
+  Data-light: no web fonts, no tracking scripts, no autoplay. Keep photos
+  under 150 KB each (WebP, 1200px wide max).
+-->
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{BUSINESS_NAME}} | {{SERVICE}} in {{MAIN_AREA}}</title>
+  <meta name="description" content="{{SERVICE}} in {{AREAS_SHORT}}. {{OFFER}}. Message us on WhatsApp or fill in the quick form and we'll get back to you {{RESPONSE_TIME}}.">
+  <link rel="canonical" href="https://{{DOMAIN}}/">
+  <meta property="og:title" content="{{BUSINESS_NAME}}: {{SERVICE}} in {{MAIN_AREA}}">
+  <meta property="og:description" content="{{OFFER}}. WhatsApp us or fill in the quick form.">
+  <meta property="og:image" content="https://{{DOMAIN}}/images/hero.webp">
+  <meta name="theme-color" content="#0b63bf">
+  <link rel="icon" href="images/favicon.png">
+  <style>
+    :root {
+      --accent: #0b63bf;
+      --accent-dark: #084b91;
+      --wa: #1f9d55;
+      --ink: #17202a;
+      --muted: #5b6672;
+      --line: #e3e7ec;
+      --soft: #f5f7fa;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: #fff; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--accent); }
+    .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+    section { padding: 56px 0; }
+    h1, h2, h3 { line-height: 1.2; margin: 0 0 12px; }
+    h1 { font-size: clamp(30px, 6vw, 46px); letter-spacing: -0.02em; }
+    h2 { font-size: clamp(24px, 4vw, 32px); letter-spacing: -0.01em; }
+    p { margin: 0 0 14px; }
+    .muted { color: var(--muted); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid transparent; }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { filter: brightness(0.95); }
+    .btn-ghost { border-color: currentColor; color: inherit; }
+    .btn:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #ffbf47; outline-offset: 3px; }
+    .wa-icon { width: 20px; height: 20px; fill: currentColor; flex: none; }
+
+    /* Header */
+    header.top { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
+    header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--ink); text-decoration: none; }
+    .brand img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
+    header .btn { min-height: 42px; padding: 0 16px; font-size: 15px; white-space: nowrap; }
+    @media (max-width: 859px) { header .btn { display: none; } } /* phones use the floating button */
+
+    /* Hero */
+    .hero { background: linear-gradient(160deg, var(--accent), var(--accent-dark)); color: #fff; padding: 48px 0 56px; }
+    .hero .wrap { display: grid; gap: 32px; align-items: center; }
+    .hero .pill { display: inline-block; background: rgba(255,255,255,.16); padding: 4px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+    .hero p.lead { font-size: 19px; color: rgba(255,255,255,.92); max-width: 34em; }
+    .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .hero .ctas .btn-ghost { color: #fff; }
+    .hero .trust { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 15px; color: rgba(255,255,255,.9); }
+    .hero .trust li::before { content: "✓ "; font-weight: 700; }
+    .hero-img { border-radius: var(--radius); aspect-ratio: 4 / 3; object-fit: cover; width: 100%; background: rgba(255,255,255,.12); }
+    @media (min-width: 860px) { .hero .wrap { grid-template-columns: 1.1fr .9fr; } }
+
+    /* Services */
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 24px; }
+    .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; background: #fff; }
+    .card h3 { font-size: 19px; }
+    .card .price { font-weight: 700; color: var(--accent-dark); }
+
+    /* Steps */
+    .steps { counter-reset: s; list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .steps li { counter-increment: s; padding: 20px; border-radius: var(--radius); background: var(--soft); }
+    .steps li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; margin-bottom: 10px; }
+
+    /* Areas */
+    .areas { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 18px 0 0; }
+    .areas li { padding: 6px 14px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); font-size: 15px; }
+
+    /* Photos */
+    .photos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 24px; }
+    .photos figure { margin: 0; }
+    .photos img { border-radius: var(--radius); aspect-ratio: 4 / 3; object-fit: cover; width: 100%; background: var(--soft); }
+    .photos figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+    /* Reviews */
+    .reviews { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 24px; }
+    .reviews figure, .reviews blockquote { margin: 0; }
+    .reviews figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
+    .stars { color: #e0a100; letter-spacing: 2px; }
+
+    /* Enquiry */
+    .enquire { background: var(--soft); }
+    .enquire .wrap { display: grid; gap: 28px; }
+    @media (min-width: 860px) { .enquire .wrap { grid-template-columns: .8fr 1.2fr; align-items: start; } }
+    .form-frame { width: 100%; min-height: 520px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+
+    /* FAQ */
+    details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+    summary { cursor: pointer; font-weight: 700; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; float: right; font-weight: 400; font-size: 22px; line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    details p { margin: 10px 0 0; color: var(--muted); }
+
+    /* Footer */
+    footer { background: #111a24; color: #c9d1da; padding: 40px 0 96px; font-size: 15px; }
+    footer a { color: #fff; }
+    footer .cols { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    footer h3 { color: #fff; font-size: 16px; }
+    footer .legal { margin-top: 28px; padding-top: 18px; border-top: 1px solid #2a3542; font-size: 13px; color: #93a0ad; }
+
+    /* Floating WhatsApp button (phones) */
+    .wa-float { position: fixed; right: 16px; bottom: 16px; z-index: 20; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+    @media (min-width: 860px) { .wa-float { display: none; } footer { padding-bottom: 40px; } }
+  </style>
+
+  <!-- Helps Google show the business in local results. Only include fields that are true. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "{{BUSINESS_NAME}}",
+    "description": "{{SERVICE}} in {{AREAS_SHORT}}",
+    "url": "https://{{DOMAIN}}/",
+    "telephone": "{{PHONE_INTERNATIONAL}}",
+    "image": "https://{{DOMAIN}}/images/hero.webp",
+    "areaServed": "{{AREAS_SHORT}}",
+    "address": { "@type": "PostalAddress", "addressLocality": "{{MAIN_AREA}}", "addressRegion": "Western Cape", "addressCountry": "ZA" },
+    "openingHours": "{{OPENING_HOURS_SCHEMA}}"
+  }
+  </script>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="images/logo.webp" alt="" width="40" height="40">{{BUSINESS_NAME}}</a>
+      <a class="btn btn-wa" href="https://wa.me/{{WHATSAPP_NUMBER}}?text={{WHATSAPP_PREFILL_URLENCODED}}">
+        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2l-.5-.3Z"/></svg>
+        WhatsApp us
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO: one offer, one area, one action -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="pill">{{SERVICE}} · {{MAIN_AREA}} &amp; surrounds</span>
+          <h1>{{HEADLINE}}</h1>
+          <!-- e.g. "Fridge not cooling? Same-week repairs in the Northern Suburbs." -->
+          <p class="lead">{{OFFER}}. {{ONE_LINE_PROMISE}}</p>
+          <!-- e.g. "R450 call-out, deducted from the repair if you go ahead. We reply within 2 working hours." -->
+          <div class="ctas">
+            <a class="btn btn-wa" href="https://wa.me/{{WHATSAPP_NUMBER}}?text={{WHATSAPP_PREFILL_URLENCODED}}">
+              <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2l-.5-.3Z"/></svg>
+              WhatsApp us now
+            </a>
+            <a class="btn btn-ghost" href="#enquire">Get a quote</a>
+          </div>
+          <ul class="trust">
+            <li>{{TRUST_1}}</li>  <!-- e.g. "12 years' experience" -->
+            <li>{{TRUST_2}}</li>  <!-- e.g. "SMEG-authorised" — only if true and permitted -->
+            <li>{{TRUST_3}}</li>  <!-- e.g. "90-day workmanship guarantee" -->
+          </ul>
+        </div>
+        <img class="hero-img" src="images/hero.webp" alt="{{HERO_IMAGE_ALT}}" width="1200" height="900" fetchpriority="high">
+      </div>
+    </section>
+
+    <!-- SERVICES: 3–6 cards. Only show a price if it's fixed. -->
+    <section aria-labelledby="services-h">
+      <div class="wrap">
+        <h2 id="services-h">What we do</h2>
+        <p class="muted">{{SERVICES_INTRO}}</p>
+        <div class="grid">
+          <article class="card">
+            <h3>{{SERVICE_1_NAME}}</h3>
+            <p>{{SERVICE_1_TEXT}}</p>
+            <p class="price">{{SERVICE_1_PRICE_OR_DELETE}}</p>
+          </article>
+          <article class="card">
+            <h3>{{SERVICE_2_NAME}}</h3>
+            <p>{{SERVICE_2_TEXT}}</p>
+            <p class="price">{{SERVICE_2_PRICE_OR_DELETE}}</p>
+          </article>
+          <article class="card">
+            <h3>{{SERVICE_3_NAME}}</h3>
+            <p>{{SERVICE_3_TEXT}}</p>
+            <p class="price">{{SERVICE_3_PRICE_OR_DELETE}}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS: what happens after they message -->
+    <section aria-labelledby="how-h" style="padding-top:0">
+      <div class="wrap">
+        <h2 id="how-h">How it works</h2>
+        <ol class="steps">
+          <li><strong>Message us or fill in the form.</strong><br>Tell us what's wrong and send a photo if you can.</li>
+          <li><strong>We reply {{RESPONSE_TIME}}.</strong><br>You'll get a quote or a booking time on WhatsApp.</li>
+          <li><strong>{{STEP_3_TITLE}}</strong><br>{{STEP_3_TEXT}}</li>
+          <!-- e.g. "We fix it. We pay you after it's done, by card, EFT or SnapScan." -->
+        </ol>
+      </div>
+    </section>
+
+    <!-- AREAS -->
+    <section aria-labelledby="areas-h" style="padding-top:0">
+      <div class="wrap">
+        <h2 id="areas-h">Areas we cover</h2>
+        <p class="muted">Not sure if we come to you? Just ask on WhatsApp.</p>
+        <ul class="areas">
+          <li>{{AREA_1}}</li><li>{{AREA_2}}</li><li>{{AREA_3}}</li><li>{{AREA_4}}</li><li>{{AREA_5}}</li><li>{{AREA_6}}</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- OPTIONAL: PHOTOS of real work. Delete section if none. Get customer permission for photos of their home. -->
+    <section aria-labelledby="work-h" style="padding-top:0">
+      <div class="wrap">
+        <h2 id="work-h">Recent work</h2>
+        <div class="photos">
+          <figure><img src="images/work-1.webp" alt="{{WORK_1_ALT}}" width="800" height="600" loading="lazy"><figcaption>{{WORK_1_CAPTION}}</figcaption></figure>
+          <figure><img src="images/work-2.webp" alt="{{WORK_2_ALT}}" width="800" height="600" loading="lazy"><figcaption>{{WORK_2_CAPTION}}</figcaption></figure>
+          <figure><img src="images/work-3.webp" alt="{{WORK_3_ALT}}" width="800" height="600" loading="lazy"><figcaption>{{WORK_3_CAPTION}}</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPTIONAL: REVIEWS. Real Google reviews only, copied word for word with first name + suburb. Delete if none. -->
+    <section aria-labelledby="reviews-h" style="padding-top:0">
+      <div class="wrap">
+        <h2 id="reviews-h">What customers say</h2>
+        <div class="reviews">
+          <figure class="card"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote><p>"{{REVIEW_1_TEXT}}"</p></blockquote><figcaption>{{REVIEW_1_NAME}}, {{REVIEW_1_SUBURB}} · Google review</figcaption></figure>
+          <figure class="card"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote><p>"{{REVIEW_2_TEXT}}"</p></blockquote><figcaption>{{REVIEW_2_NAME}}, {{REVIEW_2_SUBURB}} · Google review</figcaption></figure>
+          <figure class="card"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote><p>"{{REVIEW_3_TEXT}}"</p></blockquote><figcaption>{{REVIEW_3_NAME}}, {{REVIEW_3_SUBURB}} · Google review</figcaption></figure>
+        </div>
+        <p style="margin-top:18px"><a href="{{GOOGLE_REVIEWS_URL}}" rel="noopener">Read all our reviews on Google →</a></p>
+      </div>
+    </section>
+
+    <!-- ENQUIRY: the client's Tally lead form from the setup day -->
+    <section class="enquire" id="enquire" aria-labelledby="enquire-h">
+      <div class="wrap">
+        <div>
+          <h2 id="enquire-h">Get a quote</h2>
+          <p>Fill in the quick form and we'll get back to you {{RESPONSE_TIME}}. Prefer to chat? <a href="https://wa.me/{{WHATSAPP_NUMBER}}?text={{WHATSAPP_PREFILL_URLENCODED}}">WhatsApp us</a>.</p>
+          <p class="muted">Hours: {{OPENING_HOURS_TEXT}}</p>
+          <p class="muted" style="font-size:14px">We only use your details to reply to your enquiry. See our <a href="#privacy">privacy notice</a>.</p>
+        </div>
+        <iframe class="form-frame" src="https://tally.so/embed/{{TALLY_FORM_ID}}?hideTitle=1&amp;transparentBackground=1" title="Quote request form" loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <!-- FAQ: 3–5 real questions customers ask. Mirror the AI Rules card. -->
+    <section aria-labelledby="faq-h">
+      <div class="wrap" style="max-width:760px">
+        <h2 id="faq-h">Questions</h2>
+        <details><summary>{{FAQ_1_Q}}</summary><p>{{FAQ_1_A}}</p></details>   <!-- e.g. "Do you charge a call-out fee?" -->
+        <details><summary>{{FAQ_2_Q}}</summary><p>{{FAQ_2_A}}</p></details>   <!-- e.g. "Which brands do you work on?" -->
+        <details><summary>{{FAQ_3_Q}}</summary><p>{{FAQ_3_A}}</p></details>   <!-- e.g. "How do I pay?" -->
+        <details><summary>Is there a guarantee?</summary><p>{{GUARANTEE_TEXT}}</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <h3>{{BUSINESS_NAME}}</h3>
+          <p>{{SERVICE}} in {{AREAS_SHORT}}.</p>
+          <p>WhatsApp: <a href="https://wa.me/{{WHATSAPP_NUMBER}}">{{PHONE_DISPLAY}}</a><br>Email: <a href="mailto:{{EMAIL}}">{{EMAIL}}</a></p>
+        </div>
+        <div>
+          <h3>Hours</h3>
+          <p>{{OPENING_HOURS_TEXT}}</p>
+        </div>
+        <div id="privacy">
+          <h3>Privacy notice</h3>
+          <p>When you contact us, we collect your name, WhatsApp number and enquiry so that we can reply and do the job. We don't sell or share your details for marketing. Our form is hosted by Tally and our messages run on WhatsApp, which may store data outside South Africa. To see, correct or delete your details, email {{PRIVACY_EMAIL}}. You may lodge a complaint with the Information Regulator (inforegulator.org.za).</p>
+        </div>
+      </div>
+      <p class="legal">
+        © <span id="yr">2026</span> {{LEGAL_NAME}}<!-- e.g. "Sparkle Wash (Pty) Ltd, reg. 2019/123456/07" or "Thandi Mokoena t/a Sparkle Wash" -->
+        · {{PHYSICAL_ADDRESS_OR_AREA}}
+        · Website by <a href="https://{{MAI_DOMAIN}}" rel="noopener">MAI Academy</a>
+      </p>
+    </div>
+  </footer>
+
+  <a class="btn btn-wa wa-float" href="https://wa.me/{{WHATSAPP_NUMBER}}?text={{WHATSAPP_PREFILL_URLENCODED}}" aria-label="WhatsApp {{BUSINESS_NAME}}">
+    <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2l-.5-.3Z"/></svg>
+    WhatsApp
+  </a>
+
+  <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+</body>
+</html>

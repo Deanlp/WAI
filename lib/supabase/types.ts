@@ -59,7 +59,9 @@ export type OrderRow = {
   id: string;
   order_id: string;
   user_id: string | null;
-  course_id: string;
+  /** Exactly one of course_id and kit_id is set (orders_one_product_chk). */
+  course_id: string | null;
+  kit_id: string | null;
   amount_zar: number;
   status: OrderStatus;
   payfast_payment_id: string | null;
@@ -73,6 +75,105 @@ export type UserProgressRow = {
   lesson_id: string;
   completed_at: string;
   created_at: string;
+};
+
+export type EventType = "workshop" | "setup_day";
+export type EventRegistrationStatus = "registered" | "payment_link_sent" | "paid" | "attended" | "no_show" | "cancelled";
+export type EventRegistrationRow = {
+  id: string;
+  event_type: EventType;
+  event_start: string | null;
+  full_name: string;
+  email: string;
+  whatsapp: string;
+  business_name: string | null;
+  business_type: string | null;
+  area: string | null;
+  privacy_ack_at: string;
+  marketing_opt_in: boolean;
+  status: EventRegistrationStatus;
+  notes: string | null;
+} & Timestamps;
+
+export type StudioNeed = "website" | "automation" | "software" | "marketing" | "not_sure";
+export type StudioHeardFrom = "free_course" | "paid_course" | "workshop" | "setup_day" | "google" | "referral" | "other";
+export type StudioEnquiryStatus = "new" | "contacted" | "call_booked" | "quoted" | "won" | "lost" | "closed";
+/** Table added by supabase/migrations/20261211000000_studio_enquiries.sql. */
+export type StudioEnquiryRow = {
+  id: string;
+  full_name: string;
+  email: string;
+  whatsapp: string;
+  business_name: string | null;
+  needs: StudioNeed[];
+  message: string | null;
+  heard_from: StudioHeardFrom;
+  status: StudioEnquiryStatus;
+  notes: string | null;
+} & Timestamps;
+
+export type ReceptionistTrade =
+  | "plumber"
+  | "electrician"
+  | "appliance_repair"
+  | "handyman"
+  | "pest_control"
+  | "cleaning"
+  | "other";
+export type ReceptionistMissedCalls = "0-5" | "6-15" | "16+" | "not_sure";
+export type ReceptionistWaitlistStatus = "waiting" | "invited" | "onboarded" | "not_interested" | "removed";
+/** Tables added by supabase/migrations/20261212000000_receptionist_waitlist.sql. */
+export type ReceptionistWaitlistRow = {
+  id: string;
+  full_name: string;
+  business_name: string;
+  trade: ReceptionistTrade;
+  trade_other: string | null;
+  area: string;
+  email: string;
+  mobile: string;
+  missed_calls: ReceptionistMissedCalls;
+  wants: string | null;
+  consent_at: string;
+  status: ReceptionistWaitlistStatus;
+  notes: string | null;
+} & Timestamps;
+export type ReceptionistEventKind = "page_view" | "cta_click" | "submit";
+export type ReceptionistEventRow = { id: number; kind: ReceptionistEventKind; source: string | null; created_at: string };
+
+/** Table added by supabase/migrations/20261214000000_local_interest.sql. */
+export type LocalInterestRow = {
+  id: string;
+  business_name: string;
+  full_name: string;
+  mobile: string;
+  email: string | null;
+  category: "trade" | "beauty" | "learning" | "pets" | "food" | "other";
+  suburb: "pinelands" | "thornton" | "other";
+  plan_interest: "not_sure" | "listing" | "starter" | "pro" | "plus";
+  message: string | null;
+  consent_at: string;
+  status: "new" | "contacted" | "founding_member" | "not_interested" | "removed";
+  notes: string | null;
+} & Timestamps;
+
+/** Tables added by supabase/migrations/20261213000000_business_kits.sql. */
+export type KitRow = {
+  id: string;
+  slug: string;
+  title: string;
+  price_zar: number;
+  on_sale: boolean;
+  file_path: string | null;
+  sort_order: number;
+} & Timestamps;
+export type KitPurchaseRow = {
+  id: string;
+  user_id: string;
+  kit_id: string;
+  order_id: string | null;
+  amount_zar: number;
+  purchased_at: string;
 };
 
 type Optional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;
@@ -135,7 +236,16 @@ export type Database = {
         OrderRow,
         Optional<
           OrderRow,
-          "id" | "user_id" | "status" | "payfast_payment_id" | "payfast_signature" | "raw_payload" | "created_at" | "updated_at"
+          | "id"
+          | "user_id"
+          | "course_id"
+          | "kit_id"
+          | "status"
+          | "payfast_payment_id"
+          | "payfast_signature"
+          | "raw_payload"
+          | "created_at"
+          | "updated_at"
         >,
         [
           {
@@ -143,6 +253,27 @@ export type Database = {
             columns: ["course_id"];
             isOneToOne: false;
             referencedRelation: "courses";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "orders_kit_id_fkey";
+            columns: ["kit_id"];
+            isOneToOne: false;
+            referencedRelation: "kits";
+            referencedColumns: ["id"];
+          },
+        ]
+      >;
+      kits: Table<KitRow, Optional<KitRow, "id" | "on_sale" | "file_path" | "sort_order" | "created_at" | "updated_at">>;
+      kit_purchases: Table<
+        KitPurchaseRow,
+        Optional<KitPurchaseRow, "id" | "order_id" | "purchased_at">,
+        [
+          {
+            foreignKeyName: "kit_purchases_kit_id_fkey";
+            columns: ["kit_id"];
+            isOneToOne: false;
+            referencedRelation: "kits";
             referencedColumns: ["id"];
           },
         ]
@@ -159,6 +290,39 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ]
+      >;
+      event_registrations: Table<
+        EventRegistrationRow,
+        Optional<
+          EventRegistrationRow,
+          | "id"
+          | "event_start"
+          | "business_name"
+          | "business_type"
+          | "area"
+          | "privacy_ack_at"
+          | "marketing_opt_in"
+          | "status"
+          | "notes"
+          | "created_at"
+          | "updated_at"
+        >
+      >;
+      studio_enquiries: Table<
+        StudioEnquiryRow,
+        Optional<StudioEnquiryRow, "id" | "business_name" | "message" | "status" | "notes" | "created_at" | "updated_at">
+      >;
+      receptionist_waitlist: Table<
+        ReceptionistWaitlistRow,
+        Optional<
+          ReceptionistWaitlistRow,
+          "id" | "trade_other" | "wants" | "consent_at" | "status" | "notes" | "created_at" | "updated_at"
+        >
+      >;
+      receptionist_events: Table<ReceptionistEventRow, Optional<ReceptionistEventRow, "id" | "source" | "created_at">>;
+      local_interest: Table<
+        LocalInterestRow,
+        Optional<LocalInterestRow, "id" | "email" | "message" | "consent_at" | "status" | "notes" | "created_at" | "updated_at">
       >;
     };
     Views: {

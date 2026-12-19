@@ -1,3 +1,5 @@
+import { brand } from "./brand";
+
 /**
  * Business details used across the site, legal pages and footer.
  *
@@ -8,10 +10,10 @@
  * Information Regulator.
  */
 export const siteConfig = {
-  name: "MAI Academy",
-  tagline: "Practical AI for South African small businesses",
+  name: brand.skills.name,
+  tagline: brand.skills.tagline,
   description:
-    "Plain-language, text-first AI and automation courses for South African small business owners. Mobile-first and data-friendly.",
+    "Free courses, live workshops and in-person Setup Days that help South African tradespeople and service businesses stop missing jobs on WhatsApp.",
   legalEntity: "[Legal entity name] (Pty) Ltd",
   registrationNumber: "[Company registration number]",
   vatNumber: "" as string, // leave empty if not VAT-registered
@@ -20,9 +22,9 @@ export const siteConfig = {
   privacyEmail: "privacy@[your-domain].co.za",
   informationOfficer: "[Information Officer name]",
   communityUrl: "", // e.g. WhatsApp Community invite link – hidden when empty
-  /** Days after purchase within which a full refund is offered (business decision – confirm). */
-  refundWindowDays: 7,
-  legalLastUpdated: "2 December 2026",
+  /** Optional Studio WhatsApp number, e.g. "082 123 4567". The "Rather WhatsApp us?" link on Book a call shows only when this is filled in. */
+  whatsappNumber: "" as string,
+  legalLastUpdated: "6 December 2026",
 };
 
 /**

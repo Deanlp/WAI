@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getPayfastConfig, skipRemoteItnChecks } from "@/lib/payfast/config";
 import { clientIp, confirmWithPayfast, isValidPayfastSource } from "@/lib/payfast/itn";
-import { fulfilPaidOrder } from "@/lib/payments/fulfil";
+import { fulfilPaidOrder, PAID_ORDER_COLUMNS } from "@/lib/payments/fulfil";
 import { amountsMatch, itnParamString, verifyItnSignature } from "@/lib/payfast/signature";
 import type { Json } from "@/lib/supabase/types";
 
@@ -65,7 +65,7 @@ export async function POST(request: NextRequest) {
   const admin = createAdminClient();
   const { data: order } = await admin
     .from("orders")
-    .select("id, order_id, user_id, course_id, amount_zar, status")
+    .select(PAID_ORDER_COLUMNS)
     .eq("order_id", data.m_payment_id ?? "")
     .maybeSingle();
 

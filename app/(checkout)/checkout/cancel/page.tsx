@@ -17,10 +17,10 @@ export default async function CheckoutCancelPage(props: { searchParams: Promise<
       <Card className="w-full max-w-lg text-center">
         <CardContent className="flex flex-col items-center gap-4 pt-8">
           <CircleSlash className="h-12 w-12 text-muted-foreground" aria-hidden="true" />
-          <h1 className="text-2xl font-bold">Payment cancelled</h1>
+          <h1 className="text-2xl font-medium">Payment cancelled</h1>
           <p className="text-muted-foreground">
-            No problem – you haven&apos;t been charged. You can buy the course whenever you&apos;re ready, or keep going with
-            the free course in the meantime.
+            No problem – you haven&apos;t been charged. You can come back and buy whenever you&apos;re ready, or keep going
+            with the free course in the meantime.
           </p>
           <div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-center">
             <Button asChild>

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { ProsePage } from "@/components/layout/prose-page";
+import { brand } from "@/lib/brand";
 import { siteConfig as s } from "@/lib/site-config";
 
-export const metadata: Metadata = { title: "Privacy Policy", description: "How MAI Academy collects, uses and protects your personal information under POPIA." };
+export const metadata: Metadata = { title: "Privacy Policy", description: `How ${brand.skills.name} collects, uses and protects your personal information under POPIA.` };
 
 export default function PrivacyPolicyPage() {
   return (
@@ -34,7 +35,16 @@ export default function PrivacyPolicyPage() {
           complete.
         </li>
         <li>
-          <strong>Purchase records:</strong> order number, course, amount, date and the payment reference Payfast gives us.
+          <strong>Workshop and Setup Day registrations:</strong> your name, email, WhatsApp number, the kind of business you
+          run and, if you give them, your business name and suburb, plus whether you opted in to marketing messages.
+        </li>
+        <li>
+          <strong>AI receptionist waitlist:</strong> your name, business name, trade, suburb or city, email, mobile number,
+          roughly how many calls you miss a week and, if you tell us, what you&apos;d want it to do, plus when you agreed to
+          be contacted about the launch.
+        </li>
+        <li>
+          <strong>Purchase records:</strong> order number, the course or business kit you bought, amount, date and the payment reference Payfast gives us.
         </li>
       </ul>
       <p>
@@ -43,7 +53,8 @@ export default function PrivacyPolicyPage() {
       </p>
       <p>
         We do <strong>not</strong> use advertising trackers, analytics cookies or third-party marketing pixels. We only use
-        the essential cookies needed to keep you logged in.
+        the essential cookies needed to keep you logged in. On the AI receptionist page we count page visits and clicks on
+        the &ldquo;Join the waitlist&rdquo; button, without cookies and without storing anything about you.
       </p>
 
       <h2>3. Why we use it (purpose and lawful basis)</h2>
@@ -52,6 +63,8 @@ export default function PrivacyPolicyPage() {
         <li>To save your progress so you can continue where you left off – same basis.</li>
         <li>To process payments and keep financial records – to perform the agreement and to comply with tax law (s11(1)(c)).</li>
         <li>To send essential account emails (confirmation, password reset, receipts).</li>
+        <li>To run the workshop or Setup Day you registered for – send the joining link, reminders and, for a Setup Day, your payment link (s11(1)(b)).</li>
+        <li>If you join the AI receptionist waitlist: to contact you about its launch, invite you to try it, and understand what businesses like yours need from it – with your consent, which you can withdraw at any time (s11(1)(a)). We don&apos;t add you to any other mailing list.</li>
       </ul>
       <p>
         We will only send you marketing emails if you separately opt in, and every such email will include an easy way to
@@ -64,6 +77,9 @@ export default function PrivacyPolicyPage() {
         <li>Supabase – database and authentication</li>
         <li>Cloudflare – website hosting, security and content delivery</li>
         <li>Payfast – payment processing</li>
+        <li>Google Meet or Zoom – running live online workshops</li>
+        <li>Make.com – notifying us when you register for an event or join a waitlist</li>
+        <li>WhatsApp (Meta) – sending you event links, reminders and payment links</li>
       </ul>
       <p>
         Some of these providers may store data on servers outside South Africa. Where that happens we rely on POPIA s72:
@@ -74,6 +90,8 @@ export default function PrivacyPolicyPage() {
       <h2>5. How long we keep it</h2>
       <ul>
         <li>Account and progress data: while your account is active. If you ask us to delete your account, we delete it within 30 days.</li>
+        <li>Event registrations: 12 months after the event, unless you became a customer or opted in to marketing.</li>
+        <li>AI receptionist waitlist: until you&apos;ve been invited to try it, or 12 months after you joined, whichever comes first, unless you became a customer. Ask us and we&apos;ll remove you sooner.</li>
         <li>Purchase records: 5 years from the transaction, as required by the Tax Administration Act. These are kept separately and no longer linked to an account once it is deleted.</li>
       </ul>
 

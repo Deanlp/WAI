@@ -6,9 +6,13 @@ import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
 
 export const NAV_LINKS = [
-  { href: "/courses", label: "Courses" },
   { href: "/courses/get-1-lead-this-week", label: "Free course" },
+  { href: "/workshop", label: "Free workshop" },
+  { href: "/setup-day", label: "Setup Day" },
+  { href: "/kits", label: "Business kits" },
 ];
+
+const navLink = "rounded-sm text-muted-foreground transition-colors hover:text-foreground";
 
 export async function SiteHeader() {
   let user = null;
@@ -19,49 +23,43 @@ export async function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
-      >
-        Skip to content
-      </a>
+    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
       <div className="container flex h-16 items-center justify-between gap-4">
-        <Logo />
+        <Logo side="skills" />
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-6 text-sm lg:flex">
           {NAV_LINKS.map((l) => (
-            <Button key={l.href} asChild variant="ghost">
-              <Link href={l.href}>{l.label}</Link>
-            </Button>
+            <Link key={l.href} href={l.href} className={navLink}>
+              {l.label}
+            </Link>
           ))}
           {user ? (
             <>
-              <Button asChild variant="ghost">
-                <Link href="/dashboard">Dashboard</Link>
-              </Button>
-              <Button asChild variant="ghost">
-                <Link href="/account">Account</Link>
-              </Button>
+              <Link href="/dashboard" className={navLink}>
+                Dashboard
+              </Link>
+              <Link href="/account" className={navLink}>
+                Account
+              </Link>
               <form action={signOut}>
-                <Button type="submit" variant="outline">
+                <Button type="submit" variant="outline" size="sm">
                   Log out
                 </Button>
               </form>
             </>
           ) : (
             <>
-              <Button asChild variant="ghost">
-                <Link href="/login">Log in</Link>
-              </Button>
-              <Button asChild>
+              <Link href="/login" className={navLink}>
+                Log in
+              </Link>
+              <Button asChild size="sm">
                 <Link href="/signup">Sign up free</Link>
               </Button>
             </>
           )}
         </nav>
 
-        <MobileNav isLoggedIn={Boolean(user)} links={NAV_LINKS} signOutAction={signOut} />
+        <MobileNav side="skills" isLoggedIn={Boolean(user)} links={NAV_LINKS} signOutAction={signOut} hideFrom="lg" />
       </div>
     </header>
   );

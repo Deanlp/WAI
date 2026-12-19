@@ -1,15 +1,23 @@
 import Link from "next/link";
-import { GraduationCap } from "lucide-react";
+import { Blocks, GraduationCap } from "lucide-react";
+import { brand, type Side } from "@/lib/brand";
 
-export function Logo() {
+const ICONS = { skills: GraduationCap, studio: Blocks } as const;
+
+/** Wordmark for one side, linking to that side's home. Name comes from lib/brand.ts. */
+export function Logo({ side = "skills" }: { side?: Side }) {
+  const b = brand[side];
+  const Icon = ICONS[side];
   return (
-    <Link href="/" className="inline-flex items-center gap-2 rounded-md font-bold text-foreground" aria-label="MAI Academy home">
-      <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
-        <GraduationCap className="h-5 w-5" aria-hidden="true" />
+    <Link
+      href={b.basePath}
+      className="inline-flex min-h-11 items-center gap-2 rounded-md text-[17px] font-semibold leading-none text-foreground"
+      aria-label={`${b.name} home`}
+    >
+      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground">
+        <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
       </span>
-      <span className="text-lg tracking-tight">
-        MAI <span className="text-primary">Academy</span>
-      </span>
+      {b.name}
     </Link>
   );
 }

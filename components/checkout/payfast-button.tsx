@@ -5,18 +5,17 @@ import { useRouter } from "next/navigation";
 import { Loader2, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/sonner";
-import { createPayfastOrder } from "@/app/(checkout)/checkout/actions";
+import { createKitOrder, createPayfastOrder } from "@/app/(checkout)/checkout/actions";
 
 /**
  * 1. Server action creates a pending order + signed Payfast fields.
  * 2. We render them into a hidden form and POST it to Payfast's hosted checkout.
  */
 export function PayfastButton({
-  courseSlug,
   label,
   busyLabel = "Taking you to Payfast…",
-}: {
-  courseSlug: string;
+  ...product
+}: ({ courseSlug: string; kitSlug?: never } | { kitSlug: string; courseSlug?: never }) & {
   label: string;
   busyLabel?: string;
 }) {
@@ -27,7 +26,10 @@ export function PayfastButton({
 
   function onClick() {
     startTransition(async () => {
-      const result = await createPayfastOrder({ courseSlug });
+      const { kitSlug, courseSlug } = product;
+      const result = kitSlug
+        ? await createKitOrder({ kitSlug })
+        : await createPayfastOrder({ courseSlug: courseSlug ?? "" });
       if (!result.ok) {
         toast.error(result.error);
         if (result.redirectTo) router.push(result.redirectTo);
