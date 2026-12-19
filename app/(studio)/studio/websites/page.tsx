@@ -41,7 +41,7 @@ export default function WebsitesPage() {
         </p>
         <p className="text-base">
           <strong className="text-foreground">{price}.</strong>{" "}
-          {studioPricing.websiteFromZar ? "I'll confirm the exact price in a written quote after a short call." : "I'll send you a written quote in rand before any work starts."}
+          {studioPricing.websiteFromZar ? "That's a one-page site with an enquiry form. I'll confirm the exact price in a written quote after a short call." : "I'll send you a written quote in rand before any work starts."}
         </p>
       </StudioHero>
 

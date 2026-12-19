@@ -17,7 +17,7 @@ withAI is one brand with two sides. The agency comes first everywhere (switcher,
 **One-liner:** We build the website and the automations, so you can get on with the work.
 **What it does:** A website on the client's own .co.za address with an enquiry form that lands on their phone, every enquiry saved in one list, quote follow-ups, invoice reminders and booking confirmations. Built, checked and handed over on the client's phone; the client owns the domain and the files.
 **Offer:** Free 20-minute call → written quote → deposit to start → build and check → handover → optional Website care (R449/month incl. a monthly check-in, first month free; terms in `docs/legal/lead-system-care-terms.md`). Software and marketing are "ask us"; the AI receptionist is "coming soon" with a waitlist. Ready-made business kits sit between Studio and Skills.
-**Pricing:** open decision. `lib/studio.ts` shows "Quoted after a short call" until a "from" price is set; only set one that will be honoured for the simplest version of the job (CPA s23, s41).
+**Pricing (set 2026-12-19, `lib/studio.ts`):** Website from R4,500 (one-page site on their own .co.za with an enquiry form); Automation from R2,500 (one automation, set up and handed over); Website care R449/month extra. Exact price in a written quote after the call. Not VAT registered, so prices are final; if withAI registers, shown prices must include VAT (CPA s23). Honour each "from" price for the simplest version of the job (CPA s23, s41).
 **Main CTA:** Book a free 20-minute call. Secondary: See what I built for my business.
 **Positioning:** For owner-operated South African service businesses that lose enquiries while they're on the job, withAI Studio builds the website and the simple automations that catch and follow up every enquiry, then hands them over on your phone. Unlike a web designer who delivers a brochure site, or a software subscription you must set up yourself, it is built by someone who runs a service business and did it for his own first.
 **Proof:** Happy Home Appliance Repairs (the owner's own business) case study at `/studio/work`; every number is still a `[placeholder]`.
@@ -83,7 +83,7 @@ None yet for clients or learners; the owner's own business is the only case stud
 - Renamed "AI for WhatsApp Messages (Everyday)" to "Write Better WhatsApp Messages with AI" (2026-12-04) so it no longer reads like the WhatsApp Business course. Slug unchanged.
 - Overlap: Get More Leads with AI and AI for WhatsApp Business cover similar ground. Either differentiate the descriptions harder or bundle them.
 - The personal-path courses dilute the business brand. Keep them on their own shelf, or move them to a separate sub-brand later.
-- Studio has no prices yet, so the quote step carries all the price risk. Decide "from" prices for a website and an automation.
+- "From" prices must stay honourable: if a client asks for exactly the simplest version, they pay R4,500 or R2,500. Keep the one-page and one-automation scope clear on the pages and in quotes.
 - Order IDs still use the `MAI-` prefix and the Cloudflare Worker is still named `mai-academy` (both technical; customers see the order ID on Payfast receipts). Changing the prefix needs a database migration.
 - Check "withAI" with CIPC (name and trademark) and secure the domain before launch.
 

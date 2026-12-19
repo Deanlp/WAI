@@ -59,7 +59,7 @@ For the preview there are **no subdomains**. Both sides live on the current addr
 Checks run: `npm run typecheck`, `npm run lint`, `npm test` (15 tests, including new brand/contrast and Studio form tests) and `npm run build:next` all pass. Every Skills and Studio page was opened at 320, 360 and 1280 px: no sideways scrolling, switcher fits on one line, toggle links are 44 px tall, keyboard Tab reaches the wordmark, Skills and Studio with a white focus outline, and Enter switches side. Login and signup render; checkout, dashboard and lesson pages redirect anonymous visitors to login as before. Not tested end to end: a real login, a real checkout and a saved Studio enquiry, because this container has no Supabase project (the form fails gracefully with "The form isn't open yet").
 
 Placeholders left for Dean:
-- `lib/studio.ts`: `websiteFromZar`, `automationFromZar` (empty shows "Quoted after a short call").
+- `lib/studio.ts`: `websiteFromZar` R4 500, `automationFromZar` R2 500 (set 19 Dec 2026; null shows "Quoted after a short call").
 - `lib/site-config.ts`: `whatsappNumber` (empty hides "Rather WhatsApp us?"), plus the existing legal placeholders (FF-L7).
 - `/studio/websites`: number of pages, turnaround in working days, and confirm the "What's included" list.
 - `/studio/work`: enquiries a month, reply time, before/after results, hours saved, the "what I built" list and a closing sentence.
